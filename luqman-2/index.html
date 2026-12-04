@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آية… وماذا بعد؟ | وصايا لقمان (٢)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;600;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: "كراسة الحكمة" — a warm school notebook. Every page is a sheet taped on the desk; the journey collects 3 gems (شكر · توحيد · بر) into a treasure box. */
+:root{
+  --teal:#3f5aa8;--teal-d:#2b3f7a;--sky:#a9b8e6;--peach:#f5c9a8;--orange:#d9663a;--orange-d:#a94a24;--gold:#e0a526;--green:#2f8f68;--green-d:#1f6b4c;
+  --ink:#1d2440;--muted:#5d6582;--paper:#fffdf8;--desk:#f1ebe0;--line:#e2d9c8;--card:#ffffff;--soft:#f5f0e6;
+  --font-display:'Reem Kufi','Cairo',system-ui,sans-serif;--font-body:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;--font-quran:'Amiri Quran','Amiri','Traditional Arabic',serif;
+  --lamp:0;color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--font-body);color:var(--ink);overflow:hidden;font-size:clamp(16px,.85vw + 9px,30px);line-height:1.7;display:flex;flex-direction:column;
+  background:
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%233f5aa8' fill-opacity='.10'%3E%3Cpath d='M30 14l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3Cpath d='M104 78l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M70 116l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z'/%3E%3C/g%3E%3Cg fill='%23e0a526' fill-opacity='.35'%3E%3Ccircle cx='96' cy='30' r='2'/%3E%3Ccircle cx='24' cy='92' r='1.6'/%3E%3Ccircle cx='126' cy='126' r='1.4'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 140px,
+   radial-gradient(900px 600px at 92% 6%,rgba(224,165,38,.22),transparent 60%),
+   radial-gradient(900px 620px at 2% 98%,rgba(63,90,168,.22),transparent 62%),
+   radial-gradient(700px 500px at 55% 120%,rgba(217,102,58,.12),transparent 60%),
+   linear-gradient(165deg,#eceefa 0%,#f3eee6 55%,#f6efe2 100%);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 40%,transparent 30%,rgba(10,24,34,.78));opacity:var(--lamp);transition:opacity .9s}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+mark{background:linear-gradient(transparent 50%,rgba(244,185,66,.55) 50%);color:inherit;border-radius:3px;padding:0 .1em}
+
+/* top bar */
+.top{position:relative;z-index:5;display:flex;align-items:center;gap:.5em;padding:.35em .8em;margin:.45em .55em 0;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:0 6px 18px rgba(22,50,60,.08)}
+.brand{display:flex;align-items:center;gap:.55em;min-width:0}
+.logo-t{width:1.8em;height:1.8em;border-radius:.5em;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:.9em;flex:none;box-shadow:inset 0 -3px 0 var(--teal-d)}
+.brand .ttl{font-family:var(--font-display);font-weight:700;font-size:.85em;white-space:nowrap}
+.top .sp{flex:1;min-width:.3em}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:.15em .65em;font-weight:800;font-size:.7em;display:inline-flex;align-items:center;gap:.35em;white-space:nowrap;color:var(--ink)}
+button.chip:hover{background:var(--orange);color:#fff;border-color:var(--orange)}
+.lead1{background:linear-gradient(135deg,var(--gold),var(--orange));color:#3a1d0b;border:0}
+
+/* stage */
+main{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:.6em clamp(10px,2.6vw,46px)}
+.scene{max-width:1400px;min-height:100%;margin:0 auto;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(12px,2.2vw,40px);align-items:center}
+.scene.solo{grid-template-columns:1fr;max-width:1120px}
+.scene.enter .txt{animation:txtIn .55s cubic-bezier(.2,.8,.2,1) both}
+.scene.enter .art{animation:artIn .65s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes txtIn{from{opacity:0;transform:translate3d(-26px,0,0) rotate(-.6deg)}to{opacity:1;transform:none}}
+@keyframes artIn{from{opacity:0;transform:scale(.94) rotate(1deg)}to{opacity:1;transform:none}}
+.sheet{position:relative;background:var(--paper);border-radius:6px 22px 22px 22px;box-shadow:0 1px 0 var(--line),0 18px 40px rgba(22,50,60,.12);border:1px solid var(--line)}
+.sheet::before{content:'';position:absolute;top:-12px;left:50%;width:110px;height:26px;transform:translateX(-50%) rotate(-2deg);background:rgba(34,172,196,.35);border-radius:3px;box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.sheet.o::before{background:rgba(243,112,69,.35)}.sheet.g::before{background:rgba(47,143,104,.35)}.sheet.y::before{background:rgba(244,185,66,.45)}
+.txt{display:flex;flex-direction:column;gap:.65em;min-width:0;padding:1.1em 1.3em 1em}
+.txt.lined{background-image:linear-gradient(transparent calc(100% - 1px),rgba(34,172,196,.12) 1px);background-size:100% 2.1em}
+.art{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;position:relative}
+.art>svg{width:100%;height:auto;max-height:calc(100vh - 230px);overflow:visible}
+.tag{align-self:flex-start;font-weight:900;font-size:.72em;border-radius:999px;padding:.1em 1em;background:var(--orange);color:#fff;transform:rotate(-1deg)}
+.tag.t{background:var(--teal)}.tag.g{background:var(--green)}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;margin:0;line-height:1.4;text-wrap:balance}
+h2{font-size:1.9em}
+.p{margin:0;font-size:1.04em;font-weight:700}
+.hint{font-size:.8em;font-weight:700;color:var(--muted)}
+.line{background:var(--soft);border:1px solid var(--line);padding:.5em .95em;border-radius:16px 16px 4px 16px;font-weight:800;font-size:1.02em;animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.88) translate3d(0,10px,0)}to{opacity:1;transform:none}}
+.punch{background:linear-gradient(135deg,var(--orange),#d9532a);color:#fff;border-radius:18px;padding:.7em 1.05em;font-weight:900;font-size:1.1em;animation:pop .5s both}
+.punch mark,.ask mark,.fb mark{background:linear-gradient(transparent 50%,rgba(255,226,140,.6) 50%);color:#fff}
+.ask{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff;border-radius:18px;padding:.6em 1.05em;font-weight:900;font-size:1.08em;display:flex;gap:.6em;align-items:center;animation:pop .5s both}
+.ask::before{content:'؟';font-family:var(--font-display);font-size:1.8em;line-height:.8;color:#ffe08a;flex:none}
+.btn{border:0;border-radius:16px;padding:.5em 1.25em;font-weight:900;background:var(--orange);color:#fff;box-shadow:0 5px 0 var(--orange-d);transition:transform .1s;font-size:1em}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--orange-d)}
+.btn.teal{background:var(--teal);box-shadow:0 5px 0 var(--teal-d)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green-d)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:.55em;flex-wrap:wrap;align-items:center}
+.reveal{border-radius:18px;padding:.75em 1.05em;font-weight:800;font-size:1.02em;background:linear-gradient(135deg,#fff1c9,#ffe0cc);color:#3a1d0b;border:2px dashed rgba(201,83,31,.35);animation:pop .5s both}
+.reveal mark{background:linear-gradient(transparent 50%,rgba(243,112,69,.35) 50%)}
+.fb{border-radius:14px;padding:.5em .95em;font-weight:800;animation:pop .4s both}
+.fb.ok{background:#16915f;color:#fff}.fb.no{background:#c93a52;color:#fff}
+.fb.info{background:var(--soft);border:1px dashed var(--line)}
+.src{font-size:.72em;font-weight:700;color:var(--muted);border-inline-start:3px solid var(--gold);padding-inline-start:.6em}
+
+/* options */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55em}
+.opts.one{grid-template-columns:1fr}
+.opt{position:relative;text-align:right;border-radius:16px;padding:.55em .85em;font-weight:800;display:flex;gap:.55em;align-items:center;min-height:2.9em;background:#fff;border:2px solid var(--line);color:var(--ink);transition:transform .15s,background-color .25s;animation:pop .45s both;overflow:hidden}
+.opt:hover{transform:translateY(-2px);border-color:var(--orange)}
+.opt .k{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);background:var(--orange);color:#fff;font-size:.85em}
+.opt.right{background:#16915f;color:#fff;border-color:#16915f}.opt.right .k{background:#fff;color:#16915f}
+.opt.wrong{background:#c93a52;color:#fff;border-color:#c93a52;opacity:.85}
+.opt.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,172,196,.35)}
+.opt .cnt{margin-inline-start:auto;font-family:var(--font-display);font-size:1.25em;min-width:1.3em;text-align:center}
+.opt .bar{position:absolute;bottom:0;right:0;height:5px;background:var(--teal);transition:width .35s}
+.shake{animation:shake .4s!important}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* quran */
+.ayah{font-family:var(--font-quran);font-size:1.6em;line-height:2.15;text-align:center;padding:.45em .9em;border-radius:22px;background:linear-gradient(135deg,#137d91,#1c9ab1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 10px 24px rgba(19,125,145,.25);animation:pop .7s both;position:relative}
+.ayah::after{content:'';position:absolute;inset:6px;border:1px dashed rgba(255,255,255,.35);border-radius:17px;pointer-events:none}
+.ayah .n{color:#ffe08a;font-size:.7em;margin:0 .12em}
+.ayah .w{display:inline-block;opacity:0;animation:wordIn .5s forwards}
+.ayah .w.hl{color:#ffe08a}
+@keyframes wordIn{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
+
+/* flips */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.2em,1fr));gap:.55em}
+.flip{perspective:900px;border:0;background:none;padding:0;min-height:7.2em;color:inherit}
+.flip .in{position:relative;width:100%;height:100%;min-height:7.2em;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.5em;gap:.1em;text-align:center}
+.flip .f{background:linear-gradient(145deg,#1d4d5a,#123640);color:#fff;border:2px solid rgba(255,255,255,.15)}
+.flip .f strong{font-family:var(--font-quran);font-size:1.55em;font-weight:400;color:#ffe08a}
+.flip .f span{font-size:.66em;font-weight:800;opacity:.85}
+.flip .b{background:linear-gradient(145deg,#fffaf0,#ffe9d6);color:#3a1d0b;transform:rotateY(180deg);font-weight:800;font-size:.84em;line-height:1.55;border:2px solid #f5d3b8}
+
+/* bottom */
+.strip{position:relative;z-index:5;margin:0 .55em .4em;border-radius:16px;padding:.3em .55em;display:none;gap:.3em;align-items:center;flex-wrap:wrap;justify-content:center;max-height:5.2em;overflow-y:auto;background:var(--paper);border:1px solid var(--line)}
+.strip.on{display:flex}
+.strip .q{font-weight:900;font-size:.7em;white-space:nowrap;color:var(--muted)}
+.st{flex:none;border:2px solid var(--line);background:#fff;border-radius:12px;padding:.05em .6em;font-weight:900;font-size:.76em;display:flex;align-items:center;gap:.35em;white-space:nowrap;color:var(--ink)}
+.st:active{transform:scale(.92)}
+.st b{font-family:var(--font-display);color:var(--orange)}
+.st.first{border-color:var(--gold);box-shadow:0 0 0 2px rgba(244,185,66,.5)}
+.strip.pulse .st{animation:nudge .8s 2}
+@keyframes nudge{50%{transform:translateY(-4px)}}
+.plus1{position:fixed;z-index:60;font-family:var(--font-display);font-weight:700;color:var(--orange);font-size:1.6em;pointer-events:none;animation:up 1s forwards;text-shadow:0 2px 6px rgba(255,255,255,.9)}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+.bottom{position:relative;z-index:5;margin:0 .55em .45em;border-radius:16px;padding:.3em .55em;display:flex;align-items:center;gap:.55em;background:var(--paper);border:1px solid var(--line)}
+.nb{border:0;border-radius:14px;padding:.3em 1em;font-weight:900;background:var(--orange);color:#fff;font-size:.85em;box-shadow:0 4px 0 var(--orange-d);white-space:nowrap}
+.nb[disabled]{opacity:.35;cursor:default}
+.trail{flex:1;position:relative;height:2.2em;cursor:pointer}
+.trail .ln{position:absolute;left:0;right:0;top:60%;height:4px;border-radius:4px;background:var(--line)}
+.trail .done{position:absolute;right:0;top:60%;height:4px;border-radius:4px;background:linear-gradient(270deg,var(--teal),var(--green),var(--gold));transition:width .5s}
+.trail .me{position:absolute;top:60%;width:1.1em;height:1.1em;margin:-.5em -.55em 0 0;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:right .5s}
+.gem{position:absolute;top:60%;width:1.5em;height:1.5em;margin:-.72em -.75em 0 0;display:grid;place-items:center;transform:rotate(45deg);border-radius:5px;background:#fff;border:2px solid var(--line);transition:all .5s}
+.gem i{transform:rotate(-45deg);font-style:normal;font-size:.62em;font-weight:900;color:var(--muted)}
+.gem.on{background:var(--c);border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 18px var(--c)}
+.gem.on i{color:#fff}
+.gem .gl{position:absolute;top:-1.55em;left:50%;transform:translateX(-50%) rotate(-45deg);font-size:.55em;font-weight:900;color:var(--muted);white-space:nowrap}
+
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,24,34,.5);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.panel{max-width:700px;width:100%;max-height:88vh;overflow:auto;padding:1.1em 1.25em;display:flex;flex-direction:column;gap:.65em;animation:pop .3s both;background:var(--paper);border-radius:22px;border:1px solid var(--line)}
+.panel h3{font-size:1.35em}
+.panel textarea,.panel input{width:100%;border:2px solid var(--line);background:#fff;border-radius:14px;padding:.45em .8em}
+.panel textarea{min-height:7em}
+.tabs{display:flex;gap:.4em}
+.tabs button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:.3em;font-weight:800}
+.tabs button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5em,1fr));gap:.45em}
+.sgrid .st{justify-content:space-between;padding:.25em .55em}
+.sgrid .mn{border:0;color:#fff;border-radius:8px;width:1.6em;height:1.6em;font-weight:900;line-height:1}
+.jump{text-align:right;border:1px solid var(--line);background:#fff;border-radius:12px;padding:.3em .9em;font-weight:800;display:flex;justify-content:space-between;gap:.5em}
+.jump.cur{border-color:var(--orange)}
+.tipbox{background:#fff;border-right:5px solid var(--teal);border-radius:12px;padding:.6em .9em;font-weight:700}
+.tipbox ol{margin:.2em 0 0;padding-inline-start:1.3em}
+.chk{display:grid;grid-template-columns:auto 1fr;gap:.25em .6em;font-size:.82em;background:#fff;border-radius:12px;padding:.6em .8em;border-right:5px solid var(--gold)}
+.chk b{color:var(--orange-d);white-space:nowrap}
+.picker{text-align:center;padding:1.2em}
+.picker .big{font-family:var(--font-display);font-size:3.6em;color:var(--orange);line-height:1.3;min-height:1.3em}
+.ring{position:fixed;z-index:45;top:4em;left:1em;width:6em;height:6em;display:none;cursor:pointer}
+.ring.on{display:block}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:1.35em;font-weight:700;color:#fff}
+.ring.end{animation:shake .4s 3}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em}
+.tgrid button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:.5em .3em;font-weight:900}
+.tgrid button:hover{background:var(--orange);color:#fff}
+.toast{position:fixed;z-index:70;left:50%;bottom:6em;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;border-radius:14px;padding:.45em 1.1em;font-weight:800;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.conf{position:fixed;z-index:65;pointer-events:none;width:10px;height:10px;border-radius:2px;animation:fall 1.3s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.auto{position:fixed;z-index:46;left:50%;bottom:7.6em;transform:translateX(-50%);display:none;align-items:center;gap:.7em;padding:.35em .5em .35em 1em;border-radius:999px;font-weight:900;font-size:.82em;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.auto.on{display:flex}
+.auto i{position:absolute;bottom:0;right:0;height:4px;background:var(--orange);width:0}
+@keyframes autobar{to{width:100%}}
+.auto button{border:0;border-radius:999px;padding:.2em .8em;font-weight:900;background:var(--orange);color:#fff}
+
+/* cover */
+.cover{text-align:center}
+.cover .txt{align-items:center;max-width:860px;margin:0 auto;padding:1.4em 1.6em}
+.cover h1{font-size:3.4em;line-height:1.1}
+.cover h1 span{display:block;font-size:.5em;color:var(--orange)}
+.cover .sura{font-family:var(--font-quran);font-size:2.1em;color:var(--teal-d);line-height:1.6}
+.cover .ep{font-family:var(--font-display);background:var(--ink);color:#fff;border-radius:12px;padding:.05em .8em;font-size:.9em}
+.band{height:22px;width:min(80vw,560px);opacity:.7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22'%3E%3Cpath d='M11 2l9 9-9 9-9-9z' fill='none' stroke='%23f37045' stroke-width='2'/%3E%3Cpath d='M33 6l5 5-5 5-5-5z' fill='%2322acc4'/%3E%3C/svg%3E");background-size:44px 22px}
+.gems3{display:flex;gap:1.2em;justify-content:center}
+.gems3 div{display:flex;flex-direction:column;align-items:center;gap:.2em;font-weight:900;font-size:.8em}
+.gems3 span{width:2.6em;height:2.6em;transform:rotate(45deg);border-radius:8px;display:block;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 6px 14px rgba(0,0,0,.12);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(45deg) translateY(-6px)}}
+.float{animation:float2 5s ease-in-out infinite}
+@keyframes float2{50%{transform:translateY(-8px)}}
+
+/* games */
+.chips{display:flex;flex-wrap:wrap;gap:.45em}
+.cp{border:2px solid var(--line);background:#fff;border-radius:14px;padding:.3em .8em;font-weight:800;font-size:.9em;color:var(--ink);transition:all .25s;animation:pop .4s both}
+.cp:hover{border-color:var(--orange);transform:translateY(-2px)}
+.cp.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.cp.gone{opacity:.25;pointer-events:none}
+.note{background:#fff8d6;border-radius:4px 4px 18px 4px;padding:.8em 1em;box-shadow:0 10px 24px rgba(0,0,0,.12);transform:rotate(1.2deg);position:relative;min-height:9em;color:#3a2a0b}
+.note::before{content:'';position:absolute;top:-10px;right:30%;width:80px;height:22px;background:rgba(243,112,69,.4);transform:rotate(3deg)}
+.note h4{margin:0 0 .3em;font-family:var(--font-display);font-size:1.15em}
+.note ol{margin:0;padding-inline-start:1.4em;font-weight:800;line-height:2}
+.note li{animation:pop .4s both}
+.env{perspective:900px;border:0;background:none;padding:0;min-height:6.6em;color:inherit}
+.env .in{position:relative;min-height:6.6em;height:100%;transition:transform .7s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.env.on .in{transform:rotateX(180deg)}
+.env .f,.env .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:.5em .7em;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:800}
+.env .f{background:linear-gradient(160deg,#e9d6b0,#d8bd8a);color:#5a3d12;border:2px solid #c9a86a}
+.env .f::after{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(160deg,#f2e2c0,#e2c897);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:14px 14px 0 0;opacity:.9}
+.env .f b{position:relative;z-index:1;width:2.2em;height:2.2em;border-radius:50%;background:#c93a52;color:#fff;display:grid;place-items:center;font-family:var(--font-display);margin-top:1.4em;box-shadow:0 3px 0 #8f2236}
+.env .b{background:#fff;border:2px solid var(--line);transform:rotateX(180deg);font-size:.9em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.55em;width:100%}
+.basket{display:grid;grid-template-columns:1fr 1fr;gap:.7em;width:100%}
+.bk{border:0;border-radius:22px;padding:.7em;font-weight:900;font-size:1.02em;color:#fff;min-height:6.5em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15em;transition:transform .2s}
+.bk.hot{transform:scale(1.06)}
+.bk span{font-size:.75em;opacity:.95}
+.sent{min-height:4.6em;border-radius:20px;padding:.8em;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:1.05em;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 12px 26px rgba(0,0,0,.12);cursor:grab;touch-action:none;user-select:none;transition:transform .35s,opacity .35s}
+.sent.drag{transition:none;z-index:20;position:relative}
+.dots{display:flex;gap:.35em;justify-content:center}
+.dots i{width:.6em;height:.6em;border-radius:50%;background:var(--line)}
+.dots i.ok{background:#16915f}.dots i.cur{background:var(--orange)}
+.swipe{position:relative;min-height:9em;touch-action:pan-y;user-select:none}
+.tfcard{position:absolute;inset:0;border-radius:22px;padding:1em 1.2em;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:1.15em;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.15);cursor:grab;transition:transform .35s,opacity .35s}
+.tfcard.drag{transition:none}
+.tfcard .sy,.tfcard .sn{position:absolute;top:.6em;font-size:.75em;font-weight:900;border-radius:10px;padding:0 .6em;opacity:0}
+.tfcard .sy{right:.7em;background:#16915f;color:#fff}.tfcard .sn{left:.7em;background:#c93a52;color:#fff}
+.tfb{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
+.tfb button{border:0;border-radius:16px;padding:.5em;font-weight:900;font-size:1.1em;color:#fff}
+.tfb .y{background:#16915f;box-shadow:0 5px 0 #0e7049}.tfb .n{background:#c93a52;box-shadow:0 5px 0 #9d2539}
+.hour{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;width:100%}
+.hr{perspective:800px;border:0;background:none;padding:0;min-height:6.2em;color:inherit}
+.hr .in{position:relative;min-height:6.2em;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
+.hr.on .in{transform:rotateY(180deg)}
+.hr .f,.hr .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:.4em;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-weight:800;font-size:.8em;line-height:1.4}
+.hr .f{background:#fff;border:2px solid var(--line)}
+.hr .f b{font-family:var(--font-display);font-size:1.4em;color:var(--teal-d)}
+.hr .b{background:linear-gradient(160deg,#fff4c7,#ffd9a8);transform:rotateY(180deg);color:#4a2a05;border:2px solid #f3c27a}
+.jar{width:min(100%,13em)}
+.room{position:relative;width:100%;border-radius:22px;background:#fff;border:2px solid var(--line);padding:.6em}
+.spots{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em}
+.spot{border:2px dashed var(--line);border-radius:16px;min-height:6em;padding:.35em;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.2em;background:var(--soft);font-weight:900;font-size:.8em;color:var(--muted);transition:all .25s}
+.spot.hot{border-color:var(--orange);background:#fff3ea}
+.spot .itm{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.15em .5em;font-size:1.05em;color:var(--ink);display:flex;align-items:center;gap:.25em;animation:pop .3s both}
+.spot .itm.bad{border-color:#c93a52;background:#ffe6ea}
+.spot .itm.good{border-color:#16915f;background:#e4f7ee}
+.spot .itm.sel{box-shadow:0 0 0 3px var(--orange)}
+.tower{position:relative;width:100%;height:min(50vh,22em);display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:1.4em}
+.tower::after{content:'';position:absolute;bottom:.6em;left:8%;right:8%;height:.8em;border-radius:6px;background:#c9b48a}
+.blk{width:70%;border-radius:10px;padding:.35em;text-align:center;font-weight:900;color:#fff;margin-top:4px;animation:drop .5s cubic-bezier(.3,1.4,.5,1) both;position:relative;z-index:1}
+.blk.base{width:86%;background:linear-gradient(160deg,var(--green),var(--green-d));font-size:1.05em;padding:.55em}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+.tower.wobble .blk:not(.base){animation:wob .5s ease-in-out 3}
+@keyframes wob{25%{transform:rotate(-6deg) translateX(-10px)}75%{transform:rotate(6deg) translateX(10px)}}
+.tower.fall .blk:not(.base){transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity 1s;transform:translate(160px,220px) rotate(60deg);opacity:0}
+.say{display:flex;flex-direction:column;gap:.5em}
+.bub{border-radius:20px;padding:.6em 1em;font-weight:900;font-size:1.05em;position:relative;animation:pop .4s both}
+.bub.hard{background:#3b3f4a;color:#fff}
+.bub.soft{background:#e4f7ee;color:#0e5a3a;border:2px solid #9fd8bd}
+.meter{width:100%;display:flex;flex-direction:column;gap:.35em}
+.scene-sv{width:100%;border-radius:22px;overflow:hidden;position:relative;background:#fff;border:2px solid var(--line)}
+.scene-sv svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer}
+.hotc{transform-box:fill-box;transform-origin:center;animation:pulseC 1.4s infinite}
+@keyframes pulseC{50%{transform:scale(1.25);opacity:.6}}
+.found .hotc{animation:none;opacity:0}
+.colorTxt{font-family:var(--font-quran);font-size:1.35em;line-height:2.2;text-align:center;background:#fff;border-radius:18px;padding:.4em .8em;border:2px solid var(--line)}
+.colorTxt button{font:inherit;border:0;background:none;border-radius:10px;padding:0 .15em;transition:background .3s,color .3s;color:var(--ink)}
+.colorTxt button.L{background:#ffe2d3;color:#9a3a12}
+.colorTxt button.R{background:#d6f1f6;color:#0d5d6c}
+.legend{display:flex;gap:.6em;justify-content:center;font-weight:900;font-size:.85em}
+.legend span{padding:.1em .7em;border-radius:10px}
+.stack{position:relative;width:100%;height:min(46vh,20em);display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:.5em}
+.wk{width:var(--w);border-radius:8px;padding:.15em;font-size:.75em;font-weight:900;text-align:center;color:#fff;margin-top:3px;animation:drop .45s cubic-bezier(.3,1.4,.5,1) both}
+.counter{font-family:var(--font-display);font-size:3em;color:var(--orange);line-height:1.1;text-align:center}
+.card-out{width:100%;border-radius:22px;padding:1em 1.2em;background:linear-gradient(160deg,#fffdf4,#fff1dc);border:3px solid var(--gold);box-shadow:0 14px 30px rgba(0,0,0,.12);text-align:center;display:flex;flex-direction:column;gap:.4em}
+.card-out h4{margin:0;font-family:var(--font-display);font-size:1.4em;color:var(--teal-d)}
+.card-out .ln2{background:#fff;border-radius:12px;padding:.3em .7em;font-weight:800;text-align:right;border:1px solid var(--line)}
+.seq{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;min-height:3.4em;width:100%;padding:.6em;border-radius:18px;background:#fff;border:2px dashed var(--line)}
+.seq span{font-family:var(--font-quran);font-size:1.4em;background:var(--teal);color:#fff;border-radius:12px;padding:0 .5em;animation:pop .35s both}
+.vpool{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center}
+.vpool button{font-family:var(--font-quran);font-size:1.3em;border-radius:12px;padding:0 .6em;border:2px solid var(--line);background:#fff;color:var(--ink)}
+.days{display:flex;flex-direction:column;gap:.35em}
+.day{display:flex;gap:.55em;align-items:center;border-radius:14px;padding:.3em .65em;text-align:right;font-weight:800;border:2px solid var(--line);background:#fff;font-size:.88em;color:var(--ink)}
+.day .d{flex:none;width:1.9em;height:1.9em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:var(--font-display)}
+.day.on{border-color:var(--gold);background:#fff7dd}
+.day.on .d{background:var(--gold);color:#3a1d0b}
+.day small{display:block;font-family:var(--font-quran);font-size:1em;color:var(--teal-d);font-weight:400}
+.win{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.4em}
+.win .crown{width:6em;animation:crown 1.2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes crown{from{transform:translateY(-120px) rotate(-30deg);opacity:0}}
+.win .nm{font-family:var(--font-display);font-size:4em;line-height:1.2;color:var(--orange);text-shadow:0 3px 0 rgba(0,0,0,.08);animation:zoom .9s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes zoom{from{transform:scale(.2);opacity:0}}
+.suspense{font-family:var(--font-display);font-size:2.4em;animation:pulseT 1s infinite}
+@keyframes pulseT{50%{opacity:.4;transform:scale(.96)}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:.6em;min-height:12em}
+.pod{display:flex;flex-direction:column;align-items:center;gap:.25em;font-weight:900}
+.pod .blk2{width:5.6em;border-radius:14px 14px 0 0;display:grid;place-items:start center;padding-top:.35em;font-family:var(--font-display);font-size:1.4em;color:#3a1d0b;animation:rise 1.1s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes rise{from{height:0!important}}
+#fw{position:fixed;inset:0;z-index:40;pointer-events:none}
+.blink{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.lit-hide{transition:opacity .8s,transform .8s}
+.lit .lit-hide{opacity:0;transform:translateY(-20px)}
+.lit-show{opacity:0;transform:scale(.4);transition:opacity .8s .3s,transform .8s .3s cubic-bezier(.3,1.5,.5,1);transform-origin:center;transform-box:fill-box}
+.lit .lit-show{opacity:1;transform:none}
+.mood-happy{display:none}.lit .mood-sad{display:none}.lit .mood-happy{display:inline}
+.spin{animation:spin 18s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flameA{animation:flick 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flick{50%{transform:scaleY(1.12) scaleX(.92)}}
+
+
+/* characters & stages */
+.stage{position:relative;width:100%;aspect-ratio:4/3;max-height:calc(100vh - 220px);border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#e7f5f7,#fdf7ea);border:2px solid var(--line);box-shadow:0 18px 40px rgba(22,50,60,.12)}
+.stage.bare{background:none;border:0;box-shadow:none;overflow:visible}
+.stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.chw{position:absolute;bottom:0;transform-origin:50% 100%;animation:chIn .7s cubic-bezier(.2,1.2,.4,1) both;filter:drop-shadow(0 10px 12px rgba(22,50,60,.18))}
+.chw img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
+.chw.flip img{transform:scaleX(-1)}
+.chw.bob{animation:chIn .7s cubic-bezier(.2,1.2,.4,1) both,bob 3.6s 1s ease-in-out infinite}
+@keyframes chIn{from{opacity:0;transform:translateY(40px) scale(.9)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-1deg)}}
+.chw.bust{overflow:hidden;border-radius:0 0 40% 40%/0 0 12% 12%}
+.mood{position:absolute;top:-4%;font-size:2.1em;background:#fff;border-radius:50%;width:1.6em;height:1.6em;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.15);animation:pop .5s .5s both;z-index:3}
+.mood .h{display:none}.lit .mood .s{display:none}.lit .mood .h{display:inline}
+.bubble{position:absolute;background:#fff;border-radius:18px;padding:.4em .8em;font-weight:900;font-size:.85em;box-shadow:0 8px 20px rgba(0,0,0,.12);border:2px solid var(--line);animation:pop .5s .6s both;z-index:3;max-width:60%;line-height:1.5}
+.bubble::after{content:'';position:absolute;bottom:-10px;width:18px;height:18px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);right:var(--tail,30%)}
+.hs{position:absolute;width:2.4em;height:2.4em;margin:-1.2em 0 0 -1.2em;border-radius:50%;border:0;display:grid;place-items:center;font-size:.9em;color:#fff;z-index:4;box-shadow:0 0 0 0 rgba(243,112,69,.6);animation:hsP 1.4s infinite}
+.hs.done{animation:none;opacity:.95;box-shadow:0 0 0 4px #fff}
+@keyframes hsP{70%{box-shadow:0 0 0 18px rgba(243,112,69,0)}}
+/* cover */
+.hero{max-width:1400px;min-height:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(12px,3vw,50px);align-items:center}
+.hero .ttlbox{display:flex;flex-direction:column;gap:.7em;align-items:flex-start}
+.hero .kick{font-family:var(--font-display);color:var(--orange);font-size:1.25em;display:flex;align-items:center;gap:.4em}
+.hero .kick::before{content:'';width:2.2em;height:3px;background:var(--orange);border-radius:3px}
+.hero h1{font-size:4.6em;line-height:1;color:var(--ink);margin:0}
+.hero h1 b{color:var(--teal-d);display:block;font-size:.62em;margin-top:.15em}
+.hero .vchip{font-family:var(--font-quran);font-size:1.25em;background:#fff;border:2px solid var(--line);border-radius:999px;padding:.05em 1em;color:var(--teal-d)}
+.hero .gchips{display:flex;gap:.5em;flex-wrap:wrap}
+.hero .gchips span{display:flex;align-items:center;gap:.4em;font-weight:900;background:#fff;border-radius:14px;padding:.25em .8em;border:2px solid var(--line);font-size:.9em}
+.hero .gchips i{width:.9em;height:.9em;transform:rotate(45deg);border-radius:3px;display:block}
+.arch{position:absolute;left:50%;bottom:8%;width:62%;height:84%;transform:translateX(-50%);border-radius:50% 50% 0 0/38% 38% 0 0;background:linear-gradient(180deg,#22acc4,#137d91);box-shadow:inset 0 0 0 10px rgba(255,255,255,.35)}
+.arch::after{content:'';position:absolute;inset:7%;border-radius:inherit;background:linear-gradient(180deg,#fdf1d4,#fbe0c4)}
+.floorline{position:absolute;left:4%;right:4%;bottom:5%;height:12%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(22,50,60,.22),transparent 70%)}
+.fgem{position:absolute;width:3.2em;height:3.2em;transform:rotate(45deg);border-radius:10px;border:4px solid #fff;box-shadow:0 10px 22px rgba(0,0,0,.18);animation:fg 4s ease-in-out infinite;z-index:2}
+@keyframes fg{50%{transform:rotate(45deg) translateY(-12px)}}
+/* trail drag */
+.trail{touch-action:none}
+.trail .me{cursor:grab;width:1.4em;height:1.4em;margin:-.65em -.7em 0 0}
+.trail.drag .me,.trail.drag .done{transition:none}
+.tip{position:absolute;bottom:2.4em;transform:translateX(50%);background:var(--ink);color:#fff;border-radius:10px;padding:.15em .6em;font-size:.68em;font-weight:900;white-space:nowrap;display:none;pointer-events:none}
+.trail.drag .tip{display:block}
+/* building */
+.bld{position:relative;width:100%;height:min(56vh,24em);display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:2.2em;background:linear-gradient(180deg,#cfeef4 0%,#fdf3df 75%);border-radius:24px;border:2px solid var(--line);overflow:hidden}
+.bld::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2.2em;background:repeating-linear-gradient(90deg,#8fc49a 0 14px,#7fb88b 14px 28px)}
+.bld .sun{position:absolute;top:8%;left:10%;width:3.2em;height:3.2em;border-radius:50%;background:radial-gradient(circle,#fff6d0,#f4b942 60%,#e08a2e);box-shadow:0 0 30px #f4b942}
+.fl{position:relative;z-index:1;width:64%;height:3em;margin-top:-2px;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:.82em;text-shadow:0 1px 2px rgba(0,0,0,.4);
+ background:repeating-linear-gradient(90deg,transparent 0 8%,rgba(255,255,255,.75) 8% 18%,transparent 18% 26%),var(--c);background-size:100% 46%;background-repeat:repeat-x;background-position:0 50%;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.25);animation:drop .5s cubic-bezier(.3,1.4,.5,1) both}
+.fl span{background:var(--c);padding:0 .6em;border-radius:8px}
+.fl.base{width:84%;height:3.6em;border-radius:4px;background:repeating-linear-gradient(0deg,#7a6a55 0 2px,transparent 2px 1.2em),repeating-linear-gradient(90deg,#7a6a55 0 2px,#a89276 2px 3em);font-size:.95em}
+.fl.base span{background:#2f8f68}
+.fl.roof{height:2.6em;width:70%;background:none;box-shadow:none}
+.fl.roof::before{content:'';position:absolute;inset:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:#c9531f}
+.bld.wobble .fl:not(.base){animation:wob .5s ease-in-out 3}
+.bld.fall .fl:not(.base){transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity 1s;transform:translate(160px,260px) rotate(60deg);opacity:0}
+/* vignette */
+.vig{position:relative;width:100%;aspect-ratio:4/3;border-radius:26px;overflow:hidden;border:2px solid var(--line);box-shadow:0 18px 40px rgba(22,50,60,.12)}
+.vig .big{position:absolute;font-size:5.5em;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.vig .cap2{position:absolute;bottom:4%;left:4%;right:4%;margin:auto;width:fit-content;background:rgba(255,255,255,.95);border-radius:16px;padding:.2em 1em;font-weight:900;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.12);animation:pop .5s .3s both}
+@keyframes ring{10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}50%{transform:none}}
+@keyframes steam{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-60px);opacity:0}}
+@keyframes walk{from{transform:translateX(70%)}to{transform:translateX(-10%)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-70px)}}
+@keyframes twinkle{50%{opacity:.2}}
+@keyframes blinkEye{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+/* pose images */
+.pz{position:absolute;width:auto;filter:drop-shadow(0 10px 12px rgba(22,50,60,.18));animation:pzIn .7s cubic-bezier(.2,1.2,.4,1) both;user-select:none;pointer-events:none;transition:left .8s cubic-bezier(.3,1.2,.5,1),bottom .8s,height .6s}
+.pz.mirror{transform:scaleX(-1)}
+.pz.swapin{animation:swapIn .55s cubic-bezier(.2,1.3,.4,1) both}
+.pz.bobp{animation:pzIn .7s cubic-bezier(.2,1.2,.4,1) both,bobp 3.4s 1s ease-in-out infinite}
+@keyframes pzIn{from{opacity:0;translate:0 40px}}
+@keyframes swapIn{from{opacity:0;scale:.9}}
+@keyframes bobp{50%{translate:0 -6px}}
+.pz.ghost{opacity:0!important;animation:none}
+.thumbs{display:flex;gap:.5em;justify-content:center}
+.thumb{width:4.2em;height:4.2em;border-radius:18px;border:3px solid var(--line);background:#fff;display:grid;place-items:center;font-size:1.8em;box-shadow:0 6px 14px rgba(0,0,0,.08);transition:all .25s}
+.thumb.on{border-color:var(--orange);background:#fff3ea;transform:translateY(-4px)}
+.thumb.pulse{animation:hsP 1.4s infinite}
+.capline{text-align:center;font-weight:900;color:var(--teal-d);min-height:1.6em;animation:pop .4s both}
+.spark{position:absolute;font-size:1.8em;animation:twinkle 1.4s infinite;pointer-events:none}
+
+@media (max-width:820px){
+  body{font-size:16px}
+  .scene{grid-template-columns:1fr;gap:10px;align-items:start}
+  .art{order:-1}
+  .art>svg{max-height:30vh}
+  .opts,.modes,.grid2{grid-template-columns:1fr}
+  .hour{grid-template-columns:repeat(2,1fr)}
+  h2{font-size:1.45em}
+  .cover h1{font-size:2.5em}
+  .brand .ttl,.lb{display:none}
+  .ayah{font-size:1.25em}
+  .gem .gl{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero h1{font-size:2.8em}
+  .stage,.vig{max-height:34vh;aspect-ratio:auto;height:34vh}
+  .bld{height:36vh}
+  #ms svg{max-height:22vh}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* ===== episode 2 additions ===== */
+.arch.night{background:linear-gradient(180deg,#3f5aa8,#2b3f7a)}
+.arch.night::after{background:linear-gradient(180deg,#1d2a55,#3f4f8a 70%,#6b6fa3)}
+.arch.night svg{position:absolute;inset:7%;width:86%;height:86%;z-index:1;border-radius:50% 50% 0 0/38% 38% 0 0}
+.seed{position:absolute;width:.55em;height:.55em;margin:-.275em 0 0 -.275em;border-radius:50%;z-index:3;background:radial-gradient(circle at 35% 35%,#fff6c8,#e0a526 60%,#a8741a);box-shadow:0 0 0 0 rgba(224,165,38,.6),0 0 18px 6px rgba(255,214,110,.75);animation:seedP 2.2s ease-in-out infinite}
+.seed.late{opacity:0;animation:seedIn .6s 1.4s forwards,seedP 2.2s 2s ease-in-out infinite}
+@keyframes seedIn{to{opacity:1}}
+@keyframes seedP{50%{box-shadow:0 0 0 12px rgba(224,165,38,0),0 0 30px 12px rgba(255,214,110,.95)}}
+.gauge{height:1.2em;border-radius:999px;background:var(--soft);border:2px solid var(--line);overflow:hidden}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f8f68,#e0a526,#d9663a);transition:width .08s}
+.btn.hold{user-select:none;-webkit-user-select:none;touch-action:none}
+.btn.hold:active{transform:scale(.96)}
+.opt.vote{position:relative}
+.opt.vote .vc{margin-inline-start:auto;font-family:var(--font-display);font-size:1.3em;color:var(--teal-d);min-width:1.6em;text-align:center}
+.moonbtn{position:absolute;left:76%;top:12%;width:16%;aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 40% 40%,#fffbe6,#f3df9a);box-shadow:0 0 30px 8px rgba(255,240,180,.5);cursor:pointer;transform:scale(calc(.7 + var(--m,0)*.12));transition:transform .6s;animation:pulseM 2s ease-in-out infinite}
+.moonbtn:disabled{cursor:default;animation:none}
+@keyframes pulseM{50%{box-shadow:0 0 44px 16px rgba(255,240,180,.75)}}
+.doorx{position:absolute;left:38%;bottom:16%;width:20%;height:42%;background:#3a2a1e;border:6px solid #8a6a48;border-bottom:0;border-radius:40% 40% 0 0/20% 20% 0 0;overflow:hidden;perspective:300px}
+.doorx i{position:absolute;inset:0;background:linear-gradient(90deg,#8a5a33,#a8724a);transform-origin:right;transition:transform 1.4s cubic-bezier(.3,1,.4,1)}
+.doorx.open{background:radial-gradient(circle at 50% 70%,#fff3c4,#ffd27a 60%,#e0a526);box-shadow:0 0 60px 20px rgba(255,214,110,.6)}
+.doorx.open i{transform:rotateY(-80deg)}
+.saycard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:.5em .9em;font-weight:800;min-height:2.4em;box-shadow:0 6px 14px rgba(0,0,0,.06);animation:pop .4s both}
+.thumb.ph{width:5.6em;height:6.4em;flex-direction:column;display:flex;align-items:center;justify-content:flex-end;padding:.2em;font-size:1em;overflow:hidden;cursor:pointer}
+.thumb.ph img{height:4.6em;width:auto;object-fit:contain}
+.thumb.ph small{font-size:.62em;font-weight:900;line-height:1.3;text-align:center}
+.thumb.ph.on{border-color:var(--green);background:#eaf6ef}
+.thumb.ph:hover{transform:translateY(-3px)}
+.book{background:#fffdf5;border:2px solid var(--line);border-radius:6px 16px 16px 6px;border-inline-start:10px solid #8a6a48;padding:.5em .8em;display:flex;flex-direction:column;gap:.25em;min-height:5em;transition:box-shadow .6s}
+.book .bl{animation:pop .4s both;font-weight:700;border-bottom:1px dashed var(--line)}
+.book .bl b{font-family:var(--font-display);color:var(--teal-d);margin-inline-end:.4em}
+.book.glow{box-shadow:0 0 0 4px rgba(224,165,38,.4),0 0 40px rgba(224,165,38,.5)}
+.legend{display:flex;flex-wrap:wrap;gap:.4em .9em;font-weight:800;font-size:.8em}
+.legend i{display:inline-block;width:.9em;height:.9em;border-radius:50%;margin-inline-end:.3em;vertical-align:middle;border:1px solid rgba(0,0,0,.2)}
+.stage.crack .half{position:absolute;top:18%;bottom:8%;width:42%;background:radial-gradient(circle at 60% 40%,#a39a8c,#5f574d);border:3px solid #4a443c;z-index:2;animation:crackL 1.2s .3s forwards}
+.stage.crack .half.l{left:8%;border-radius:60% 10% 10% 50%}
+.stage.crack .half.r{right:8%;border-radius:10% 60% 50% 10%;animation-name:crackR}
+@keyframes crackL{to{transform:translateX(-30%) rotate(-12deg)}}
+@keyframes crackR{to{transform:translateX(30%) rotate(12deg)}}
+.stage.zoomin svg.bg{animation:zin 1.6s ease-in forwards;transform-origin:63% 36%}
+@keyframes zin{to{transform:scale(2.4)}}
+.beam{position:absolute;left:43%;top:0;width:6%;height:0;background:linear-gradient(180deg,rgba(255,240,180,.0),rgba(255,240,180,.8));animation:beam 1.4s ease-in forwards;z-index:2;border-radius:0 0 50% 50%}
+@keyframes beam{to{height:88%}}
+.lensbox{cursor:none;touch-action:none}
+.lensbox .lay{position:absolute;inset:0}
+.lensbox .lay.zoom{transform:scale(4);opacity:0;clip-path:circle(0 at 50% 50%)}
+.lensbox .ring{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;border:6px solid #3f5aa8;box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.3);transform:translate(-50%,-50%);pointer-events:none;opacity:0;z-index:3}
+.lensbox .ring::after{content:'';position:absolute;right:-26%;bottom:-26%;width:34%;height:12%;background:#8a6a48;border-radius:6px;transform:rotate(45deg)}
+.lensbox.got{cursor:default}
+.darkbox{cursor:crosshair;touch-action:none}
+.darkbox .dark{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at var(--x,30%) var(--y,30%),transparent 0,transparent 11%,rgba(4,5,10,.97) 15%);transition:opacity 1.2s;pointer-events:none}
+.mizan{width:100%;max-width:34em}
+.mizan svg{width:100%;height:auto}
+/* v2 */
+.row.bks{display:grid;grid-template-columns:1fr 1fr;gap:.7em;width:100%;margin-top:.3em}
+.bks .bk{background:var(--c);color:#fff;opacity:1;min-height:4.4em;font-size:1.15em;box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.1);cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+.bks .bk:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.bks .bk.hot{transform:scale(1.05);outline:4px solid #fff;outline-offset:-8px}
+.btn.hold,.nocm{-webkit-touch-callout:none!important;-webkit-user-select:none!important;user-select:none!important;touch-action:none}
+.tapstage{cursor:pointer}
+.ph-real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.counter.big{font-size:3em;line-height:1}
+.favs{display:grid;grid-template-columns:repeat(4,1fr);gap:.45em}
+.fav{border:2px solid var(--line);background:#fff;border-radius:14px;padding:.25em;display:flex;flex-direction:column;align-items:center;gap:.1em;cursor:pointer;font:inherit;font-weight:800;font-size:.78em;line-height:1.25;transition:transform .2s}
+.fav img{height:3.6em;width:auto;object-fit:contain}
+.fav.on{border-color:var(--green);background:#eaf6ef}
+.fav:hover{transform:translateY(-3px)}
+.habits{display:flex;flex-direction:column;gap:.35em}
+.habit{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.45em;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.3em .55em;font-weight:800;font-size:.9em}
+.habit .tm{font-size:.75em;background:var(--soft);border-radius:8px;padding:.1em .45em;color:var(--teal-d)}
+.habit button{border:2px solid var(--line);background:#fff;border-radius:10px;font:inherit;font-size:.8em;font-weight:900;padding:.15em .5em;cursor:pointer}
+.habit button.y.on{background:var(--green);border-color:var(--green);color:#fff}
+.habit button.n.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.habit.pick{outline:3px solid var(--gold);outline-offset:2px}
+.meter{height:1.1em;border-radius:999px;background:var(--soft);border:2px solid var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0a526,#2f8f68);transition:width .5s}
+.vmap{display:flex;flex-wrap:wrap;gap:.35em;font-family:var(--font-quran);font-size:1.25em;line-height:2;justify-content:center;background:linear-gradient(160deg,#2b3f7a,#3f5aa8);color:#fff;border-radius:18px;padding:.5em .8em}
+.vmap button{border:0;border-radius:12px;padding:0 .35em;background:rgba(255,255,255,.08);color:#fff;font:inherit;cursor:pointer;transition:background .3s}
+.vmap button.on{background:var(--gold);color:#1d2440}
+.vmap button.seen{box-shadow:inset 0 -3px 0 var(--gold)}
+.realbox{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.15);background:#111}
+.realbox img.pile{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.3,1,.4,1);transform-origin:56% 33%}
+.realbox.zoom img.pile{transform:scale(6)}
+.realbox .ring2{position:absolute;left:56%;top:33%;width:12%;aspect-ratio:1;border:4px solid #fff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 999px rgba(0,0,0,.35);transition:opacity .6s}
+.realbox.zoom .ring2{opacity:0}
+.scalebox{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff,#ece4d4);box-shadow:0 10px 24px rgba(0,0,0,.12)}
+.scalebox .world{position:absolute;left:0;right:0;bottom:16%;height:0;transform-origin:78% 100%;transition:transform .2s}
+.scalebox .world img{position:absolute;bottom:0;transform:translateX(-50%)}
+.scalebox .table{position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(#c9a87a,#a8885a)}
+.cmp{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em}
+.cmp div{background:#fff;border:2px solid var(--line);border-radius:12px;text-align:center;font-weight:800;font-size:.8em;padding:.2em}
+.cmp img{height:2.4em;width:auto;object-fit:contain;display:block;margin:0 auto}
+.rockstage{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#f6f1e6,#d9cdb6)}
+.rockstage .rk{position:absolute;left:8%;top:14%;width:84%;transition:transform 1.4s cubic-bezier(.3,1,.4,1)}
+.rockstage .rk.l{clip-path:polygon(0 0,52% 0,46% 35%,55% 60%,47% 100%,0 100%)}
+.rockstage .rk.r{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,55% 60%,46% 35%)}
+.rockstage.open .rk.l{transform:translateX(-22%) rotate(-10deg)}
+.rockstage.open .rk.r{transform:translateX(22%) rotate(10deg)}
+.rockstage .rseed{position:absolute;left:50%;top:50%;width:6%;transform:translate(-50%,-50%) scale(.2);opacity:0;transition:all .8s 1s;filter:drop-shadow(0 0 12px rgba(255,214,110,.95))}
+.rockstage.open .rseed{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.nightrock{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#07080c;cursor:none;touch-action:none}
+.nightrock img.rb{position:absolute;left:6%;top:6%;width:88%;filter:brightness(.85)}
+.nightrock img.ant{position:absolute;width:7%;transform:translate(-50%,-50%);filter:brightness(.7)}
+.nightrock .dark{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--x,30%) var(--y,30%),rgba(255,240,200,.22) 0,rgba(255,240,200,.08) 13%,rgba(3,4,8,.93) 20%);transition:opacity 1.2s}
+.nightrock .beam2{position:absolute;z-index:3;width:24%;aspect-ratio:1;left:var(--x,30%);top:var(--y,30%);transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 60px 20px rgba(255,236,180,.25);pointer-events:none}
+.nightrock.lit .dark{opacity:0}
+.nightrock.lit .beam2{display:none}
+.lensbox2{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#f6f1e6,#d9cdb6);cursor:none;touch-action:none}
+.lensbox2 .lay{position:absolute;inset:0}
+.lensbox2 .lay img.rk{position:absolute;left:6%;top:10%;width:88%}
+.lensbox2 .lay img.sd{position:absolute;width:.9%;transform:translate(-50%,-50%)}
+.lensbox2 .lay.zoom{transform:scale(4);opacity:0;clip-path:circle(0 at 50% 50%)}
+.lensbox2 .ring{position:absolute;width:40%;aspect-ratio:1;border-radius:50%;border:6px solid #3f5aa8;box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.3);transform:translate(-50%,-50%);pointer-events:none;opacity:0;z-index:3}
+.lensbox2 .ring::after{content:'';position:absolute;right:-26%;bottom:-26%;width:34%;height:12%;background:#8a6a48;border-radius:6px;transform:rotate(45deg)}
+.lensbox2.got{cursor:default}
+.startover{margin-top:.6em}
+
+</style>
+</head>
+<body>
+<canvas id="fw" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="brand"><span class="logo-t">رفاق</span><span class="ttl">آية… وماذا بعد؟ · وصايا لقمان (٢)</span></div>
+  <div class="sp"></div>
+  <span class="chip lead1" id="leader" style="display:none"></span>
+  <button class="chip" id="bTips" type="button">📋 <span class="lb">للمعلم</span></button>
+  <button class="chip" id="bStudents" type="button">👥 <span class="lb">الطلاب</span></button>
+  <button class="chip" id="bPick" type="button">🎲 <span class="lb">مين يجاوب؟</span></button>
+  <button class="chip" id="bTimer" type="button">⏱ <span class="lb">تايمر</span></button>
+  <button class="chip" id="bMute" type="button" aria-label="الصوت">🔊</button>
+  <button class="chip" id="bMenu" type="button">☰ <span class="lb">الفهرس</span></button>
+  <button class="chip" id="bFull" type="button" aria-label="ملء الشاشة">⛶</button>
+</header>
+
+<main id="main"></main>
+
+<div class="strip" id="strip"></div>
+<footer class="bottom">
+  <button class="nb" id="prev" type="button">→ رجوع</button>
+  <button class="nb" id="rst" type="button" style="background:var(--teal);box-shadow:0 4px 0 var(--teal-d)" title="ترجّع الصفحة دي زي ما كانت">↺ <span class="lb">إعادة الصفحة</span></button>
+  <div class="trail" id="trail" title="رحلة الوصايا">
+    <div class="ln"></div><div class="done" id="tDone"></div>
+    <div id="gems"></div>
+    <div class="me" id="tMe"></div><div class="tip" id="tTip"></div>
+  </div>
+  <span id="cnt" style="font-weight:900;font-size:.72em;white-space:nowrap"></span>
+  <button class="nb" id="next" type="button">كمّل ←</button>
+</footer>
+
+<div class="ov" id="ov"><div class="panel" id="panel"></div></div>
+<div class="ring" id="ring" title="اضغط لإيقاف التايمر"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="rgba(22,50,60,.9)" stroke="rgba(255,255,255,.15)" stroke-width="8"/><circle id="ringC" cx="50" cy="50" r="44" fill="none" stroke="#f4b942" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><div class="v" id="ringV">0:30</div></div>
+<div class="toast" id="toast"></div>
+<div class="auto" id="auto"><span>⏭ الصفحة الجاية…</span><button type="button" id="autoX">✋ استنى</button><i></i></div>
+
+<script>
+(function(){
+'use strict';
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>String(s).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LET=['أ','ب','ج','د'];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function toast(m){const t=$('#toast');t.innerHTML=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2300);}
+function confetti(n,x,y){if(reduce)return;const c=['#f4b942','#f37045','#22acc4','#2f8f68','#fbc2a7','#8bc7d7'];n=n||30;
+  for(let i=0;i<n;i++){const d=document.createElement('span');d.className='conf';d.style.left=((x??innerWidth/2)+(Math.random()*100-50))+'px';d.style.top=((y??innerHeight*.45))+'px';
+    d.style.background=c[i%c.length];d.style.setProperty('--dx',(Math.random()*640-320)+'px');d.style.setProperty('--dy',(Math.random()*-400+80)+'px');d.style.setProperty('--r',(Math.random()*900)+'deg');
+    if(i%3===0)d.style.borderRadius='50%';document.body.appendChild(d);setTimeout(()=>d.remove(),1400);}}
+function shake(e){if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');}
+function lamp(v){document.documentElement.style.setProperty('--lamp',String(v||0));}
+
+/* ============ state ============ */
+const KEY='rifaq-luqman-2-v1';
+const fresh=()=>({i:0,students:[],s:{},done:{},days:[],writes:{},picks:[],mute:false});
+let ST=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw)ST=Object.assign(fresh(),JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}}
+const sv=id=>(ST.s[id]=ST.s[id]||{});
+
+/* ============ sound ============ */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}if(AC.state==='suspended')AC.resume();return AC;}
+function tone(f,t0,dur,type,vol,f2){if(ST.mute)return;const c=ac();if(!c)return;const t=c.currentTime+t0;const o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur+.05);}
+function noise(t0,dur,vol,freq,q,type){if(ST.mute)return;const c=ac();if(!c)return;const len=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);
+  const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=freq||1000;f.Q.value=q||1;const g=c.createGain();g.gain.value=vol||.15;s.connect(f);f.connect(g);g.connect(c.destination);s.start(c.currentTime+t0);}
+const SFX={
+  click:()=>tone(700,0,.05,'triangle',.06),
+  star:()=>{[1046,1318,1568,2093].forEach((f,i)=>tone(f,i*.07,.35,'triangle',.11));},
+  ok:()=>{tone(784,0,.14,'sine',.17);tone(1175,.11,.3,'sine',.17);},
+  no:()=>{tone(260,0,.16,'triangle',.12,200);tone(200,.13,.22,'triangle',.12,160);},
+  page:()=>{noise(0,.18,.05,3000,.7);tone(523,0,.3,'sine',.03);},
+  pop:()=>tone(420,0,.09,'sine',.14,900),
+  flip:()=>{noise(0,.12,.08,2400,1.2);tone(600,0,.08,'sine',.05,900);},
+  gem:()=>{[1568,2093,2637].forEach((f,i)=>tone(f,i*.06,.4,'sine',.1));},
+  thud:()=>{tone(110,0,.25,'sine',.25,60);noise(0,.15,.12,300,1);},
+  crash:()=>{noise(0,.8,.25,700,.6);tone(150,0,.5,'square',.06,60);},
+  whoosh:()=>noise(0,.5,.12,800,.5),
+  tick:()=>tone(1500,0,.035,'square',.04),
+  alarm:()=>{for(let i=0;i<4;i++){tone(880,i*.32,.15,'square',.07);tone(660,i*.32+.16,.15,'square',.07);}},
+  fanfare:()=>{[[523,0,.18],[659,.16,.18],[784,.32,.18],[1046,.48,.35],[784,.86,.16],[1046,1.02,.8]].forEach(p=>{tone(p[0],p[1],p[2],'triangle',.15);tone(p[0]/2,p[1],p[2],'sine',.08);});},
+  drum:n=>{for(let i=0;i<n;i++)noise(i*.07,.06,.14+i/n*.1,160,1.2);},
+  harsh:()=>{tone(180,0,.3,'sawtooth',.08,140);},
+  soft:()=>{[523,659,784].forEach((f,i)=>tone(f,i*.12,.5,'sine',.08));}
+};
+function setMuteIcon(){$('#bMute').textContent=ST.mute?'🔇':'🔊';}
+$('#bMute').onclick=()=>{ST.mute=!ST.mute;save();setMuteIcon();if(!ST.mute)SFX.ok();};
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+
+/* ============ ART ============ */
+function kid(o){var x=o.x||0,y=o.y||0,s=o.s||1,skin=o.skin||'#f1c6a2',shirt=o.shirt||'#22acc4',hair=o.hair||'#2b1d14',mood=o.mood||'happy',flip=o.flip?-1:1;
+  var face='<circle class="blink" cx="-9" cy="-4" r="3.2" fill="#2b1d14"/><circle class="blink" cx="9" cy="-4" r="3.2" fill="#2b1d14"/><circle cx="-15" cy="6" r="4" fill="#f59a8a" opacity=".5"/><circle cx="15" cy="6" r="4" fill="#f59a8a" opacity=".5"/>';
+  var sad='<path class="mood-sad" d="M-8 13 Q0 7 8 13" stroke="#2b1d14" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  var happy='<path class="mood-happy" d="M-9 9 Q0 19 9 9" stroke="#2b1d14" stroke-width="2.6" fill="#fff" stroke-linecap="round"/>';
+  var mouth=mood==='swap'?sad+happy:mood==='happy'?happy.replace('mood-happy',''):mood==='think'?'<path d="M-6 12 L6 11" stroke="#2b1d14" stroke-width="2.6" stroke-linecap="round"/>':mood==='wow'?'<ellipse cx="0" cy="12" rx="5" ry="6" fill="#2b1d14"/>':sad.replace('mood-sad','');
+  var head=o.hijab?'<path d="M-34 4 Q-36 -36 0 -38 Q36 -36 34 4 L38 40 L-38 40 Z" fill="'+o.hijab+'"/><circle cx="0" cy="0" r="24" fill="'+skin+'"/><path d="M-26 -6 Q0 -34 26 -6 Q20 -26 0 -28 Q-20 -26 -26 -6Z" fill="'+o.hijab+'"/>'
+    :'<circle cx="0" cy="0" r="27" fill="'+skin+'"/><path d="M-28 -4 Q-30 -32 0 -32 Q30 -32 28 -6 Q20 -20 6 -18 Q-6 -26 -16 -16 Q-24 -12 -28 -4Z" fill="'+hair+'"/>';
+  return '<g transform="translate('+x+','+y+') scale('+(s*flip)+','+s+')"><path d="M-36 120 Q-40 46 0 40 Q40 46 36 120Z" fill="'+shirt+'"/><path d="M-14 42 Q0 54 14 42" stroke="rgba(0,0,0,.15)" stroke-width="3" fill="none"/>'+head+face+mouth+(o.extra||'')+'</g>';}
+const hamza=o=>kid(Object.assign({shirt:'#22acc4',hair:'#3a2414'},o));
+const reem=o=>kid(Object.assign({hijab:'#f37045',shirt:'#fbc2a7'},o));
+var DEFS='<defs><radialGradient id="gGold"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#f4b942"/><stop offset="1" stop-color="#e08a2e"/></radialGradient><linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22acc4"/><stop offset="1" stop-color="#137d91"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="6"/></filter></defs>';
+function svg(vb,body,cls,st){return '<svg viewBox="'+vb+'" class="'+(cls||'')+'" '+(st?'style="'+st+'"':'')+' xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'+DEFS+body+'</svg>';}
+const T=(x,y,t,sz,c,w)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Cairo" font-weight="'+(w||900)+'" font-size="'+(sz||16)+'" fill="'+(c||'#16323c')+'">'+t+'</text>';
+function lantern(x,y,s){return '<g transform="translate('+x+','+y+') scale('+(s||1)+')"><line x1="0" y1="-60" x2="0" y2="-20" stroke="#a87b4a" stroke-width="3"/><path d="M-26 -20 h52 l-8 16 h-36z" fill="#c9a24a"/><path d="M-34 -4 h68 l-8 110 h-52z" fill="rgba(244,185,66,.25)" stroke="#c9a24a" stroke-width="5"/><circle cx="0" cy="54" r="70" fill="rgba(244,185,66,.25)" filter="url(#soft)"/><path class="flameA" d="M0 30 q16 22 0 40 q-16 -18 0 -40z" fill="url(#gGold)"/><path d="M-26 106 h52 l-10 16 h-32z" fill="#c9a24a"/></g>';}
+function gem(x,y,r,c,lbl){return '<g transform="translate('+x+','+y+')"><path d="M0 '+(-r)+' L'+r+' 0 L0 '+r+' L'+(-r)+' 0Z" fill="'+c+'" stroke="#fff" stroke-width="4"/><path d="M0 '+(-r)+' L'+(r*.45)+' 0 L0 '+r+'Z" fill="rgba(255,255,255,.28)"/>'+(lbl?T(0,r+26,lbl,16):'')+'</g>';}
+
+/* ---- real characters (PNG) ---- */
+const CHN={hamza:'حمزة',reem:'ريم',omar:'عمر',malak:'ملك'};
+function CH(n,o){o=o||{};const w=o.w||30,x=o.x??35,b=o.b??0;let st=`left:${x}%;width:${w}%;bottom:${b}%;animation-delay:${o.d||0}s;`;
+  let inner=`<img src="img/${n}.webp" alt="${CHN[n]}">`;
+  if(o.bust){st+=`height:${o.bust}%;`;}
+  if(o.z)st+=`z-index:${o.z};`;
+  const md=o.mood?`<span class="mood" style="${o.flip?'left':'right'}:-8%"><span class="s">${o.mood[0]}</span><span class="h">${o.mood[1]||o.mood[0]}</span></span>`:'';
+  return `<div class="chw${o.flip?' flip':''}${o.bob?' bob':''}${o.bust?' bust':''}" style="${st}">${inner}${md}</div>`;}
+const BUB=(t,x,y,tail,w)=>`<div class="bubble" style="left:${x}%;top:${y}%;--tail:${tail||30}%;${w?'max-width:'+w+'%':''}">${t}</div>`;
+const STAGE=(bg,inner,cls,st)=>`<div class="stage ${cls||''}" ${st?`style="${st}"`:''}>${bg?`<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${DEFS}${bg}</svg>`:''}${inner}</div>`;
+/* ---- silhouettes for adults (we never show faces of adults / Luqman) ---- */
+function manSil(x,y,s,c,extra){c=c||'#16323c';return `<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><circle cx="0" cy="-232" r="17"/><path d="M-13 -228 Q0 -200 13 -228 Q12 -210 0 -206 Q-12 -210 -13 -228Z"/><rect x="-7" y="-214" width="14" height="14"/><path d="M-34 -200 Q0 -212 34 -200 L40 -112 Q36 -106 30 -112 L27 -150 L24 -104 L22 0 L4 0 L1 -96 L-1 -96 L-4 0 L-22 0 L-24 -104 L-27 -150 L-30 -112 Q-36 -106 -40 -112Z"/>${extra||''}</g>`;}
+function womanSil(x,y,s,c,extra){c=c||'#16323c';return `<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><path d="M-21 -226 Q-24 -262 0 -264 Q24 -262 21 -226 L32 -196 L-32 -196Z"/><path d="M-32 -200 Q0 -212 32 -200 L38 -120 L50 0 L-50 0 L-38 -120Z"/>${extra||''}</g>`;}
+function sitSil(x,y,s,c,flip){c=c||'#16323c';return `<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})" fill="${c}"><circle cx="0" cy="-118" r="16"/><path d="M-12 -114 Q0 -92 12 -114 Q10 -100 0 -97 Q-10 -100 -12 -114Z"/><path d="M-28 -96 Q0 -106 28 -96 L34 -30 L-34 -30Z"/><ellipse cx="0" cy="-16" rx="56" ry="18"/><path d="M26 -84 Q50 -70 44 -46" stroke="${c}" stroke-width="12" fill="none" stroke-linecap="round"/></g>`;}
+function sunsetBg(){return `<defs><linearGradient id="ss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b26b"/><stop offset=".55" stop-color="#fbd6a6"/><stop offset="1" stop-color="#fdeccf"/></linearGradient></defs><rect width="400" height="300" fill="url(#ss)"/><circle cx="290" cy="170" r="46" fill="#fff4d6" opacity=".9"><animate attributeName="r" values="44;48;44" dur="5s" repeatCount="indefinite"/></circle><path d="M0 220 Q100 180 200 205 T400 195 V300 H0Z" fill="#e7a66f" opacity=".7"/><path d="M0 245 Q120 225 240 240 T400 235 V300 H0Z" fill="#c9784a" opacity=".55"/>
+ <g fill="#16323c"><rect x="70" y="150" width="12" height="95" rx="4"/><ellipse cx="76" cy="135" rx="62" ry="40"/><ellipse cx="40" cy="155" rx="34" ry="22"/><ellipse cx="112" cy="152" rx="36" ry="22"/></g>
+ <g fill="none" stroke="#16323c" stroke-width="2"><path d="M250 70 q6 -6 12 0 q6 -6 12 0"><animateTransform attributeName="transform" type="translate" values="0 0;-60 -10;0 0" dur="14s" repeatCount="indefinite"/></path><path d="M300 90 q5 -5 10 0 q5 -5 10 0"><animateTransform attributeName="transform" type="translate" values="0 0;-50 6;0 0" dur="11s" repeatCount="indefinite"/></path></g>`;}
+function luqmanScene(lbl){return sunsetBg()+sitSil(170,262,1.05)+sitSil(250,262,.72,'#1f4a55',true)+(lbl?`<g>${[0,1,2].map(i=>`<path d="M0 6 C-6 -2 -14 4 0 14 C14 4 6 -2 0 6Z" fill="#f37045" transform="translate(${205+i*18},${150-i*22}) scale(${1.2-i*.2})"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${i*.6}s" repeatCount="indefinite"/></path>`).join('')}</g>`:'');}
+
+/* ---- pose system ---- */
+const PZ=(n,o)=>{o=o||{};return `<img class="pz${o.cls?' '+o.cls:''}"${o.id?` id="${o.id}"`:''} src="img/p/${n}.webp" alt="" style="left:${o.x??30}%;bottom:${o.b??2}%;height:${o.h??80}%;animation-delay:${o.d||0}s;${o.z?'z-index:'+o.z+';':''}">`;};
+function swap(img,n,o){if(!img)return;img.classList.remove('swapin','bobp');void img.offsetWidth;img.src='img/p/'+n+'.webp';if(o){if(o.x!=null)img.style.left=o.x+'%';if(o.h!=null)img.style.height=o.h+'%';if(o.b!=null)img.style.bottom=o.b+'%';}img.classList.add('swapin');}
+const BG={
+ room:(wall,floor,extra)=>`<rect width="400" height="300" fill="${wall||'#f6ecdc'}"/><rect y="236" width="400" height="64" fill="${floor||'#d9c2a0'}"/><rect y="232" width="400" height="6" fill="rgba(0,0,0,.06)"/>${extra||''}`,
+ window:(x,y,night)=>`<g transform="translate(${x},${y})"><rect width="70" height="80" rx="6" fill="${night?'#1d3557':'#cdeefa'}" stroke="#a8885a" stroke-width="6"/><path d="M35 0v80M0 40h70" stroke="#a8885a" stroke-width="4"/>${night?'<circle cx="52" cy="20" r="8" fill="#fff6d6"/>':'<circle cx="52" cy="20" r="9" fill="#ffd27a"/>'}</g>`,
+ door:(x)=>`<g transform="translate(${x},70)"><rect width="90" height="168" fill="#8a5a33"/><rect x="8" y="8" width="74" height="160" fill="#a8724a"/><circle cx="70" cy="92" r="4" fill="#f4b942"/></g>`,
+ out:()=>`<rect width="400" height="300" fill="#d6f0f6"/><circle cx="340" cy="60" r="26" fill="#ffd27a"/><ellipse cx="90" cy="60" rx="40" ry="14" fill="#fff"/><ellipse cx="230" cy="40" rx="30" ry="10" fill="#fff"/><path d="M0 230 Q200 210 400 230 V300 H0Z" fill="#bfe3b4"/><rect y="250" width="400" height="50" fill="#e8dcc0"/>`,
+ school:()=>`<rect width="400" height="300" fill="#e3f2f6"/><rect y="226" width="400" height="74" fill="#e8dcc0"/><rect x="0" y="150" width="400" height="8" fill="#cfe3ea"/><g fill="#f3c9a6"><rect x="300" y="60" width="90" height="170"/></g><g fill="#fff">${[0,1,2].map(i=>`<rect x="312" y="${76+i*48}" width="28" height="30" rx="3"/><rect x="352" y="${76+i*48}" width="28" height="30" rx="3"/>`).join('')}</g>`,
+ night:()=>`<rect width="400" height="300" fill="#1d3557"/>${Array.from({length:26},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*41)%180}" r="${1+i%3*.6}" fill="#fff" opacity=".7"/>`).join('')}<circle cx="330" cy="60" r="22" fill="#fff6d6"/><rect y="236" width="400" height="64" fill="#2c4a6e"/>`,
+ board:()=>`<rect x="40" y="40" width="200" height="110" rx="6" fill="#2c5e4c" stroke="#a8885a" stroke-width="8"/><path d="M70 80 h60 M70 105 h110 M150 80 h40" stroke="#e8f5e9" stroke-width="5" stroke-linecap="round" opacity=".8"/>`
+};
+var ART={
+ cover:function(){return svg('0 0 460 300',
+   '<rect x="40" y="200" width="380" height="18" rx="8" fill="#c9a87a"/><rect x="70" y="218" width="14" height="70" fill="#a8885a"/><rect x="376" y="218" width="14" height="70" fill="#a8885a"/>'+
+   '<g transform="translate(120,190)"><rect x="-60" y="-14" width="120" height="16" rx="3" fill="#2f8f68"/><rect x="-56" y="-30" width="112" height="16" rx="3" fill="#22acc4"/><rect x="-52" y="-46" width="104" height="16" rx="3" fill="#f37045"/></g>'+
+   lantern(330,100,.9)+'<g class="float">'+gem(220,90,26,'#22acc4')+'</g>');},
+ advisor:function(){return svg('0 0 440 360',
+   '<rect x="0" y="0" width="440" height="360" rx="26" fill="#fff7e6"/>'+
+   '<g transform="translate(220,90)"><path d="M-150 -50 h300 q16 0 16 16 v70 q0 16 -16 16 h-170 l-28 26 v-26 h-102 q-16 0 -16 -16 v-70 q0 -16 16 -16z" fill="#fff" stroke="#e4d9c4" stroke-width="3"/>'+T(0,-8,'«خد بالك من نفسك…»',20)+T(0,24,'«وما تنساش…»',18,'#5a7480',800)+'</g>'+
+   hamza({x:150,y:250,s:1.15,mood:'think'})+reem({x:300,y:250,s:1.15,mood:'happy'})+'<path d="M0 330 h440" stroke="#e4d9c4" stroke-width="6"/>');},
+ envelopes:function(){return svg('0 0 420 340',lantern(210,80,1.1)+'<g transform="translate(210,280)"><rect x="-150" y="-10" width="300" height="40" rx="10" fill="#e9d6b0"/>'+T(0,17,'ملف «لقمان»',20,'#5a3d12')+'</g>');},
+ wisdom:function(){return svg('0 0 420 360',
+   '<g transform="translate(110,170)"><circle r="78" fill="#d6f1f6"/>'+T(0,-12,'معلومة 📘',22,'#137d91')+T(0,20,'«أنا عارف»',16,'#137d91',800)+'</g>'+
+   '<g transform="translate(310,170)"><circle r="78" fill="#e4f7ee"/>'+T(0,-12,'حكمة 💡',22,'#1f6b4c')+T(0,20,'«وأعمل الصح»',16,'#1f6b4c',800)+'</g>'+
+   '<path d="M188 170 h44" stroke="#f37045" stroke-width="6" stroke-dasharray="8 8"><animate attributeName="stroke-dashoffset" values="32;0" dur="1s" repeatCount="indefinite"/></path>'+T(210,300,'الحكمة = علم + فهم + تصرّف صح',19));},
+ tone:function(){return svg('0 0 420 340',lantern(330,70,.8)+
+   '<g transform="translate(130,220)"><circle r="78" fill="#fff3e6"/><path d="M-30 -10 q30 -40 60 0" stroke="#f37045" stroke-width="5" fill="none"/>'+T(0,40,'يا بُنَيَّ',34,'#c9531f')+'</g>'+
+   '<g class="float"><text x="290" y="230" font-size="60">❤</text></g>');},
+ hadith:function(){return svg('0 0 420 340','<rect width="420" height="340" rx="26" fill="#123640"/>'+
+   Array.from({length:30},(_,i)=>'<circle cx="'+((i*71)%420)+'" cy="'+((i*37)%180)+'" r="'+(1+i%3*.6)+'" fill="#fff" opacity=".6"/>').join('')+
+   '<g transform="translate(210,240)"><path d="M-160 60 L-100 -10 L-40 40 L20 -40 L90 30 L160 -10 L160 60Z" fill="#0b2830"/></g>'+
+   '<g transform="translate(210,120)"><rect x="-120" y="-40" width="240" height="80" rx="18" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)"/>'+T(0,-6,'«أيُّنا لم يظلم نفسه؟»',18,'#ffe08a')+T(0,24,'الصحابة قلقوا…',14,'#fff',800)+'</g>');},
+ parents:function(){return svg('0 0 420 360',
+   '<g transform="translate(210,180)"><path d="M0 70 C-90 10 -110 -60 -60 -80 C-30 -92 -6 -70 0 -50 C6 -70 30 -92 60 -80 C110 -60 90 10 0 70Z" fill="#ffe2d3" stroke="#f37045" stroke-width="5"/>'+T(0,-6,'شكرًا',26,'#c9531f')+T(0,26,'يا ماما ويا بابا',16,'#c9531f',800)+'</g>'+
+   '<g class="float">'+gem(80,80,20,'#2f8f68')+gem(350,90,16,'#f4b942')+'</g>');},
+ map:function(){return svg('0 0 420 360',
+   '<path d="M70 300 C140 250 120 170 200 150 C290 130 260 60 350 50" stroke="#c9a87a" stroke-width="8" fill="none" stroke-dasharray="14 12"/>'+
+   gem(70,300,30,'#f4b942','اشكر')+gem(200,150,30,'#22acc4','لا تشرك')+gem(350,50,30,'#2f8f68','بِرّ وشكر'));},
+ camera:function(){return svg('0 0 420 330','<g transform="translate(210,160)"><rect x="-110" y="-70" width="220" height="140" rx="26" fill="#16323c"/><circle r="48" fill="#22acc4"/><circle r="30" fill="#0b2830"/><circle cx="-10" cy="-10" r="8" fill="#fff" opacity=".6"/><rect x="60" y="-90" width="40" height="22" rx="8" fill="#16323c"/><circle cx="-82" cy="-46" r="9" fill="#f37045"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>'+T(-50,-40,'REC',14,'#fff')+'</g>'+T(210,300,'دقيقة واحدة… واحكي لنا',18));}
+};
+
+/* ============ fireworks ============ */
+const fw=$('#fw'),fx=fw.getContext('2d');let fwP=[];
+function fireworks(sec){if(reduce)return;fw.width=innerWidth;fw.height=innerHeight;const end=performance.now()+sec*1000;
+  (function boom(){if(performance.now()>end)return;const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.12+Math.random()*.35),col=['#f4b942','#f37045','#22acc4','#2f8f68'][Math.floor(Math.random()*4)];
+    for(let i=0;i<60;i++){const a=Math.random()*6.283,s=2+Math.random()*4;fwP.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*30,c:col});}noise(0,.3,.1,300,.8);setTimeout(boom,350+Math.random()*350);})();
+  (function loop(){fx.clearRect(0,0,fw.width,fw.height);fwP=fwP.filter(p=>p.l>0);for(const p of fwP){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l--;fx.globalAlpha=Math.min(1,p.l/40);fx.fillStyle=p.c;fx.fillRect(p.x,p.y,3,3);}fx.globalAlpha=1;
+    if(fwP.length||performance.now()<end)requestAnimationFrame(loop);else fx.clearRect(0,0,fw.width,fw.height);})();}
+
+/* ============ students & points ============ */
+const students=()=>ST.students;
+function renderTop(){const ld=$('#leader');const l=students();if(l.length){const top=l.slice().sort((a,b)=>b.p-a.p)[0];if(top.p>0){ld.style.display='';ld.innerHTML='🥇 الأول: '+esc(top.n)+' ('+top.p+')';}else ld.style.display='none';}else ld.style.display='none';}
+function renderStrip(){const s=$('#strip');const on=students().length>0;s.classList.toggle('on',on);if(!on){s.innerHTML='';return;}
+  const mx=Math.max(...students().map(x=>x.p));
+  s.innerHTML='<span class="q">⭐ اضغط على اللي جاوب صح:</span>'+students().map((st,i)=>`<button type="button" class="st${st.p>0&&st.p===mx?' first':''}" data-sp="${i}">${esc(st.n.replace(/^طالب /,''))} <b>${st.p}</b></button>`).join('');
+  $$('[data-sp]',s).forEach(b=>b.onclick=e=>addPoint(+b.dataset.sp,e));}
+function addPoint(i,e){const st=students()[i];st.p++;save();SFX.star();renderStrip();renderTop();
+  if(e){const f=document.createElement('span');f.className='plus1';f.textContent='+1 💎';f.style.left=(e.clientX-20)+'px';f.style.top=(e.clientY-30)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000);}
+  if(openPanel==='students')studentsPanel();}
+function win(id){const first=!ST.done[id];if(first){ST.done[id]=1;save();}SFX.star();confetti();
+  if(students().length){const s=$('#strip');s.classList.remove('pulse');void s.offsetWidth;s.classList.add('pulse');}return first;}
+
+let openPanel=null;
+function panel(html,name){openPanel=name;$('#panel').innerHTML=html;$('#ov').classList.add('on');}
+function closeP(){openPanel=null;$('#ov').classList.remove('on');}
+$('#ov').addEventListener('click',function(e){if(e.target===this)closeP();});
+function studentsPanel(){const list=students();
+  let h='<h3>👥 الطلاب</h3><p class="hint" style="margin:0">اكتب عدد الطلاب (كل طالب ياخد رقم ويحفظه)، أو اكتب الأسماء. بعد كل سؤال اضغط على اللي جاوب صح من الشريط اللي تحت.</p>'+
+   '<div class="tabs"><button type="button" id="tNum" class="on">بالأرقام</button><button type="button" id="tName">بالأسماء</button></div>'+
+   `<div id="tBody"><div class="row"><input id="sCount" type="number" min="1" max="80" value="${list.length||10}" style="max-width:7em" aria-label="عدد الطلاب"><button class="btn teal" type="button" id="sMake">اعمل الأرقام</button></div></div>`;
+  if(list.length){h+='<div class="sgrid">'+list.map((s,i)=>`<div class="st"><span>${esc(s.n)} <b>${s.p}</b></span><span style="display:flex;gap:.25em"><button type="button" class="mn" style="background:#c93a52" data-m="${i}" aria-label="شيل نقطة">−</button><button type="button" class="mn" style="background:#16915f" data-p="${i}" aria-label="زوّد نقطة">+</button></span></div>`).join('')+'</div>'+
+   '<div class="row"><button class="btn ghost" type="button" id="sZero">صفّر النقط</button><button class="btn ghost" type="button" id="sClear">امسح الطلاب</button></div>';}
+  h+='<div class="row"><button class="btn" type="button" id="sClose">تمام</button></div>';
+  panel(h,'students');
+  $('#tNum').onclick=studentsPanel;
+  $('#tName').onclick=function(){$('#tNum').classList.remove('on');this.classList.add('on');$('#tBody').innerHTML='<textarea id="sNames" placeholder="اكتب كل اسم في سطر:\nحمزة\nريم\nيوسف"></textarea><button class="btn teal" type="button" id="sMakeN">حفظ الأسماء</button>';
+    $('#sMakeN').onclick=()=>{const ns=$('#sNames').value.split(/\n|،|,/).map(x=>x.trim()).filter(Boolean);if(!ns.length)return;ST.students=ns.map(n=>({n,p:0}));save();renderStrip();renderTop();studentsPanel();toast('تم! '+ns.length+' طالب');};};
+  $('#sMake').onclick=()=>{const n=Math.max(1,Math.min(80,parseInt($('#sCount').value,10)||0));ST.students=[];for(let i=1;i<=n;i++)ST.students.push({n:'طالب '+i,p:0});save();renderStrip();renderTop();studentsPanel();toast('تم! كل طالب ياخد رقم من 1 لـ '+n);};
+  $$('[data-m]').forEach(b=>b.onclick=()=>{const s=students()[+b.dataset.m];s.p=Math.max(0,s.p-1);save();renderStrip();renderTop();studentsPanel();});
+  $$('[data-p]').forEach(b=>b.onclick=e=>addPoint(+b.dataset.p,e));
+  if($('#sZero'))$('#sZero').onclick=()=>{students().forEach(s=>s.p=0);save();renderStrip();renderTop();studentsPanel();};
+  if($('#sClear'))$('#sClear').onclick=()=>{ST.students=[];save();renderStrip();renderTop();studentsPanel();};
+  $('#sClose').onclick=()=>{closeP();if(ST.i===0)go(0);};}
+$('#bStudents').onclick=studentsPanel;
+$('#bPick').onclick=()=>{const list=students();if(!list.length){toast('ضيف الطلاب الأول من زرار 👥');studentsPanel();return;}
+  panel('<div class="picker"><h3>🎲 مين يجاوب؟</h3><div class="big" id="pk">…</div><div class="row" style="justify-content:center"><button class="btn" type="button" id="pkAgain">اختار تاني</button><button class="btn ghost" type="button" id="pkClose">تمام</button></div></div>','pick');
+  const spin=()=>{let n=0,last=-1;const steps=18+Math.floor(Math.random()*10);(function g(){let r;do{r=Math.floor(Math.random()*list.length);}while(list.length>1&&r===last);last=r;$('#pk').textContent=list[r].n;SFX.tick();n++;if(n<steps)setTimeout(g,40+n*n*1.3);else{SFX.fanfare();confetti(24);}})();};
+  spin();$('#pkAgain').onclick=spin;$('#pkClose').onclick=closeP;};
+let tmT=null;
+function fmt(s){const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0');}
+function startTimer(sec){closeP();const r=$('#ring'),c=$('#ringC'),v=$('#ringV');clearInterval(tmT);let n=sec;r.classList.add('on');r.classList.remove('end');v.textContent=fmt(n);c.style.strokeDashoffset=0;c.style.stroke='#f4b942';SFX.click();
+  tmT=setInterval(()=>{n--;v.textContent=fmt(Math.max(0,n));c.style.strokeDashoffset=(276.5*(1-n/sec));if(n<=10){c.style.stroke='#f37045';SFX.tick();}
+    if(n<=0){clearInterval(tmT);SFX.alarm();r.classList.add('end');toast('⏰ الوقت خلص!');setTimeout(()=>r.classList.remove('on'),2600);}},1000);}
+$('#bTimer').onclick=()=>{panel('<h3>⏱ التايمر</h3><div class="tgrid"><button type="button" data-t="30">نص دقيقة</button><button type="button" data-t="60">دقيقة</button><button type="button" data-t="120">دقيقتين</button><button type="button" data-t="180">3 دقايق</button></div>'+
+  '<label class="p" for="tMin">أو اكتب عدد الدقايق:</label><div class="row" style="flex-wrap:nowrap"><input id="tMin" type="number" min="0.25" max="60" step="0.25" value="5" style="max-width:8em"><button class="btn teal" type="button" id="tGo">ابدأ</button></div>','timer');
+  $$('[data-t]').forEach(b=>b.onclick=()=>startTimer(+b.dataset.t));$('#tGo').onclick=()=>{const m=parseFloat($('#tMin').value);if(m>0)startTimer(Math.round(m*60));};};
+$('#ring').onclick=function(){clearInterval(tmT);this.classList.remove('on');};
+$('#bFull').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>toast('ملء الشاشة مش متاح هنا'));}catch(e){toast('ملء الشاشة مش متاح هنا');}};
+$('#bTips').onclick=()=>{const s=SC[ST.i];const c=s.chk;
+  panel('<h3>📋 إزاي تشرح الصفحة دي؟</h3><div class="tipbox">'+(s.tip||'اعرض الصفحة واسأل الطلاب عن رأيهم.')+'</div>'+
+   (c?'<div class="chk"><b>🎮 التفاعل:</b><span>'+c.i+'</span><b>✨ الحركة:</b><span>'+c.a+'</span><b>🧠 استراتيجية التعلم:</b><span>'+c.s+'</span><b>💭 أنواع التفكير:</b><span>'+c.t+'</span></div>':'')+
+   '<p class="hint" style="margin:0">🎲 «مين يجاوب؟» يختار طالب عشوائي · ⏱ تايمر · اضغط على اسم/رقم الطالب في الشريط اللي تحت لما يجاوب صح.</p><div class="row"><button class="btn" type="button" id="tpC">تمام</button></div>','tips');$('#tpC').onclick=closeP;};
+
+/* ============ auto-next & reset ============ */
+let anT=null;
+function clearAuto(){clearTimeout(anT);anT=null;$('#auto').classList.remove('on');}
+function autoNext(ms){ms=ms||4500;if(ST.i>=SC.length-1)return;clearAuto();const el=$('#auto'),bar=el.querySelector('i');el.classList.add('on');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=`autobar ${ms}ms linear forwards`;anT=setTimeout(()=>{clearAuto();go(ST.i+1);},ms);}
+$('#autoX').onclick=()=>{clearAuto();toast('تمام… اضغط «كمّل» لما تخلص');};
+function resetSlide(){const i=ST.i;delete ST.s[i];Object.keys(ST.done).forEach(k=>{if(k===String(i)||k.startsWith(i+'f')||k.startsWith(i+'-'))delete ST.done[k];});
+  if(SC[i].reset==='days')ST.days=[];if(SC[i].reset==='picks')ST.picks=[];delete ST.writes[i];save();go(i);SFX.whoosh();toast('↺ الصفحة رجعت زي البداية');}
+$('#rst').onclick=resetSlide;
+
+/* ============ scene helpers ============ */
+const SC=[];const scene=o=>SC.push(o);
+const wrap=(html,art,cls,tape)=>`<section class="scene enter ${cls||''}"><div class="txt sheet ${tape||''}">${html}</div>${art?`<div class="art">${art}</div>`:''}</section>`;
+const lines=(arr,delay)=>arr.map((l,i)=>`<div class="line" style="animation-delay:${(delay||0)+i*.45}s">${rich(l)}</div>`).join('');
+function ayahWords(t,hl){let d=0;return t.split(' ').map(p=>{if(p.indexOf('﴿')===0)return `<span class="n">${p}</span>`;if(/^[ۚۖۗۛ]$/.test(p))return `<span class="n">${p}</span>`;d++;return `<span class="w${hl&&hl.includes(p)?' hl':''}" style="animation-delay:${d*.09}s">${p}</span>`;}).join(' ');}
+const flipCards=cards=>'<div class="flips">'+cards.map((c,i)=>`<button type="button" class="flip" data-flip="${i}"><div class="in"><div class="f"><strong>${c.w}</strong><span>يعني إيه؟ اقلب 👆</span></div><div class="b">${rich(c.m)}</div></div></button>`).join('')+'</div>';
+function bindFlips(root,id,n,onAll){const a=sv(id);a.f=a.f||[];$$('[data-flip]',root).forEach(b=>{const i=+b.dataset.flip;if(a.f.includes(i))b.classList.add('on');
+  b.onclick=()=>{SFX.flip();b.classList.toggle('on');if(!a.f.includes(i)){a.f.push(i);save();}if(a.f.length===n&&!ST.done[id+'f']){win(id+'f');if(onAll)onAll();}};});}
+const mcqHTML=o=>`<div class="ask">${rich(o.q)}</div><div class="opts ${o.one?'one':''}">${o.opts.map((t,i)=>`<button type="button" class="opt" data-o="${i}" style="animation-delay:${.2+i*.1}s"><span class="k">${LET[i]}</span><span>${rich(t)}</span></button>`).join('')}</div><div class="fbx"></div>`;
+function bindMCQ(root,id,o,onRight){const a=sv(id);const fbx=root.querySelector('.fbx');
+  const done=()=>{$$('[data-o]',root).forEach(b=>{if(+b.dataset.o===o.c)b.classList.add('right');});fbx.innerHTML=`<div class="fb ok">${rich(o.ok)}</div>`;if(onRight)onRight();};
+  if(a.solved)done();
+  $$('[data-o]',root).forEach(b=>b.onclick=()=>{if(a.solved)return;const i=+b.dataset.o;
+    if(i===o.c){a.solved=1;save();SFX.ok();win(id);done();autoNext(7000);}else{SFX.no();b.classList.add('wrong');shake(b);fbx.innerHTML=`<div class="fb no">${rich((o.no&&o.no[i])||'مش دي… فكّر تاني!')}</div>`;}});}
+function revealBtn(root,id,html,label,ms){const a=sv(id);const box=root.querySelector('#rvx'),b=root.querySelector('#rv');const show=()=>{b.style.display='none';box.innerHTML=html;};if(a.o)show();b.textContent=label||'اكشف الإجابة';b.onclick=()=>{a.o=1;save();SFX.pop();win(id);show();if(ms!==0)autoNext(ms||8000);};}
+function dragger(el,{onMove,onEnd}){let sx=0,sy=0,on=false;el.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('drag');});
+  el.addEventListener('pointermove',e=>{if(!on)return;onMove(e.clientX-sx,e.clientY-sy,e);});
+  const up=e=>{if(!on)return;on=false;el.classList.remove('drag');onEnd(e.clientX-sx,e.clientY-sy,e);};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);}
+/* generic sort-into-two-baskets */
+function sortGame(r,id,items,labels,fin){const a=sv(id);a.k=a.k||0;const bks=$$('.bk',r);
+  const judge=(v,se)=>{if(a.k>=items.length||a.w)return;if(v===items[a.k][1]){SFX.ok();r.dispatchEvent(new CustomEvent('sg',{detail:{ok:1,v}}));const bk=bks[v].getBoundingClientRect(),sr=se.getBoundingClientRect();se.style.transform=`translate(${bk.left+bk.width/2-(sr.left+sr.width/2)}px,${bk.top-sr.top}px) scale(.3)`;se.style.opacity='0';
+     a.w=1;save();setTimeout(draw,380);}
+    else{SFX.no();se.style.transform='';shake(se);r.dispatchEvent(new CustomEvent('sg',{detail:{ok:0,v}}));toast(items[a.k][3]||'فكّر تاني 🤔');}};
+  function draw(){r.querySelector('#sdt').innerHTML=items.map((x,i)=>`<i class="${i<a.k+(a.w?1:0)?'ok':i===a.k?'cur':''}"></i>`).join('');const z=r.querySelector('#sz');const bw=r.querySelector('.bks');if(bw)bw.style.display=(a.w||a.k>=items.length)?'none':'';
+   if(a.k>=items.length){z.innerHTML=`<div class="reveal">${fin}</div>`;return;}
+   if(a.w){const it=items[a.k],last=a.k===items.length-1;
+     z.innerHTML=`<div class="fb ok">✓ «${it[0]}» ← <b>${labels[it[1]]}</b><br>${rich(it[2])}</div><div class="row"><button class="btn teal" type="button" id="nx">${last?'شوف النتيجة 🎉':'الجملة اللي بعدها ←'}</button></div>`;
+     z.querySelector('#nx').onclick=()=>{a.w=0;a.k++;save();SFX.click();if(a.k>=items.length){win(id);autoNext(9000);}draw();};return;}
+   z.innerHTML=`<div class="sent" id="se">${items[a.k][0]}</div>`;r.dispatchEvent(new CustomEvent('sg',{detail:{next:1,k:a.k}}));const se=z.querySelector('#se');
+   dragger(se,{onMove:(dx,dy,e)=>{se.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/30}deg)`;bks.forEach(b=>{const rc=b.getBoundingClientRect();b.classList.toggle('hot',e.clientX>rc.left&&e.clientX<rc.right&&e.clientY>rc.top&&e.clientY<rc.bottom);});},
+    onEnd:(dx,dy,e)=>{let hit=-1;bks.forEach((b,i)=>{const rc=b.getBoundingClientRect();if(e.clientX>rc.left&&e.clientX<rc.right&&e.clientY>rc.top&&e.clientY<rc.bottom)hit=i;b.classList.remove('hot');});if(hit>=0)judge(hit,se);else se.style.transform='';}});}
+  bks.forEach((b,i)=>b.onclick=()=>{const se=r.querySelector('#se');if(se)judge(i,se);});draw();}
+/* generic true/false swipe */
+function tfGame(r,id,I,fin){const a=sv(id);a.k=a.k||0;
+  function draw(){r.querySelector('#dts').innerHTML=I.map((x,i)=>`<i class="${i<a.k+(a.w?1:0)?'ok':i===a.k?'cur':''}"></i>`).join('');const z=r.querySelector('#tfz');
+   if(a.k>=I.length){z.innerHTML=`<div class="reveal">${fin}</div>`;return;}
+   if(a.w){const it=I[a.k],last=a.k===I.length-1;
+     z.innerHTML=`<div class="fb ok">✓ «${it[0]}» ← <b>${it[1]?'صح':'غلط'}</b><br>${rich(it[2])}</div><div class="row"><button class="btn teal" type="button" id="nx">${last?'شوف النتيجة 🎉':'الكارت اللي بعده ←'}</button></div>`;
+     z.querySelector('#nx').onclick=()=>{a.w=0;a.k++;save();SFX.click();if(a.k>=I.length)autoNext(9000);draw();};return;}
+   z.innerHTML=`<div class="swipe"><div class="tfcard" id="tc"><span class="sy">صح ✓</span><span class="sn">غلط ✗</span>${I[a.k][0]}</div></div><div class="tfb"><button type="button" class="y" data-v="1">صح ✓</button><button type="button" class="n" data-v="0">غلط ✗</button></div>`;
+   const c=z.querySelector('#tc');
+   const answer=v=>{const it=I[a.k];if(v===it[1]){SFX.ok();c.style.transform=`translateX(${v?140:-140}%) rotate(${v?20:-20}deg)`;c.style.opacity='0';win(id+'-'+a.k);a.w=1;save();setTimeout(draw,380);}
+     else{SFX.no();c.style.transform='';shake(c);toast('فكّر تاني… 🤔');}};
+   dragger(c,{onMove:dx=>{c.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;c.querySelector('.sy').style.opacity=dx>30?1:0;c.querySelector('.sn').style.opacity=dx<-30?1:0;},
+     onEnd:dx=>{c.querySelector('.sy').style.opacity=0;c.querySelector('.sn').style.opacity=0;if(Math.abs(dx)>90)answer(dx>0);else c.style.transform='';}});
+   $$('[data-v]',z).forEach(b=>b.onclick=()=>answer(b.dataset.v==='1'));}
+  draw();}
+/* generic matching (two columns) */
+function matchGame(r,id,L,R,fin){const a=sv(id);a.m=a.m||[];const ord=a.o||(a.o=shuffle(L.map((x,i)=>i)));save();let sel=null;const cols=['#16915f','#f37045','#1c9ab1','#8a5cc2','#c9531f'];
+  const draw=()=>{let h='';for(let i=0;i<L.length;i++){const m=a.m.includes(i);h+=`<button type="button" class="opt" data-l="${i}" style="animation:none;${m?`background:${cols[i]};color:#fff;border-color:${cols[i]}`:sel===i?'border-color:var(--orange);box-shadow:0 0 0 3px var(--orange)':''}"><span class="k">${m?'✓':LET[i]||i+1}</span><span>${L[i]}</span></button>`;
+    const j=ord[i],mj=a.m.includes(j);h+=`<button type="button" class="opt" data-r="${j}" style="animation:none;${mj?`background:${cols[j]};color:#fff;border-color:${cols[j]}`:''}"><span>${R[j]}</span></button>`;}
+   r.querySelector('#lk').innerHTML=h;
+   $$('[data-l]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(a.m.includes(i))return;sel=i;SFX.click();draw();});
+   $$('[data-r]',r).forEach(b=>b.onclick=()=>{const j=+b.dataset.r;if(a.m.includes(j))return;if(sel==null){toast('اختار من العمود اليمين الأول');return;}
+     if(sel===j){a.m.push(j);save();sel=null;SFX.ok();confetti(14);draw();if(a.m.length===L.length){win(id);r.querySelector('#lkf').innerHTML=`<div class="reveal">${fin}</div>`;autoNext(8000);}}else{SFX.no();shake(b);toast('مش دي… جرّب تاني');}});
+   if(a.m.length===L.length)r.querySelector('#lkf').innerHTML=`<div class="reveal">${fin}</div>`;};draw();}
+
+const A12='وَلَقَدْ آتَيْنَا لُقْمَانَ الْحِكْمَةَ أَنِ اشْكُرْ لِلَّهِ ۚ وَمَن يَشْكُرْ فَإِنَّمَا يَشْكُرُ لِنَفْسِهِ ۖ وَمَن كَفَرَ فَإِنَّ اللَّهَ غَنِيٌّ حَمِيدٌ ﴿١٢﴾';
+const A13='وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ يَا بُنَيَّ لَا تُشْرِكْ بِاللَّهِ ۖ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ ﴿١٣﴾';
+const A14='وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَيْهِ حَمَلَتْهُ أُمُّهُ وَهْنًا عَلَىٰ وَهْنٍ وَفِصَالُهُ فِي عَامَيْنِ أَنِ اشْكُرْ لِي وَلِوَالِدَيْكَ إِلَيَّ الْمَصِيرُ ﴿١٤﴾';
+
+/* ======================================================================
+   SCENES
+   ====================================================================== */
+
+const A15='وَإِن جَاهَدَاكَ عَلَىٰ أَن تُشْرِكَ بِي مَا لَيْسَ لَكَ بِهِ عِلْمٌ فَلَا تُطِعْهُمَا ۖ وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا ۖ وَاتَّبِعْ سَبِيلَ مَنْ أَنَابَ إِلَيَّ ۚ ثُمَّ إِلَيَّ مَرْجِعُكُمْ فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ ﴿١٥﴾';
+const A16='يَا بُنَيَّ إِنَّهَا إِن تَكُ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ فَتَكُن فِي صَخْرَةٍ أَوْ فِي السَّمَاوَاتِ أَوْ فِي الْأَرْضِ يَأْتِ بِهَا اللَّهُ ۚ إِنَّ اللَّهَ لَطِيفٌ خَبِيرٌ ﴿١٦﴾';
+const STARS=(n,h,o)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*67+13)%400}" cy="${(i*41+7)%(h||190)}" r="${.7+i%3*.55}" fill="#fff" opacity="${o||.75}"><animate attributeName="opacity" values="${o||.75};.2;${o||.75}" dur="${2+i%4}s" begin="${(i%7)*.4}s" repeatCount="indefinite"/></circle>`).join('');
+Object.assign(BG,{
+ sky:()=>`<defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a55"/><stop offset=".7" stop-color="#3f4f8a"/><stop offset="1" stop-color="#6b6fa3"/></linearGradient></defs><rect width="400" height="300" fill="url(#skg)"/>${STARS(40,220)}`,
+ mecca:(lit,nm)=>`${BG.sky()}${nm?'':'<circle cx="320" cy="62" r="20" fill="#fff6d6"/><circle cx="328" cy="56" r="18" fill="#2a3768"/>'}<path d="M0 250 Q100 230 200 245 T400 240 V300 H0Z" fill="#c9a77a"/><g fill="#8a6a48">${[[40,190,60,60],[110,170,70,80],[190,200,50,50],[250,180,80,70],[340,205,50,45]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}"/>`).join('')}</g><g fill="${lit?'#ffd27a':'#3a2f2a'}"><rect x="135" y="195" width="14" height="18" rx="2"><animate attributeName="opacity" values="1;.6;1" dur="2s" repeatCount="indefinite"/></rect><rect x="275" y="200" width="12" height="16" rx="2"/></g>`,
+ rock:()=>`<defs><radialGradient id="rkg" cx=".4" cy=".35"><stop offset="0" stop-color="#a39a8c"/><stop offset="1" stop-color="#5f574d"/></radialGradient></defs><rect width="400" height="300" fill="#e9e2d3"/><path d="M40 250 Q20 160 90 100 Q170 40 260 70 Q360 100 370 190 Q380 260 300 270 Z" fill="url(#rkg)" stroke="#4a443c" stroke-width="4"/><path d="M110 140 l30 20 M220 110 l-20 30 l25 15 M280 200 l30 -15" stroke="#4a443c" stroke-width="3" fill="none" opacity=".6"/>`,
+ space:()=>`<rect width="400" height="300" fill="#0d1230"/>${STARS(70,300,.85)}<ellipse cx="200" cy="150" rx="170" ry="40" fill="rgba(160,140,255,.12)" transform="rotate(-18 200 150)"/><circle cx="90" cy="80" r="22" fill="#e9a35b"/><circle cx="320" cy="220" r="14" fill="#7fb6e6"/>`,
+ earth:()=>`<rect width="400" height="300" fill="#cfe7f2"/><rect y="70" width="400" height="40" fill="#7fb36a"/>${['#8a5a3b','#7a4c31','#6a3f28','#55321f','#432719'].map((c,i)=>`<rect y="${110+i*38}" width="400" height="38" fill="${c}"/>`).join('')}<g fill="rgba(255,255,255,.15)">${Array.from({length:30},(_,i)=>`<circle cx="${(i*53)%400}" cy="${120+(i*29)%180}" r="${2+i%3}"/>`).join('')}</g>`,
+ cls:()=>`<rect width="400" height="300" fill="#eef1f8"/><rect y="236" width="400" height="64" fill="#d9cdb6"/><rect x="40" y="40" width="200" height="110" rx="6" fill="#fdfdfd" stroke="#9aa5c4" stroke-width="6"/><rect x="290" y="70" width="70" height="80" rx="6" fill="#cfe3fa" stroke="#9aa5c4" stroke-width="5"/>`,
+ home:(extra)=>`<rect width="400" height="300" fill="#f4ede2"/><rect y="236" width="400" height="64" fill="#cdb393"/><rect x="290" y="40" width="70" height="80" rx="6" fill="#cdeefa" stroke="#a8885a" stroke-width="6"/><path d="M325 40v80M290 80h70" stroke="#a8885a" stroke-width="4"/>${extra||''}`,
+ road:()=>`<rect width="400" height="300" fill="#e8eef9"/><path d="M0 230 Q200 200 400 230 V300 H0Z" fill="#cfd9b8"/>`
+});
+const THUMB=(n,lbl,i,on)=>`<button type="button" class="thumb ph${on?' on':''}" data-t="${i}"><img src="img/p/${n}.webp" alt=""><small>${lbl}</small></button>`;
+
+/* 0 cover */
+scene({sec:'البداية',tip:'<ol><li>اضغط «👥 الطلاب» واكتب عددهم أو أسماءهم.</li><li>قول: «فاكرين حمزة وريم وعمر وملك؟ كبروا وبقوا 15 سنة… والنهارده هنكمّل معاهم وصايا لقمان».</li><li>اسأل: «شايفين النقطة الدهبي اللي بتنور؟ دي هنعرف حكايتها في آخر الحلقة».</li></ol>',
+ chk:{i:'تجهيز الطلاب + زر البداية',a:'الأبطال الأربعة كبروا وواقفين تحت سما الليل، ونجوم بتلمع، وحبة دهبي صغيرة بتنبض في السما',s:'تهيئة وتشويق (لغز الحبة الصغيرة)',t:'فضول وتوقّع'},
+ html:()=>`<section class="hero enter"><div class="ttlbox"><span class="kick">آية… وماذا بعد؟</span><h1>وصايا لقمان<b>الجزء الثاني</b></h1><span class="vchip">سورة لقمان · الآيتان ١٥ – ١٦</span>
+  <div class="gchips"><span><i style="background:#d9663a"></i>الطاعة ليها حدود</span><span><i style="background:#2f8f68"></i>صاحبهما معروفًا</span><span><i style="background:#e0a526"></i>حبة الخردل</span></div>
+  <div class="row"><button class="btn" type="button" id="go" style="font-size:1.15em;padding:.55em 2em">يلا نبدأ ←</button><button class="btn ghost" type="button" id="cS">👥 الطلاب (${students().length})</button></div></div>
+  <div class="stage bare" style="aspect-ratio:5/4"><div class="arch night"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">${STARS(36,300)}</svg></div><div class="floorline"></div><span class="seed" style="left:49%;top:22%;font-size:1.6em"></span>
+   ${PZ('mk_std',{x:2,h:78,b:4,d:.1,cls:'bobp'})}${PZ('om_std',{x:24,h:84,b:4,d:.25,cls:'bobp'})}${PZ('rm_std',{x:50,h:80,b:4,d:.4,cls:'bobp'})}${PZ('hz_std',{x:72,h:84,b:4,d:.55,cls:'bobp'})}</div></section>`,
+ bind:r=>{r.querySelector('#cS').onclick=studentsPanel;r.querySelector('#go').onclick=()=>{if(!students().length){toast('ضيف الطلاب الأول 👥');studentsPanel();return;}go(1);};}});
+
+/* 1 review */
+scene({sec:'مراجعة',q:1,tip:'<ol><li>«فاكرين جواهر الحلقة اللي فاتت؟» الطلاب يوصّلوا كل جوهرة بموقفها.</li><li>اختار طالب لكل توصيلة بـ🎲.</li></ol>',
+ chk:{i:'توصيل 3 جواهر بمواقفها',a:'حمزة بيفكّر ملك بالجواهر… ولما تكمّل التوصيل ملك بتنط فرحانة',s:'الاسترجاع النشط (Retrieval practice) قبل الجديد',t:'تذكّر + ربط'},
+ html:()=>wrap('<span class="tag t">فاكر؟ 🧠</span><h2>جواهر <mark>الحلقة اللي فاتت</mark></h2><p class="p">وصّل كل جوهرة بالموقف بتاعها: اضغط على اليمين وبعدين على الشمال.</p><div class="opts" id="lk" style="grid-template-columns:1fr 1.5fr"></div><div id="lkf"></div>',
+  STAGE(BG.cls(),PZ('hz_explain',{x:4,h:82})+PZ('mk_listen',{x:52,h:80,id:'kid'}))),
+ bind:(r,id)=>{matchGame(r,id,['💛 اشكر','💙 لا تشرك','💚 بِرّ الوالدين'],['جبت درجة حلوة… فقلت «الحمد لله»','خفت من الامتحان… فذاكرت ودعيت ربنا (مش خرزة ولا حظ)','ماما شايلة أكياس… جريت أشيل معاها'],'برافو! 💎 كده معاك 3 جواهر. النهارده هنكمّل <mark>آيتين جداد</mark> فيهم 3 جواهر كمان.');
+  const kid=r.querySelector('#kid');const chk=()=>{if(sv(id).m&&sv(id).m.length===3)swap(kid,'mk_happy');};chk();r.querySelector('#lk').addEventListener('click',()=>setTimeout(chk,80));}});
+
+/* 2 hook poll */
+scene({tip:'<ol><li>اقرا السؤال… وكل طالب يرفع إيده على اختيار (مفيش صح وغلط لسه).</li><li>اضغط على الاختيار مرة لكل طالب اختاره… العداد بيعدّ.</li><li>قول: «لقمان هيجاوبنا… خلّونا نشوف».</li></ol>',
+ chk:{i:'تصويت الفصل على 3 اختيارات بعدّاد',a:'حمزة محتار ومش عارف يعمل إيه وعمر بيوسوس له',s:'سؤال مثير قبل الدرس (Anticipation guide)',t:'أخلاقي + توقّع'},
+ html:()=>wrap(`<span class="tag">سؤال محيّر 🤔</span><h2>لو حد <mark>بتحبه جدًا</mark>… طلب منك حاجة غلط؟</h2><p class="p">ارفع إيدك على اختيارك… والمعلم يعدّ:</p><div class="opts one" id="vt">${['أعملها… عشان بحبه ومش عايز أزعّله','أرفض وأزعّق له وأقاطعه','أرفض الغلط بأدب… وأفضل أحبه وأحسن له'].map((t,i)=>`<button type="button" class="opt vote" data-v="${i}"><span class="k">${LET[i]}</span><span>${t}</span><b class="vc">0</b></button>`).join('')}</div><button class="btn" type="button" id="rv"></button><div id="rvx"></div>`,
+  STAGE(BG.cls(),PZ('om_whisper',{x:2,h:80})+PZ('hz_torn',{x:50,h:84,id:'kid'}))),
+ bind:(r,id)=>{const a=sv(id);a.c=a.c||[0,0,0];const draw=()=>$$('[data-v]',r).forEach(b=>b.querySelector('.vc').textContent=a.c[+b.dataset.v]);
+  $$('[data-v]',r).forEach(b=>b.onclick=()=>{a.c[+b.dataset.v]++;save();SFX.pop();draw();});draw();
+  revealBtn(r,id,'<div class="reveal">سؤال صعب… صح؟ 😅 <b>لقمان</b> هيجاوبنا في الآية 15… ويمكن الإجابة <mark>تفاجئك</mark>!</div>','مين عنده الإجابة؟ ←',7000);}});
+
+/* 3 ayah 15 */
+scene({sec:'الآية 15: جوهرة الطاعة ليها حدود',tip:'<ol><li>اقرا الآية بصوت واضح، والطلاب يرددوا.</li><li>اقلب الكروت… ومع كل كارت المشهد بيتغير للمعنى.</li></ol>',
+ chk:{i:'4 كروت معاني: كل كارت بيغيّر المشهد',a:'حمزة محتار ← بيرفض بأدب ← ريم بتساعد ماما ← عمر وحمزة ماشيين مع بعض',s:'المفردات المفتاحية + ربط الكلمة بصورة',t:'لغوي + بصري'},
+ html:()=>wrap(`<span class="tag g">قال الله تعالى</span><div class="ayah">${ayahWords(A15,['جَاهَدَاكَ','تُطِعْهُمَا','مَعْرُوفًا','سَبِيلَ'])}</div>${flipCards([{w:'جَاهَدَاكَ',m:'*ضغطوا عليك بكل قوتهم* وألحّوا عليك.'},{w:'فَلَا تُطِعْهُمَا',m:'في *الشرك والمعصية* بس… ما تسمعش الكلام.'},{w:'وَصَاحِبْهُمَا مَعْرُوفًا',m:'بس *فضل أحسن ليهم* وعاملهم بلطف.'},{w:'سَبِيلَ مَنْ أَنَابَ',m:'امشي في *طريق الناس الصالحين* اللي بيرجعوا لربنا.'}])}`,
+  STAGE(BG.home(),'<div id="sc">'+PZ('hz_torn',{x:34,h:84})+'</div>'),'','g'),
+ bind:(r,id)=>{bindFlips(r,id,4,()=>autoNext(8000));const sc=r.querySelector('#sc');
+  const S=[[['hz_torn',{x:34,h:84}]],[['hz_refuse',{x:34,h:84}]],[['ma_heart',{x:10,h:90}],['rm_tray',{x:50,h:82}]],[['om_friend',{x:8,h:82}],['hz_walk',{x:50,h:82}]]];
+  $$('[data-flip]',r).forEach(b=>b.addEventListener('click',()=>{sc.innerHTML=S[+b.dataset.flip].map(p=>PZ(p[0],p[1])).join('');}));}});
+
+/* 3b verse map explanation */
+scene({tip:'<ol><li>«الآية دي فيها 4 رسايل». اضغط على كل جزء من الآية بالترتيب.</li><li>مع كل جزء: المشهد بيتغير والشرح بيظهر تحت… اقراه مع الطلاب واسألهم «فين ده في حياتنا؟»</li></ol>',
+ chk:{i:'الضغط على 4 أجزاء من الآية نفسها',a:'الجزء المضغوط بينوّر دهبي، والمشهد بيتغير: حمزة محتار ← بيرفض بأدب ← ريم بتجيب الشاي لماما ← عمر وحمزة ماشيين للمسجد',s:'الشرح الموجّه بالتقسيم (Chunked explanation)',t:'تحليلي + ربط بالواقع'},
+ html:()=>wrap('<span class="tag t">نفهم الآية حتة حتة 🧩</span><h2>الآية فيها <mark>4 رسايل</mark></h2><p class="p">اضغط على كل جزء من الآية:</p><div class="vmap" id="vm"></div><div id="vx"></div>',
+  '<div id="mv" style="width:100%">'+STAGE(BG.home(),PZ('hz_think',{x:36,h:84}))+'</div>'),
+ bind:(r,id)=>{const a=sv(id);a.o=a.o||[];const P=[
+  ['وَإِن جَاهَدَاكَ عَلَىٰ أَن تُشْرِكَ بِي مَا لَيْسَ لَكَ بِهِ عِلْمٌ','<b>1️⃣ الضغط:</b> لو أقرب الناس ليك — بابا وماما نفسهم — <mark>ضغطوا عليك</mark> عشان تعمل حاجة ربنا مش راضي عنها… وأكبرها الشرك. (و«ما ليس لك به علم» يعني: مفيش أي دليل إن ده صح).',[['hz_torn',{x:36,h:84}]],BG.home()],
+  ['فَلَا تُطِعْهُمَا','<b>2️⃣ الحدود:</b> هنا بس… <mark>ما تسمعش الكلام</mark>. طاعة ربنا فوق أي طاعة. وده نادر جدًا مع أهلنا… لكن ممكن يحصل مع صاحب أو حد أكبر منك.',[['hz_refuse',{x:36,h:84}]],BG.cls()],
+  ['وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا','<b>3️⃣ المعروف مستمر:</b> حتى وإنت رافض الغلط… <mark>فضل حنين ومحترم</mark>: كلام حلو، خدمة، ابتسامة، دعاء. والأمر ده لأهل مش مسلمين… فما بالك بأهلنا اللي <b>بيقربونا من ربنا</b>؟',[['ma_tired',{x:2,h:84}],['rm_tray',{x:52,h:82}]],BG.home()],
+  ['وَاتَّبِعْ سَبِيلَ مَنْ أَنَابَ إِلَيَّ ۚ ثُمَّ إِلَيَّ مَرْجِعُكُمْ','<b>4️⃣ الطريق:</b> امشي ورا <mark>الناس الصالحين</mark> اللي بيرجعوا لربنا… واختار صحابك منهم. وفي الآخر كلنا راجعين لربنا وهيخبرنا بكل اللي عملناه.',[['om_friend',{x:6,h:76}],['hz_walk',{x:50,h:76}]],BG.road()]];
+  const draw=()=>{r.querySelector('#vm').innerHTML=P.map((p,i)=>`<button type="button" data-v="${i}" class="${a.o.includes(i)?'seen':''}${a.c===i?' on':''}">${p[0]}</button>`).join(' ');
+   $$('[data-v]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.v;a.c=i;if(!a.o.includes(i))a.o.push(i);save();SFX.pop();show(i);draw();if(a.o.length===4&&!ST.done[id]){win(id);autoNext(12000);}});};
+  const show=i=>{const p=P[i];r.querySelector('#vx').innerHTML=`<div class="reveal" style="animation:pop .4s both">${p[1]}</div>`;r.querySelector('#mv').innerHTML=STAGE(p[3],p[2].map(q=>PZ(q[0],q[1])).join(''));};
+  draw();}});
+
+/* 4 jahadak pressure */
+scene({q:1,tip:'<ol><li>«جاهداك» يعني ضغطوا بكل قوتهم. خلّي طالب يدوس مطوّل على الزرار… الضغط بيزيد.</li><li>اسأل: «حمزة هيعمل إيه لما الضغط يوصل للآخر؟»</li><li>ابن كثير: حرصوا عليه كل الحرص إنه يتابعهم.</li></ol>',
+ chk:{i:'دوس مطوّل على زرار «ضغط» فعدّاد الضغط يعلى',a:'العدّاد بيعلى وحمزة بيتحول: هادي ← بيفكر ← محتار وماسك راسه… ولما يوصل للآخر يقف ثابت ويرفض بأدب',s:'التمثيل المحسوس للكلمة (Embodied meaning)',t:'لغوي + وجداني'},
+ html:()=>wrap('<span class="tag t">كلمة «جَاهَدَاكَ»</span><h2>يعني إيه <mark>جَاهَدَاكَ</mark>؟</h2><p class="p">مش طلب عادي… ده <b>ضغط وإلحاح</b> بكل قوة. <b>دوس مطوّل</b> على الزرار وشوف:</p><button class="btn hold nocm" type="button" id="hold">✋ اضغط… واستمر</button><div class="gauge"><i id="gf"></i></div><div class="capline" id="gc">الضغط: 0%</div><div id="gx"></div>',
+  '<div class="nocm" style="width:100%">'+STAGE(BG.home(),PZ('hz_std',{x:34,h:84,id:'kid'}))+'</div>'),
+ bind:(r,id)=>{const a=sv(id);let v=a.done?100:0,T=null,last='';const kid=r.querySelector('#kid');
+  const fin=()=>{r.querySelector('#gx').innerHTML='<div class="reveal">حتى لو الضغط وصل <mark>100%</mark>… ولو من أقرب الناس ليك، زي أبوك وأمك: <b>الشرك والمعصية؟ لأ</b>.<div class="src">ابن كثير: «إن حرصا عليك كل الحرص على أن تتابعهما على دينهما، فلا تقبل منهما ذلك».</div></div>';};
+  const draw=()=>{r.querySelector('#gf').style.width=v+'%';r.querySelector('#gc').textContent='الضغط: '+Math.round(v)+'%';const p=v>=100?'hz_refuse':v>60?'hz_torn':v>25?'hz_think':'hz_std';if(p!==last){last=p;swap(kid,p);}};
+  const up=()=>{clearInterval(T);T=setInterval(()=>{if(v>=100){clearInterval(T);if(!a.done){a.done=1;save();win(id);SFX.fanfare();fin();autoNext(9000);}return;}v=Math.min(100,v+2.2);if(v%10<2.2)SFX.tick();draw();},60);};
+  const down=()=>{clearInterval(T);if(v<100)T=setInterval(()=>{v=Math.max(0,v-3);draw();if(v<=0)clearInterval(T);},60);};
+  const b=r.querySelector('#hold');b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('selectstart',e=>e.preventDefault());b.addEventListener('pointerdown',e=>{e.preventDefault();up();});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,down));
+  draw();if(a.done)fin();return ()=>clearInterval(T);}});
+
+/* 5 Sa'd story */
+scene({q:1,tip:'<ol><li>احكي القصة الحقيقية بهدوء: سعد بن أبي وقاص أسلم وهو شاب صغير.</li><li>اضغط على القمر عشان تعدّي الليالي… والطلاب يحسوا بصعوبة الموقف.</li><li>قبل الكشف: «تفتكروا سعد عمل إيه؟»</li></ol>',
+ chk:{i:'اضغط على القمر 3 مرات (3 ليالي) وبعدين اختار إيه اللي سعد عمله',a:'ليل مكة… القمر بيكبر ليلة بعد ليلة، وشباك البيت منوّر… ولما الإجابة تبان النور يطلع',s:'القصة الحقيقية (Storytelling) + التوقّع قبل الكشف',t:'وجداني + أخلاقي + تحليل موقف'},
+ enter:()=>lamp(.35),
+ html:()=>wrap(`<span class="tag">قصة حقيقية 📜</span><h2>سعد… و<mark>أمه</mark></h2>${lines(['*سعد بن أبي وقاص* أسلم وهو شاب صغير. أمه زعلت جدًا وحلفت: «مش هكلمك… ولا هاكل ولا هشرب… لحد ما تسيب دينك!»','وقالت له: «إنت بتقول إن ربنا وصّاك بأمك… وأنا أمك، وأنا بأمرك بكده!»'],.2)}<p class="hint">🌙 اضغط على الصورة عشان تعدّي الليالي…</p><div class="capline" id="nt"></div><div id="sx"></div>`,
+  `<div id="stg" class="tapstage" style="width:100%">${STAGE(BG.mecca(true,1),'<button type="button" class="moonbtn" id="moon" aria-label="الليلة اللي بعدها"></button>')}</div>`),
+ bind:(r,id)=>{const a=sv(id);a.n=a.n||0;
+  const Q=()=>{const x=r.querySelector('#sx');x.innerHTML=mcqHTML({q:'تفتكر سعد عمل إيه؟',opts:['رجع عن دينه عشان أمه','زعّق لها وسابها','ثبت على دينه… وفضل يحبها ويحسن لها'],one:1});
+   bindMCQ(x,id,{c:2,ok:'بالظبط! سعد ما سابش دينه… وفي نفس الوقت فضل *بار بأمه*. وربنا نزّل فيه الآية: ﴿وَإِن جَاهَدَاكَ… فَلَا تُطِعْهُمَا ۖ وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾ 💚<div class="src">رواه مسلم (1748).</div><br>🤔 *فكّر*: لو ده البر المطلوب مع أم كانت بتضغط عليه *يسيب دينه*… طب أهلك اللي *بيصحّوك للصلاة* وبيساعدوك على الطاعة؟',no:['لأ… ربنا قال ﴿فَلَا تُطِعْهُمَا﴾.','لأ… ربنا قال ﴿وَصَاحِبْهُمَا مَعْرُوفًا﴾.']},()=>lamp(0));};
+  const draw=()=>{r.querySelector('#nt').textContent=a.n?['','الليلة الأولى… مكلتش 🌙','الليلة التانية… لسه مكلتش 🌙','الليلة التالتة… أغمى عليها من التعب 😢'][a.n]:'';const m=r.querySelector('#moon');m.style.setProperty('--m',a.n);m.disabled=a.n>=3;if(a.n>=3)Q();};
+  r.querySelector('#stg').onclick=()=>{if(a.n<3){a.n++;save();SFX.whoosh();draw();}};draw();}});
+
+/* 6 sort: obey or not */
+scene({sec:'جوهرة: لا طاعة في معصية',q:1,tip:'<ol><li>اقرا الطلب… والطلاب يقرروا: «حاضر» ولا «لأ بأدب»؟</li><li>اسحب الكارت للسلة الصح.</li><li>⚠️ أكّد: بابا وماما غالبًا بيطلبوا الخير… والغلط ممكن ييجي من أي حد.</li></ol>',
+ chk:{i:'سحب 6 طلبات لسلة «حاضر 💚» أو سلة «لأ بأدب 🚫» + توضيح بعد كل واحد',a:'الكارت بيطير للسلة، وحمزة بيقول «حاضر» ← أو بيرفع إيده ويرفض بأدب',s:'التصنيف (Categorization) + توضيح فوري',t:'نقدي + أخلاقي (التمييز بين المعروف والمعصية)'},
+ html:()=>wrap('<span class="tag t">حاضر… ولا لأ؟</span><h2>الطاعة <mark>ليها حدود</mark></h2><p class="p">اسحب كل طلب للسلة الصح:</p><div class="dots" id="sdt"></div><div id="sz" style="min-height:4em"></div><div class="row bks"><button type="button" class="bk" style="--c:#2f8f68">💚 حاضر</button><button type="button" class="bk" style="--c:#d9663a">🚫 لأ… بأدب</button></div>',
+  STAGE(BG.home(),PZ('hz_think',{x:34,h:84,id:'kid'}))),
+ bind:(r,id)=>{const I=[['ماما: «ذاكر الأول… وبعدين العب»',0,'ده *معروف وخير* ليك… «حاضر».'],['ابن خالتك الكبير: «تعالى نزوّغ من الدرس… ونقول للشيخ كنا تعبانين»',1,'ده *كذب*… حتى لو حد أكبر منك قالها: «لأ» بأدب.'],['بابا: «روح سلّم على جدك وجدتك»',0,'دي *صلة رحم*… «حاضر» وبابتسامة.'],['زميل أكبر منك: «هات أبص في ورقتك في الامتحان»',1,'ده *غش*… «لأ» بأدب، وممكن تذاكر معاه بعدين.'],['تيتة: «هات لي الدوا بتاعي يا حبيبي»',0,'*خدمة الكبير* شرف… «حاضر».'],['حد قالك: «علّق الخرزة دي عشان العين»',1,'دي من *الشرك الأصغر*… ربنا هو اللي بيحمي.']];
+  const kid=r.querySelector('#kid');r.addEventListener('sg',ev=>{const d=ev.detail;if(d.next){swap(kid,'hz_think');return;}if(d.ok)swap(kid,d.v===1?'hz_refuse':'hz_walk');else{swap(kid,'hz_torn');setTimeout(()=>r.isConnected&&swap(kid,'hz_think'),1400);}});
+  sortGame(r,id,I,['حاضر 💚','لأ بأدب 🚫'],'القاعدة: <mark>أي حاجة خير</mark> ← «حاضر». <mark>أي معصية</mark>، من أي حد ← «لأ»… بس بأدب.<div class="src">قال ﷺ: «لا طاعةَ في معصية، إنما الطاعةُ في المعروف» (متفق عليه)</div>');}});
+
+/* 7 exam scenario */
+scene({q:1,tip:'<ol><li>اقرا الموقف… واسأل: «حصل معاك قبل كده؟»</li><li>كل اختيار بيتمثّل في المشهد.</li><li>بعد الإجابة: «الرفض بأدب + بديل حلو = قوة».</li></ol>',
+ chk:{i:'3 اختيارات… كل اختيار حمزة وعمر بيعملوه في المشهد',a:'عمر بيوسوس لحمزة في الامتحان ← حمزة بيرفض بأدب ← عمر بيبتسم وبيقبل البديل',s:'التعلم بالمواقف (Scenario-based)',t:'اتخاذ قرار + أخلاقي'},
+ html:()=>wrap(`<span class="tag t">موقف في الامتحان ✏️</span><h2>عمر <mark>بيوسوس</mark>…</h2><div class="line">امتحان الرياضيات… وعمر قاعد جنب حمزة وبيهمس: «<b>زق ورقتك شوية ناحيتي… محدش هياخد باله!</b>»</div>${mcqHTML({q:'حمزة يعمل إيه؟',opts:['يزق الورقة… عشان صاحبه وميزعلش','يزعّق قدام الفصل: «إنت غشاش!»','يغطي ورقته ويقول بهدوء: «معلش مقدرش… بس تعالى نذاكر سوا للامتحان الجاي»'],one:1})}`,
+  STAGE(BG.cls(),PZ('om_whisper',{x:0,h:80,id:'om'})+PZ('hz_exam',{x:44,h:74,id:'kid'}))),
+ bind:(r,id)=>{const kid=r.querySelector('#kid'),om=r.querySelector('#om');
+  const act=i=>{if(i===2){swap(kid,'hz_refuse',{x:48,h:84});swap(om,'om_think',{x:2,h:80});setTimeout(()=>r.isConnected&&swap(om,'om_friend',{x:0,h:80}),1800);}else if(i===1){swap(kid,'hz_torn',{x:48,h:84});swap(om,'om_sad',{x:2,h:80});}else{swap(kid,'hz_exam',{x:44,h:74});swap(om,'om_whisper',{x:0,h:80});}};
+  $$('[data-o]',r).forEach(b=>b.addEventListener('click',()=>act(+b.dataset.o)));
+  bindMCQ(r,id,{c:2,ok:'برافو! «لأ» للمعصية… و*معروف* لصاحبك. وده نفس ميزان الآية: ﴿فَلَا تُطِعْهُمَا… وَصَاحِبْهُمَا مَعْرُوفًا﴾.',no:['الغش معصية… والصاحب الحقيقي ما يوقعكش في الغلط.','الرفض صح… بس الفضيحة والزعيق مش معروف.']},()=>act(2));}});
+
+/* 8 build a polite no */
+scene({q:1,tip:'<ol><li>«إزاي أقول لأ من غير ما أجرح؟» الطلاب يبنوا الجملة حتة حتة.</li><li>الحتت الجارحة بتتهز… ناقش ليه.</li><li>خلّي طالبين يمثلوا الموقف بالجملة اللي بنوها.</li></ol>',
+ chk:{i:'بناء جملة رفض مهذبة من 3 أجزاء',a:'كل جزء بيتضاف لكارت الكلام تحت المشهد، وحمزة بيتحول من بيفكر لبيشرح بهدوء',s:'السقالات اللغوية (Sentence frames) + لعب أدوار',t:'لغوي + اجتماعي/عاطفي'},
+ html:()=>wrap('<span class="tag">مهارة 🛠</span><h2>إزاي أقول <mark>«لأ» بأدب</mark>؟</h2><p class="p">اختار من كل صف الجزء المناسب… وابني الجملة:</p><div id="bl" style="display:flex;flex-direction:column;gap:.45em"></div>',
+  '<div style="width:100%;display:flex;flex-direction:column;gap:.5em">'+STAGE(BG.cls(),PZ('om_whisper',{x:0,h:80,id:'om'})+PZ('hz_think',{x:50,h:84,id:'kid'}),'','aspect-ratio:16/10')+'<div class="saycard" id="say"></div></div>'),
+ bind:(r,id)=>{const a=sv(id);a.p=a.p||[];const R=[['1️⃣ البداية',[['«معلش يا صاحبي…»',1],['«يا غبي…»',0],['«بص يا عمر…»',1]]],['2️⃣ السبب',[['«مقدرش… ربنا مش راضي عن كده»',1],['«عشان إنت فاشل»',0]]],['3️⃣ البديل',[['«بس تعالى نذاكر سوا بعد المدرسة»',1],['«ومتكلمنيش تاني»',0]]]];
+  const kid=r.querySelector('#kid');
+  const draw=()=>{r.querySelector('#bl').innerHTML=R.map((row,i)=>`<div class="line" style="animation:none"><b>${row[0]}</b><div class="chips">${row[1].map((c,j)=>`<button type="button" class="cp${a.p[i]===j?' on':''}" data-r="${i}" data-c="${j}" ${a.p[i]!=null&&a.p[i]!==j?'disabled':''}>${c[0]}</button>`).join('')}</div></div>`).join('');
+   r.querySelector('#say').innerHTML=a.p.filter(x=>x!=null).length?'💬 '+R.map((row,i)=>a.p[i]!=null?row[1][a.p[i]][0].replace(/[«»]/g,''):'').join(' '):'<span class="hint">جملتك هتتكتب هنا…</span>';
+   if(a.p.filter(x=>x!=null).length===3)r.querySelector('#bl').insertAdjacentHTML('beforeend','<div class="reveal">كده «لأ» <mark>واضحة</mark>… و<mark>محترمة</mark>… وفيها <b>بديل حلو</b>. ده المعروف حتى وإنت بترفض 💚</div>');
+   $$('[data-c]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.r,j=+b.dataset.c;if(!R[i][1][j][1]){SFX.no();shake(b);toast('دي بتجرح… اختار حاجة ألطف');return;}a.p[i]=j;save();SFX.pop();if(a.p.filter(x=>x!=null).length===3){win(id);swap(kid,'hz_explain');swap(r.querySelector('#om'),'om_study',{x:2,h:80});autoNext(9000);}else swap(kid,'hz_think');draw();});};
+  draw();if(a.p.filter(x=>x!=null).length===3){swap(kid,'hz_explain');swap(r.querySelector('#om'),'om_study',{x:2,h:80});}}});
+
+/* 9 Asma story */
+scene({sec:'جوهرة: صاحبهما معروفًا',q:1,tip:'<ol><li>احكي: أسماء بنت أبي بكر… أمها جت تزورها وهي لسه مش مسلمة.</li><li>اسأل: «تفتكروا النبي ﷺ قالها تستقبلها ولا لأ؟» وخلّيهم يصوّتوا.</li><li>اكشف الإجابة… وربطها بـ﴿وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾.</li></ol>',
+ chk:{i:'سؤال توقّع بإجابتين وبعدين كشف الحديث',a:'باب بيت في المدينة بالليل… ولما الإجابة الصح تبان الباب بيتفتح والنور يطلع منه',s:'قصة حقيقية + توقّع',t:'أخلاقي + استنتاج'},
+ html:()=>wrap(`<span class="tag">قصة حقيقية تانية 📜</span><h2>أسماء… و<mark>زيارة أمها</mark></h2>${lines(['*أسماء بنت أبي بكر* رضي الله عنهما… أمها جت تزورها في المدينة، وأمها كانت لسه *مش مسلمة*.','أسماء راحت تسأل النبي ﷺ: «أمي جت… وهي عايزة تشوفني. أَصِلُها؟»'],.2)}${mcqHTML({q:'تفتكر النبي ﷺ قالها إيه؟',opts:['«لأ… ما دام مش مسلمة ما تستقبليهاش»','«أيوه… صِلِي أمك»']})}`,
+  `<div id="dr" style="width:100%">${STAGE(BG.mecca(false),'<div class="doorx" id="door"><i></i></div>')}</div>`),
+ bind:(r,id)=>{const op=()=>r.querySelector('#door').classList.add('open');
+  bindMCQ(r,id,{c:1,ok:'قال ﷺ: «*نعم، صِلي أمك*». يعني حتى لو الأب أو الأم مش على دينك… *البر والإحسان مستمر*. ده معنى ﴿وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾ 💚<div class="src">متفق عليه (البخاري 2620، مسلم 1003)</div>',no:['لأ… النبي ﷺ أمرها بالصلة والإحسان.']},op);}});
+
+/* 10a so what about yours */
+scene({q:1,tip:'<ol><li>«أسماء أمها كانت لسه مش مسلمة… والنبي ﷺ قالها: صِليها. طب أهلنا إحنا؟»</li><li>اضغط على كل صورة… واعدّ مع الطلاب: ماما وبابا بيعملوا إيه عشانك في يوم واحد بس؟</li><li>سيب لحظة سكوت في الآخر… وخلّي كل طالب يفكر.</li></ol>',
+ chk:{i:'8 صور لأفضال الأب والأم في يوم واحد + عدّاد',a:'مع كل صورة المشهد بيتغير: ماما بتصحّيك، الفطار، بابا نازل الشغل، ماما شايلة الطلبات… والعدّاد بيكبر',s:'المقارنة «من باب أولى» (Argument a fortiori) + جرد الأفضال',t:'وجداني + استنتاجي + تأملي'},
+ html:()=>wrap('<span class="tag g">فما بالك بأهلك؟ 💭</span><h2>لو ده مع أم <mark>مش مسلمة</mark>… طب أهلك؟</h2><p class="p">أهلك مسلمين، وبيحاولوا يقربوك من ربنا… اضغط وشوف بيعملوا إيه عشانك في <b>يوم واحد بس</b>:</p><div class="favs" id="fv"></div><div class="row" style="justify-content:center;gap:.5em;align-items:center"><span class="counter big" id="fc" dir="ltr">0</span><span class="p" style="margin:0">حاجة في يوم واحد</span></div><div class="capline" id="cp"></div><div id="fx"></div>',
+  '<div id="mv" style="width:100%">'+STAGE(BG.home(),PZ('ma_heart',{x:8,h:90})+PZ('f_kind',{x:50,h:90}))+'</div>'),
+ bind:(r,id)=>{const a=sv(id);a.o=a.o||[];const F=[['ma_wake','صحّتك للفجر وللمدرسة','ماما صحيت قبلك… عشان تصحّيك للصلاة وللمدرسة ⏰',BG.home()],['ma_cook','طبخت الأكل','وقفت في المطبخ ساعات تطبخ لك الأكل اللي بتحبه 🍳',BG.home()],['f_suitcase','نزل الشغل بدري','بابا نزل من بدري… يتعب طول اليوم عشان مصاريف مدرستك وأكلك 💼',BG.road()],['ma_bags','جابت طلبات البيت','ماما شالت أكياس تقيلة… عشان البيت يبقى فيه كل اللي تحبه 🛍',BG.home()],['f_homework','ساعدك في الواجب','بابا قعد جنبك يشرح لك اللي مش فاهمه… وهو تعبان من الشغل 📚',BG.home()],['ma_heart','دعت لك','ماما بتدعيلك في كل صلاة… من غير ما تعرف 🤲',BG.home()],['f_hug','طبطب عليك لما زعلت','لما زعلت… بابا حضنك وطمّنك 🤗',BG.home()],['ma_tired','سهرت لما تعبت','لما سخنت بالليل… ماما ما نامتش 🌙',BG.sky()]];
+  const fin='<div class="reveal">ده <mark>يوم واحد بس</mark>! اضربه في 365 يوم… في كل سنين عمرك.<br>لو ربنا أمر أسماء <b>تحسن لأم مش مسلمة</b>… فما بالك <mark>بأهلك</mark> اللي بيعملوا كل ده، وبيقربوك من ربنا، وبيعلموك أحسن تعليم؟ 💚</div>';
+  const draw=()=>{r.querySelector('#fv').innerHTML=F.map((f,i)=>`<button type="button" class="fav${a.o.includes(i)?' on':''}" data-f="${i}"><img src="img/p/${f[0]}.webp" alt=""><span>${f[1]}</span></button>`).join('');r.querySelector('#fc').textContent=a.o.length;
+   $$('[data-f]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.f,f=F[i];r.querySelector('#mv').innerHTML=STAGE(f[3],PZ(f[0],{x:28,h:f[0]==='f_hug'?88:90}));r.querySelector('#cp').textContent=f[2];SFX.pop();if(!a.o.includes(i)){a.o.push(i);save();if(a.o.length===F.length){win(id);r.querySelector('#fx').innerHTML=fin;autoNext(14000);}}draw();});};
+  draw();if(a.o.length===F.length)r.querySelector('#fx').innerHTML=fin;}});
+
+/* 10b my day honest check */
+scene({q:1,tip:'<ol><li>«بصراحة… محدش هيشوف إجاباتك غيرك». كل طالب يجاوب في سره أو في ورقة.</li><li>اضغط ✓ لو بتعملها دايمًا، أو «لسه» لو لسه.</li><li>في الآخر: كل طالب يختار <b>حاجة واحدة</b> من «لسه» يبدأ بيها بكرة.</li></ol>',
+ chk:{i:'8 عادات حقيقية في اليوم: ✓ بعملها / لسه + اختيار هدف لبكرة',a:'مقياس البر بيتملى مع كل ✓، وحمزة بيتحول من بيفكر ← بيعتذر ← بيدعي لما يختار هدفه',s:'التقييم الذاتي الصادق (Self-assessment) + تحديد هدف واحد',t:'تأملي + محاسبة النفس + تخطيط'},
+ html:()=>wrap('<span class="tag t">بصراحة… بيني وبين نفسي 🪞</span><h2>البر في <mark>يومي أنا</mark></h2><p class="p">اضغط ✓ لو بتعملها دايمًا… أو «لسه» لو لسه:</p><div class="habits" id="hb"></div><div class="meter"><i id="mt"></i></div><div id="hx"></div>',
+  STAGE(BG.home(),PZ('hz_think',{x:36,h:84,id:'kid'}))),
+ bind:(r,id)=>{const a=sv(id);a.v=a.v||{};const H=[['الصبح','أصحى من أول مرة ماما تصحّيني… من غير زعيق'],['الصبح','أقول «صباح الخير» وأبوس إيد بابا وماما'],['قبل المدرسة','أرتّب سريري وألمّ هدومي'],['بعد المدرسة','أحكي لماما يومي… بدل ما أقفل على نفسي'],['بعد الأكل','أشيل طبقي وأغسله'],['بالليل','أقفل اللعب أو التلفزيون من أول مرة يقولولي'],['بالليل','أسأل: «محتاجين حاجة يا بابا؟»'],['قبل النوم','أدعيلهم: ﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾']];
+  const kid=r.querySelector('#kid');
+  const draw=()=>{const y=H.filter((h,i)=>a.v[i]==='y').length,ans=Object.keys(a.v).length;
+   r.querySelector('#hb').innerHTML=H.map((h,i)=>`<div class="habit${a.p===i?' pick':''}" data-i="${i}"><span class="tm">${h[0]}</span><span>${h[1]}</span><button type="button" class="y${a.v[i]==='y'?' on':''}" data-y="${i}">✓</button><button type="button" class="n${a.v[i]==='n'?' on':''}" data-n="${i}">لسه</button></div>`).join('');
+   r.querySelector('#mt').style.width=(y/H.length*100)+'%';
+   const x=r.querySelector('#hx');
+   if(ans===H.length){const ns=H.map((h,i)=>i).filter(i=>a.v[i]==='n');
+    if(!ns.length)x.innerHTML='<div class="reveal">ما شاء الله! 🌟 <mark>كمّل</mark>… وزوّد عليهم حاجة جديدة كل أسبوع.</div>';
+    else if(a.p==null)x.innerHTML='<div class="ask">اختار <b>حاجة واحدة</b> من «لسه» هتبدأ بيها <mark>من بكرة</mark>… اضغط عليها 👆</div>';
+    else x.innerHTML=`<div class="reveal">هدفك من بكرة: <mark>${H[a.p][1]}</mark> 💪<br>مش لازم تبقى مثالي مرة واحدة… <b>حاجة واحدة كل أسبوع</b> وهتلاقي نفسك اتغيرت.</div>`;}
+   else x.innerHTML='';
+   $$('[data-y]',r).forEach(b=>b.onclick=()=>{a.v[+b.dataset.y]='y';save();SFX.pop();swap(kid,'hz_explain');draw();chk();});
+   $$('[data-n]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.n;if(Object.keys(a.v).length===H.length&&a.v[i]==='n'){a.p=i;save();SFX.gem();swap(kid,'hz_dua');if(!ST.done[id]){win(id);autoNext(12000);}draw();return;}a.v[i]='n';save();SFX.tick();swap(kid,'hz_sorry');draw();chk();});};
+  const chk=()=>{const ans=Object.keys(a.v).length;if(ans===H.length&&!H.some((h,i)=>a.v[i]==='n')&&!ST.done[id])win(id);};
+  r.querySelector('#hb').addEventListener('click',e=>{const row=e.target.closest('.habit');if(!row||e.target.closest('button'))return;const i=+row.dataset.i;if(Object.keys(a.v).length===H.length&&a.v[i]==='n'){a.p=i;save();SFX.gem();swap(kid,'hz_dua');if(!ST.done[id]){win(id);autoNext(12000);}draw();}});
+  draw();}});
+
+/* 10c uff */
+scene({q:1,tip:'<ol><li>«حتى كلمة «أُفّ» — أصغر كلمة ضيق — ربنا نهى عنها».</li><li>3 مواقف من البيت… الطلاب يختاروا الرد، والمشهد بيوريهم وش ماما أو بابا.</li><li>اسأل: «إمتى آخر مرة قلت «أُفّ» أو «يوووه»؟»</li></ol>',
+ chk:{i:'3 مواقف حقيقية في البيت… لكل موقف ردّين',a:'ماما أو بابا بيظهروا: بيزعلوا من الرد الجاف ← بيبتسموا من القول الكريم، وحمزة بيتغير معاهم',s:'المحاكاة بالمواقف + ربط بآية الإسراء',t:'تعاطف + اتخاذ قرار + لغوي'},
+ html:()=>wrap('<span class="tag g">﴿فَلَا تَقُل لَّهُمَا أُفٍّ… وَقُل لَّهُمَا قَوْلًا كَرِيمًا﴾</span><h2>حتى <mark>«أُفّ»</mark>!</h2><div class="dots" id="ud"></div><div id="uz"></div>',
+  '<div id="mv" style="width:100%">'+STAGE(BG.home(),'')+'</div>'),
+ bind:(r,id)=>{const a=sv(id);a.k=a.k||0;a.g=a.g||0;const U=[['ma','ماما: «قوم صلّي العشا قبل ما تنام»… وإنت تعبان وعايز تنام.',['«أُفّ… حاضر!» وتقوم متضايق','«حاضر يا ماما… جزاكي الله خير إنك فكرتيني»'],1],['f','بابا: «وطّي صوت التلفزيون… أخوك بيذاكر».',['«هو كل حاجة ممنوعة في البيت ده؟!»','«حاضر يا بابا» وتوطّيه على طول'],1],['ma','ماما: «انزل هات عيش من تحت»… وإنت في نص اللعب.',['«اشمعنى أنا؟! خلّي أخويا ينزل»','«حاضر يا ماما… محتاجة حاجة تانية معايا؟»'],1]];
+  const P={ma:{good:['ma_proud',{x:0,h:88}],bad:['ma_hurt',{x:2,h:88}],ask:['ma_wake',{x:2,h:90}]},f:{good:['f_proud',{x:2,h:90}],bad:['f_sad',{x:2,h:90}],ask:['f_sit',{x:2,h:70}]}};
+  const stage=(who,st,kp)=>{const p=P[who][st];r.querySelector('#mv').innerHTML=STAGE(BG.home(),PZ(p[0],p[1])+PZ(kp,{x:52,h:84}));};
+  const draw=()=>{r.querySelector('#ud').innerHTML=U.map((u,i)=>`<i class="${i<a.k?'ok':i===a.k?'cur':''}"></i>`).join('');const z=r.querySelector('#uz');
+   if(a.k>=U.length){z.innerHTML='<div class="reveal">ربنا قال في سورة الإسراء: ﴿فَلَا تَقُل لَّهُمَا أُفٍّ وَلَا تَنْهَرْهُمَا وَقُل لَّهُمَا <mark>قَوْلًا كَرِيمًا</mark>﴾.<br>«أُفّ» أصغر كلمة ضيق… ومع ذلك ربنا نهى عنها. يعني <b>نبرة صوتك</b> و<b>وشّك</b> كمان بِرّ 💚</div>';stage('ma','good','hz_dua');return;}
+   const u=U[a.k];stage(u[0],'ask','hz_think');z.innerHTML=`<div class="line">${u[1]}</div><div class="opts one">${u[2].map((t,i)=>`<button type="button" class="opt" data-u="${i}"><span class="k">${LET[i]}</span><span>${t}</span></button>`).join('')}</div><div id="uf"></div>`;
+   $$('[data-u]',z).forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i===u[3]){SFX.ok();b.classList.add('right');stage(u[0],'good','hz_explain');z.querySelector('#uf').innerHTML='<div class="fb ok">ده <b>قول كريم</b> 💚 شوف الفرق في وشّهم!</div><div class="row"><button class="btn teal" type="button" id="un">الموقف اللي بعده ←</button></div>';z.querySelector('#un').onclick=()=>{a.k++;save();SFX.click();if(a.k>=U.length){win(id);autoNext(11000);}draw();};}
+     else{SFX.no();b.classList.add('wrong');shake(b);stage(u[0],'bad','hz_torn');z.querySelector('#uf').innerHTML='<div class="fb no">شوف وش '+(u[0]==='f'?'بابا':'ماما')+'… الكلمة دي وجعته. جرّب الرد التاني.</div>';}});};
+  draw();}});
+
+/* 11 ma'roof at home */
+scene({q:1,tip:'<ol><li>«المعروف» مش بس كلام… ده أفعال صغيرة كل يوم.</li><li>اضغط على كل صورة صغيرة جنب المشهد… وشوف ريم بتعمل إيه.</li><li>اسأل: «أنهي واحدة هتعملها النهارده؟»</li></ol>',
+ chk:{i:'4 صور صغيرة جنب المشهد… كل واحدة بتغيّر المشهد لفعل معروف',a:'ماما تعبانة ← ريم جايبة الشاي… بابا راجع من الشغل ← ريم بتسلم عليه… ريم بتجيب لبابا مصحفه… ريم بتدعي',s:'أمثلة محسوسة من البيت (Concrete examples)',t:'تطبيقي + وجداني'},
+ html:()=>wrap('<span class="tag g">المعروف = أفعال</span><h2>4 فرص <mark>معروف</mark> في يوم واحد</h2><p class="p">اضغط على كل صورة… وشوف ريم عملت إيه:</p><div class="thumbs" id="th"></div><div class="capline" id="cp"></div><div id="cx"></div>',
+  '<div id="mv" style="width:100%">'+STAGE(BG.home(),PZ('rm_std',{x:38,h:82}))+'</div>'),
+ bind:(r,id)=>{const a=sv(id);a.o=a.o||[];const S=[['rm_tray','كوباية شاي',[['ma_tired',{x:2,h:84}],['rm_tray',{x:52,h:82}]],'ماما راجعة تعبانة… ريم عملت لها كوباية شاي من غير ما تطلب ☕'],['rm_wave','استقبال بابا',[['f_suitcase',{x:2,h:88}],['rm_wave',{x:52,h:82}]],'بابا راجع من الشغل… ريم قامت تسلم عليه وتشيل عنه 👋'],['rm_give','مصحف بابا',[['f_sit',{x:2,h:70}],['rm_give',{x:50,h:82}]],'بابا قاعد يرتاح… ريم جابت له مصحفه قبل ما يطلب 📗'],['rm_dua','دعوة',[['rm_dua',{x:36,h:82}]],'وفي السجود: ﴿رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾ 🤲']];
+  const show=i=>{r.querySelector('#mv').innerHTML=STAGE(BG.home(),S[i][2].map(p=>PZ(p[0],p[1])).join(''));r.querySelector('#cp').textContent=S[i][3];};
+  const draw=()=>{r.querySelector('#th').innerHTML=S.map((s,i)=>THUMB(s[0],s[1],i,a.o.includes(i))).join('');
+   $$('[data-t]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.t;show(i);SFX.pop();if(!a.o.includes(i)){a.o.push(i);save();if(a.o.length===4){win(id);r.querySelector('#cx').innerHTML='<div class="reveal">كل دي <mark>مصاحبة بالمعروف</mark>… حاجات صغيرة بس بتفرّح القلب جدًا 💚</div>';autoNext(9000);}}draw();});};
+  draw();if(a.o.length===4)r.querySelector('#cx').innerHTML='<div class="reveal">كل دي <mark>مصاحبة بالمعروف</mark>… حاجات صغيرة بس بتفرّح القلب جدًا 💚</div>';}});
+
+/* 12 path of those who turn back */
+scene({q:1,tip:'<ol><li>﴿وَاتَّبِعْ سَبِيلَ مَنْ أَنَابَ إِلَيَّ﴾: امشي في طريق الناس اللي بيرجعوا لربنا.</li><li>عند كل مفترق: الطلاب يختاروا الصاحب اللي هيمشي معاه حمزة.</li><li>اقرا الحديث في الآخر.</li></ol>',
+ chk:{i:'3 مفترقات طرق… كل مرة تختار صاحب',a:'حمزة ماشي على الطريق وبيتقدّم مع كل اختيار صح… والاختيار الغلط بيظهر عمر بيتريق وحمزة بيزعل',s:'المحاكاة والاختيار (Branching path)',t:'اتخاذ قرار + تفكير في العواقب'},
+ html:()=>wrap('<span class="tag g">﴿وَاتَّبِعْ سَبِيلَ مَنْ أَنَابَ إِلَيَّ﴾</span><h2>طريقك = <mark>صحابك</mark></h2><div class="dots" id="pd"></div><div id="pz"></div>',
+  STAGE(BG.road()+'<path d="M-10 250 Q120 215 220 232 T420 210" stroke="#c9b48a" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M-10 250 Q120 215 220 232 T420 210" stroke="#fff" stroke-width="3" stroke-dasharray="10 10" fill="none"/><g transform="translate(360,120)"><rect x="-30" y="0" width="60" height="80" fill="#f3e3c3"/><path d="M-36 0 Q0 -50 36 0Z" fill="#2f8f68"/><rect x="40" y="-30" width="10" height="110" fill="#f3e3c3"/><circle cx="45" cy="-34" r="7" fill="#e0a526"/></g>',PZ('hz_walk',{x:2,h:66,id:'kid'})+'<div id="fr"></div>')),
+ bind:(r,id)=>{const a=sv(id);a.k=a.k||0;const F=[['بعد المدرسة… مين هتمشي معاه؟',['«يلا نلعب لحد المغرب… الصلاة بعدين»','«يلا نصلي العصر الأول… وبعدين نلعب»'],1],['جه ولد جديد الفصل…',['«تعالى نتريق عليه»','«تعالى نعزمه يقعد معانا»'],1],['قبل الامتحان بأسبوع…',['«المذاكرة ملهاش لازمة… هنغش»','«تعالى نراجع مع بعض»'],1]];
+  const kid=r.querySelector('#kid'),fr=r.querySelector('#fr');
+  const draw=()=>{r.querySelector('#pd').innerHTML=F.map((x,i)=>`<i class="${i<a.k?'ok':i===a.k?'cur':''}"></i>`).join('');swap(kid,a.k>=3?'hz_dua':'hz_walk',{x:2+a.k*20,h:66});
+   const z=r.querySelector('#pz');if(a.k>=3){fr.innerHTML=PZ('om_friend',{x:22+a.k*10,h:66});z.innerHTML='<div class="reveal">وصلتوا سوا للمسجد 🕌… ده <mark>سبيل من أناب</mark>: طريق الناس اللي بيرجعوا لربنا.<div class="src">قال ﷺ: «الرجلُ على دينِ خليلِه، فلينظرْ أحدُكم مَن يُخالِل» (رواه أبو داود والترمذي، وحسّنه الألباني)</div></div>';return;}
+   const f=F[a.k];z.innerHTML=`<div class="ask">${f[0]}</div><div class="opts one">${f[1].map((t,i)=>`<button type="button" class="opt" data-p="${i}"><span class="k">${LET[i]}</span><span>${t}</span></button>`).join('')}</div><div id="pf"></div>`;
+   $$('[data-p]',z).forEach(b=>b.onclick=()=>{const i=+b.dataset.p;if(i===f[2]){SFX.ok();fr.innerHTML=PZ(a.k===2?'om_study':'om_friend',{x:24+a.k*20,h:66});a.k++;save();setTimeout(()=>{draw();if(a.k>=3){win(id);SFX.fanfare();autoNext(10000);}},900);}else{SFX.no();shake(b);fr.innerHTML=PZ('om_mock',{x:24+a.k*20,h:66});swap(kid,'hz_sad',{x:2+a.k*20,h:66});z.querySelector('#pf').innerHTML='<div class="fb no">الطريق ده بيبعّد عن ربنا… ارجع واختار تاني.</div>';}});};
+  draw();}});
+
+/* 13 then to Me is your return */
+scene({tip:'<ol><li>«كل حاجة بنعملها في اليوم… بتتكتب».</li><li>اضغط «الساعة اللي بعدها» وشوف دفتر حمزة بيتملى.</li><li>اقرا: ﴿ثُمَّ إِلَيَّ مَرْجِعُكُمْ فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ﴾.</li></ol>',
+ chk:{i:'زرار «الساعة اللي بعدها» يعدّي يوم حمزة',a:'حمزة بيتنقل من موقف لموقف، وكل موقف بيتكتب كسطر في الدفتر… وفي الآخر الدفتر بينوّر',s:'الخط الزمني (Timeline) + ربط بالآية',t:'تأملي (محاسبة النفس)'},
+ html:()=>wrap('<span class="tag g">﴿ثُمَّ إِلَيَّ مَرْجِعُكُمْ فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ﴾</span><h2>يوم حمزة… <mark>مكتوب</mark></h2><button class="btn teal" type="button" id="nx">⏰ الساعة اللي بعدها</button><div class="book" id="bk"></div><div id="bx"></div>',
+  '<div id="mv" style="width:100%">'+STAGE(BG.home(),PZ('hz_std',{x:36,h:84}))+'</div>'),
+ bind:(r,id)=>{const a=sv(id);a.n=a.n||0;const D=[['7:00','صحي وقال «الحمد لله»','hz_dua',BG.home()],['8:00','شال الكتب مع المدرّس للفصل','hz_books',BG.road()],['10:00','قال «لأ» بأدب للغش','hz_exam',BG.cls()],['12:00','مسح السبورة من غير ما حد يطلب','hz_board',BG.cls()],['3:00','اتضايق من أخوه وزعّق… وبعدين ندم واعتذر','hz_sorry',BG.home()]];
+  const draw=()=>{r.querySelector('#bk').innerHTML=D.slice(0,a.n).map(d=>`<div class="bl"><b>${d[0]}</b> ${d[1]}</div>`).join('')||'<span class="hint">الدفتر فاضي…</span>';
+   if(a.n){const d=D[a.n-1];r.querySelector('#mv').innerHTML=STAGE(d[3],PZ(d[2],{x:d[2]==='hz_board'?24:36,h:d[2]==='hz_exam'?74:84}));}
+   r.querySelector('#nx').disabled=a.n>=D.length;
+   if(a.n>=D.length){r.querySelector('#bk').classList.add('glow');r.querySelector('#bx').innerHTML='<div class="reveal">كل ده — الحلو والغلط — <mark>مكتوب</mark>. ويوم القيامة ربنا <b>هيخبرنا بكل اللي عملناه</b>. طب لو العمل <mark>صغير جدًا جدًا</mark>؟ 🤔 ده اللي هيقوله لقمان في الآية الجاية…</div>';}};
+  r.querySelector('#nx').onclick=()=>{if(a.n<D.length){a.n++;save();SFX.page();draw();if(a.n===D.length){win(id);autoNext(10000);}}};draw();}});
+
+/* 14 ayah 16 */
+scene({sec:'الآية 16: جوهرة حبة الخردل',tip:'<ol><li>اقرا الآية بصوت واضح، والطلاب يرددوا.</li><li>اقلب الكروت… والخلفية بتتغير للمكان اللي في الكلمة.</li></ol>',
+ chk:{i:'4 كروت معاني بتغيّر الخلفية',a:'حمزة بيبص على حبة صغيرة في إيده ← صخرة ← سما مليانة نجوم ← أرض بطبقاتها',s:'المفردات المفتاحية + ربط الكلمة بصورة',t:'لغوي + بصري + تخيّل'},
+ html:()=>wrap(`<span class="tag g">قال الله تعالى</span><div class="ayah">${ayahWords(A16,['مِثْقَالَ','خَرْدَلٍ','صَخْرَةٍ','لَطِيفٌ','خَبِيرٌ'])}</div>${flipCards([{w:'مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ',m:'وزن *بذرة خردل*… من أصغر البذور في الدنيا.'},{w:'فِي صَخْرَةٍ',m:'لو *مستخبية جوه صخرة* صلبة مقفولة.'},{w:'يَأْتِ بِهَا اللَّهُ',m:'ربنا *يجيبها ويحضرها* يوم القيامة.'},{w:'لَطِيفٌ خَبِيرٌ',m:'يعلم *أدق وأخفى* الحاجات.'}])}`,
+  '<div id="mv" style="width:100%">'+STAGE(BG.home(),PZ('hz_seed',{x:30,h:80}))+'</div>','','g'),
+ bind:(r,id)=>{bindFlips(r,id,4,()=>autoNext(8000));const mv=r.querySelector('#mv');
+  const S=[()=>STAGE(BG.home(),PZ('hz_seed',{x:30,h:80})),()=>STAGE(BG.rock(),'<span class="seed" style="left:48%;top:48%"></span>'),()=>STAGE(BG.space(),'<span class="seed" style="left:62%;top:30%"></span>'),()=>STAGE(BG.earth(),'<span class="seed" style="left:40%;top:78%"></span>'+PZ('hz_wow',{x:58,h:60,b:62}))];
+  $$('[data-flip]',r).forEach(b=>b.addEventListener('click',()=>{mv.innerHTML=S[+b.dataset.flip]();}));}});
+
+/* 15a real mustard */
+scene({tip:'<ol><li>«دي صورة حقيقية لبذور خردل». خلّي الطلاب يخمّنوا حجمها.</li><li>اضغط «قرّب على حبة واحدة»… وبعدين «ارجع».</li><li>لو تقدر: هات بذور خردل حقيقية من العطار ووزّعها عليهم!</li></ol>',
+ chk:{i:'زرار يقرّب الكاميرا على حبة واحدة في صورة حقيقية',a:'الكاميرا بتقرّب ببطء من كومة بذور خردل حقيقية لحد ما حبة واحدة تملا الصورة',s:'الصورة الحقيقية (Realia) + التكبير',t:'ملاحظة + علمي'},
+ html:()=>wrap('<span class="tag t">صورة حقيقية 📷</span><h2>دي <mark>حبوب خردل</mark> بجد!</h2><p class="p">كل حباية من دول قطرها حوالي <b>1 لـ 2 ملليمتر</b> بس… أصغر من راس القلم الرصاص.</p><button class="btn teal" type="button" id="zb">🔍 قرّب على حبة واحدة</button><div id="zx"></div><p class="hint" style="font-size:.7em">الصورة: Wikimedia Commons (CC BY-SA)</p>',
+  '<div class="realbox" id="rb"><img class="pile" src="img/r/mustard_pile.webp" alt="بذور خردل حقيقية"><div class="ring2"></div></div>'),
+ bind:(r,id)=>{const rb=r.querySelector('#rb'),b=r.querySelector('#zb');let z=false;
+  b.onclick=()=>{z=!z;rb.classList.toggle('zoom',z);SFX.whoosh();b.textContent=z?'↩ ارجع للكومة':'🔍 قرّب على حبة واحدة';if(z&&!ST.done[id]){win(id);setTimeout(()=>{r.querySelector('#zx').innerHTML='<div class="reveal">دي حباية <mark>واحدة</mark> بس… وزنها أقل من <b>نص مللي جرام</b> تقريبًا. لقمان قال لابنه: العمل لو قد <mark>الحباية دي</mark>… ربنا هيجيبه!</div>';},1400);}};}});
+
+/* 15b compare real sizes */
+scene({q:1,tip:'<ol><li>«خلّونا نحط الخردلة جنب حاجات نعرفها»: برتقانة، حبة رز، سمسمة… وخردلة.</li><li>خلّي الطلاب يدوّروا على الخردلة في الصورة الأول (صعب!).</li><li>حرّك «الكاميرا» عشان تقرّب عليها.</li></ol>',
+ chk:{i:'مؤشر «قرّب الكاميرا» على صورة واقعية فيها برتقانة ورز وسمسم وخردل بالحجم الحقيقي',a:'الكاميرا بتقرّب على الخردلة الصغيرة… البرتقانة بتخرج برة الصورة وحبة الرز تبان كبيرة جنبها',s:'المقارنة بالمقياس الحقيقي بصورة واقعية',t:'رياضي/علمي + تقدير المقادير + ملاحظة'},
+ html:()=>wrap('<span class="tag t">قد إيه صغيرة؟ 🔬</span><h2>الخردلة جنب <mark>حاجات نعرفها</mark></h2><p class="p">في الصورة: برتقانة 🍊، حبة رز 🍚، سمسمة… و<b>خردلة</b>. لاقيتها؟ 😅 حرّك «الكاميرا» عشان تقرّب:</p><input type="range" id="zm" min="1" max="9" step="0.1" value="1" dir="rtl" aria-label="التكبير"><div class="capline" id="zv"></div><div class="cmp"><div>برتقانة<br><b>70 مم</b></div><div>رز<br><b>7 مم</b></div><div>سمسم<br><b>3 مم</b></div><div>خردل<br><b>1–2 مم</b></div></div><div id="zx"></div>',
+  '<div class="realbox" style="aspect-ratio:4/3"><img class="pile" id="ph" src="img/r/compare.webp" alt="برتقانة وحبة رز وسمسمة وخردلة" style="transform-origin:89.7% 74.8%;transition:transform .15s"></div>'),
+ bind:(r,id)=>{const s=r.querySelector('#zm'),ph=r.querySelector('#ph');const C=[[1,'بالحجم الطبيعي… الخردلة نقطة صغيرة خالص على اليمين'],[3,'قرّبنا… البرتقانة بتخرج برة الصورة'],[6,'حبة الرز بقت كبيرة… والخردلة لسه صغيرة جنبها'],[8.5,'أخيرًا شايفين الخردلة كويس!']];
+  const up=()=>{const v=+s.value;const t=(v-1)/8;ph.style.transform=`translate(${-39.7*t}%,${-24.8*t}%) scale(${v})`;r.querySelector('#zv').textContent='×'+v.toFixed(0)+' · '+C.filter(c=>c[0]<=v).pop()[1];
+   if(v>=8.5&&!ST.done[id]){win(id);r.querySelector('#zx').innerHTML='<div class="reveal">الخردلة أصغر من حبة الرز <b>4 مرات تقريبًا</b>… ومن البرتقانة <b>40 مرة</b>! ده معنى «<mark>مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ</mark>»: <b>في غاية الصغر</b>.<div class="src">ابن كثير: «إنها» يعني الخطيئة أو العمل… حتى لو كان في غاية الصغر.</div></div>';autoNext(10000);}};
+  s.oninput=()=>{SFX.tick();up();};up();}});
+
+/* 16 three hiding places */
+scene({q:1,tip:'<ol><li>«تخيّل الحبة دي مستخبية… فين؟» اضغط على الـ3 أماكن.</li><li>كل مكان: نور بيدوّر لحد ما يلاقيها.</li><li>اسأل: «مين يقدر يلاقيها في السما كلها؟»</li></ol>',
+ chk:{i:'3 زراير للأماكن: صخرة / سماوات / أرض',a:'الصخرة بتتشق نصين وتبان الحبة… السما بتقرّب لحد ما الحبة تنوّر… الأرض بطبقاتها والنور بينزل لتحت',s:'التخيّل الموجّه (Guided imagery)',t:'تخيّلي + تأملي في عظمة الله'},
+ html:()=>wrap('<span class="tag g">﴿فَتَكُن فِي صَخْرَةٍ أَوْ فِي السَّمَاوَاتِ أَوْ فِي الْأَرْضِ﴾</span><h2>مستخبية <mark>فين</mark>؟</h2><p class="p">اضغط على كل مكان:</p><div class="opts one" id="pl"></div><div id="plx"></div>',
+  '<div id="mv" style="width:100%">'+STAGE(BG.sky(),PZ('mk_flash',{x:4,h:80})+'<span class="seed" style="left:72%;top:30%"></span>')+'</div>'),
+ bind:(r,id)=>{const a=sv(id);a.o=a.o||[];const P=[['🪨 جوه صخرة صلبة',()=>{setTimeout(()=>{const x=r.querySelector('.rockstage');if(x)x.classList.add('open');},300);return '<div class="rockstage"><img class="rk l" src="img/r/rock.webp" alt=""><img class="rk r" src="img/r/rock.webp" alt=""><img class="rseed" src="img/r/mustard.webp" alt=""></div>';}],['🌌 في السماوات الواسعة',()=>STAGE(BG.space(),'<span class="seed late" style="left:63%;top:36%"></span>','zoomin')],['🌍 في أعماق الأرض',()=>STAGE(BG.earth(),'<div class="beam"></div><span class="seed late" style="left:46%;top:86%"></span>')]];
+  const fin='<div class="reveal">مهما استخبت… في صخرة، أو في السما، أو تحت الأرض: <mark>يَأْتِ بِهَا اللَّهُ</mark>. ربنا يجيبها يوم القيامة… <b>ولا حاجة بتضيع عنده</b>.</div>';
+  const draw=()=>{r.querySelector('#pl').innerHTML=P.map((p,i)=>`<button type="button" class="opt${a.o.includes(i)?' right':''}" data-p="${i}"><span class="k">${i+1}</span><span>${p[0]}</span></button>`).join('');
+   $$('[data-p]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.p;r.querySelector('#mv').innerHTML=P[i][1]();SFX.whoosh();setTimeout(()=>SFX.gem(),1600);if(!a.o.includes(i)){a.o.push(i);save();if(a.o.length===3){win(id);setTimeout(()=>{r.querySelector('#plx').innerHTML=fin;autoNext(9000);},1800);}}draw();});};
+  draw();if(a.o.length===3)r.querySelector('#plx').innerHTML=fin;}});
+
+/* 17 magnifier hunt */
+scene({q:1,tip:'<ol><li>«في حبة خردل حقيقية مستخبية على الصخرة دي… مين يلاقيها؟»</li><li>حرّك العدسة على الصخرة… ولما تلاقي الحبة اضغط عليها.</li><li>بعدها: «إنت احتجت عدسة ووقت… ربنا لطيف خبير».</li></ol>',
+ chk:{i:'عدسة مكبّرة بتتحرك بالماوس/الصباع على صخرة حقيقية',a:'العدسة بتكبّر ×4 جزء من صورة صخرة بازلت حقيقية… والحبة بتنوّر لما تلاقيها، وعدّاد الثواني شغال',s:'لعبة بحث (Hidden object) بصور حقيقية',t:'ملاحظة دقيقة + تأملي'},
+ html:()=>wrap('<span class="tag">تحدي العدسة 🔎</span><h2>لاقي <mark>الحبة</mark>!</h2><p class="p">على الصخرة الحقيقية دي في <b>حبة خردل واحدة</b>… حرّك العدسة ودوّر عليها، ولما تلاقيها اضغط عليها.</p><div class="row" style="justify-content:center;gap:.6em"><span class="counter" id="tm" style="font-size:2.2em" dir="ltr">0s</span></div><div id="hx"></div>',
+  '<div class="lensbox2" id="lb"></div>'),
+ bind:(r,id)=>{const a=sv(id);const lb=r.querySelector('#lb');const sd={x:30+Math.random()*40,y:32+Math.random()*30};
+  const art=`<img class="rk" src="img/r/rock.webp" alt=""><img class="sd" src="img/r/mustard.webp" alt="" style="left:${sd.x}%;top:${sd.y}%">`;
+  lb.innerHTML=`<div class="lay">${art}</div><div class="lay zoom" id="zl">${art}</div><div class="ring" id="rg"></div>`;
+  const zl=r.querySelector('#zl'),rg=r.querySelector('#rg');let t0=Date.now(),T=null,found=false;
+  const mv=e=>{const b=lb.getBoundingClientRect();const x=(e.clientX-b.left)/b.width*100,y=(e.clientY-b.top)/b.height*100;zl.style.transformOrigin=`${x}% ${y}%`;zl.style.clipPath=`circle(5% at ${x}% ${y}%)`;rg.style.left=x+'%';rg.style.top=y+'%';rg.style.opacity=1;zl.style.opacity=1;return {x,y};};
+  const fin=()=>{r.querySelector('#hx').innerHTML='<div class="reveal">لاقيتها! بس احتجت <mark>عدسة</mark>… و<mark>وقت</mark>… وتدقيق. وربنا؟ <b>يعلمها من غير ما يدوّر</b>… هو <mark>اللطيف الخبير</mark>.</div>';};
+  lb.addEventListener('pointermove',mv);lb.addEventListener('pointerdown',e=>{const p=mv(e);if(found)return;if(Math.hypot((p.x-sd.x)*1.33,p.y-sd.y)<3.2){found=true;a.f=1;save();clearInterval(T);SFX.fanfare();confetti(40,e.clientX,e.clientY);win(id);lb.classList.add('got');lb.insertAdjacentHTML('beforeend',`<span class="seed" style="left:${sd.x}%;top:${sd.y}%;font-size:1.4em"></span>`);fin();autoNext(9000);}else SFX.tick();});
+  T=setInterval(()=>{const el=r.querySelector('#tm');if(!el){clearInterval(T);return;}el.textContent=Math.round((Date.now()-t0)/1000)+'s';},500);
+  return ()=>clearInterval(T);}});
+
+/* 18 mizan */
+scene({q:1,tip:'<ol><li>«إِنَّهَا» يعني العمل… حتى لو صغير قد حبة خردل.</li><li>اسحب كل عمل صغير للكفة الصح… والميزان بيميل.</li><li>اقرا آية الزلزلة في الآخر.</li></ol>',
+ chk:{i:'سحب 6 أعمال صغيرة لكفة «خير» أو «غلط»',a:'الميزان بيميل مع كل عمل… وحبات صغيرة بتنزل في الكفة',s:'التصنيف + تمثيل بصري للميزان',t:'تقييمي + أخلاقي'},
+ html:()=>wrap('<span class="tag t">﴿إِنَّهَا إِن تَكُ مِثْقَالَ حَبَّةٍ﴾</span><h2>أعمال <mark>صغيرة</mark>… بس بتتوزن</h2><div class="dots" id="sdt"></div><div id="sz" style="min-height:4em"></div><div class="row bks"><button type="button" class="bk" style="--c:#2f8f68">✨ خير</button><button type="button" class="bk" style="--c:#d9663a">⚠️ غلط</button></div>',
+  '<div style="width:100%;position:relative"><div class="mizan" id="mz">'+svg('0 0 400 300','<rect x="194" y="70" width="12" height="190" rx="5" fill="#8a6a48"/><rect x="140" y="256" width="120" height="16" rx="8" fill="#6d5238"/><circle cx="200" cy="70" r="10" fill="#e0a526"/><g id="bm" style="transform-origin:200px 74px;transition:transform .8s cubic-bezier(.3,1.4,.5,1)"><rect x="70" y="70" width="260" height="8" rx="4" fill="#6d5238"/><g id="pl"><path d="M80 78 L60 150 M80 78 L100 150" stroke="#6d5238" stroke-width="2"/><path d="M50 150 Q80 175 110 150Z" fill="#2f8f68"/><g id="gl"></g></g><g id="pr"><path d="M320 78 L300 150 M320 78 L340 150" stroke="#6d5238" stroke-width="2"/><path d="M290 150 Q320 175 350 150Z" fill="#d9663a"/><g id="gr"></g></g></g>')+'</div><img id="kid" class="pz" src="img/p/hz_think.webp" alt="" style="position:absolute;left:-2%;bottom:0;height:62%"></div>'),
+ bind:(r,id)=>{const I=[['ابتسمت في وش زميل زعلان',0,'الابتسامة *صدقة*… حتى لو صغيرة.'],['زقّيت شنطة زميلك برجلك تحت الديسك… ومحدش شاف',1,'محدش شاف… بس *ربنا شايف*.'],['شلت ورقة من الأرض في الفسحة',0,'إماطة الأذى *صدقة*.'],['همست بكلمة تريقة على حد',1,'كلمة صغيرة… بس *بتتوزن*.'],['رتّبت الجزم عند باب المسجد',0,'عمل صغير… و*محدش يعرفه* غير ربنا.'],['بصّيت بطرف عينك في ورقة اللي جنبك',1,'نظرة صغيرة… بس *غش*.']];
+  sortGame(r,id,I,['خير ✨','غلط ⚠️'],'﴿فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ﴾<div class="src">ابن كثير: «يأت بها الله» أي يحضرها يوم القيامة حين يضع الموازين القسط، فيجازي عليها.</div>');
+  const a=sv(id);const up=()=>{const n=a.k+(a.w?1:0);let g=0,b=0;for(let i=0;i<Math.min(n,I.length);i++)I[i][1]?b++:g++;
+   r.querySelector('#bm').style.transform=`rotate(${(b-g)*5}deg)`;
+   r.querySelector('#gl').innerHTML=Array.from({length:g},(_,i)=>`<circle cx="${68+i*9}" cy="${146-(i%2)*4}" r="4" fill="#ffd56b" stroke="#b77e14"/>`).join('');
+   r.querySelector('#gr').innerHTML=Array.from({length:b},(_,i)=>`<circle cx="${308+i*9}" cy="${146-(i%2)*4}" r="4" fill="#6b5a4a" stroke="#3d3129"/>`).join('');
+   r.querySelector('#pl').setAttribute('transform',`rotate(${-(b-g)*5} 80 78)`);r.querySelector('#pr').setAttribute('transform',`rotate(${-(b-g)*5} 320 78)`);};
+  new MutationObserver(up).observe(r.querySelector('#sz'),{childList:true});up();
+  const kid=r.querySelector('#kid');r.addEventListener('sg',ev=>{const d=ev.detail;if(d.next){swap(kid,'hz_think',{x:-2,h:62,b:0});return;}if(d.ok)swap(kid,d.v===0?'hz_wow':'hz_sorry',{x:-2,h:62,b:0});else{swap(kid,'hz_torn',{x:-2,h:62,b:0});setTimeout(()=>r.isConnected&&swap(kid,'hz_think',{x:-2,h:62,b:0}),1400);}});}});
+
+/* 19 Reem found money */
+scene({q:1,tip:'<ol><li>اقرا الموقف… وسيب الطلاب يفكروا بصراحة: «محدش شايف».</li><li>كل اختيار بيتمثّل في المشهد.</li><li>اربط: ﴿يَأْتِ بِهَا اللَّهُ﴾ = حتى لو محدش شاف.</li></ol>',
+ chk:{i:'3 اختيارات لموقف «محدش شايف»',a:'الفصل فاضي وريم ماسكة الفلوس ومحتارة ← ريم بتفكر ← ريم بتسلّم الفلوس للمدرّسة وهي مبتسمة',s:'المواقف الأخلاقية (Moral dilemma)',t:'أخلاقي + اتخاذ قرار + مراقبة الله'},
+ html:()=>wrap(`<span class="tag t">موقف: محدش شايف 👀</span><h2>ريم و<mark>الـ20 جنيه</mark></h2><div class="line">بعد الحصة… الفصل فاضي. ريم لقت <b>20 جنيه</b> على الأرض جنب ديسك زميلتها. <b>محدش شايفها خالص</b>.</div>${mcqHTML({q:'ريم تعمل إيه؟',opts:['تاخدها… محدش هيعرف','تديها للمدرّسة عشان توصل لصاحبتها','تجيب بيها حلويات للفصل كله… كده خير'],one:1})}`,
+  STAGE(BG.cls(),PZ('rm_money',{x:36,h:84,id:'kid'}))),
+ bind:(r,id)=>{const kid=r.querySelector('#kid');const P=['rm_money','rm_givemoney','rm_think'];
+  $$('[data-o]',r).forEach(b=>b.addEventListener('click',()=>swap(kid,P[+b.dataset.o])));
+  bindMCQ(r,id,{c:1,ok:'برافو! حتى لو *محدش شايف*… ربنا شايف. والعمل ده لو قد حبة خردل: ﴿*يَأْتِ بِهَا اللَّهُ*﴾ 💚',no:['محدش شايف… بس ربنا شايف، والفلوس دي مش بتاعتها.','','النية حلوة… بس الفلوس مش بتاعتها عشان تتصرف فيها.']},()=>swap(kid,'rm_givemoney'));}});
+
+/* 20 hidden good */
+scene({q:1,tip:'<ol><li>احكي: حمزة مسح السبورة قبل الحصة… والمدرّس شكر واحد تاني فاكره هو اللي مسحها!</li><li>اسأل: «حمزة خسر؟» وخلّيهم يصوّتوا.</li><li>اقرا حديث «ورجل تصدّق بصدقة فأخفاها».</li></ol>',
+ chk:{i:'خطوتين في القصة + سؤال «خسر ولا لأ؟»',a:'حمزة بيمسح السبورة ← بيزعل لما حد تاني اتشكر ← بيدعي ومبتسم لما يفتكر إن ربنا شايف',s:'القصة + التأمل (Reflection)',t:'وجداني + إخلاص'},
+ html:()=>wrap(`<span class="tag">حسنة في السر 🤫</span><h2>حمزة <mark>خسر</mark>؟</h2>${lines(['حمزة جه بدري… ومسح السبورة كلها من غير ما حد يطلب.','المدرّس دخل وقال: «شكرًا يا كريم إنك مسحت السبورة!» 😅 وحمزة ساكت.'],.2)}${mcqHTML({q:'حمزة خسر حسنته؟',opts:['أيوه… محدش عرف إنه هو','لأ… ربنا عارف، ﴿يَأْتِ بِهَا اللَّهُ﴾']})}`,
+  STAGE(BG.cls(),PZ('hz_board',{x:4,h:84,id:'kid'}))),
+ bind:(r,id)=>{const kid=r.querySelector('#kid');setTimeout(()=>{if(r.isConnected&&!sv(id).solved)swap(kid,'hz_sad',{x:36,h:84});},2600);
+  bindMCQ(r,id,{c:1,ok:'ولا ذرة ضاعت! ده يمكن *أحلى* من إن الناس تعرف. النبي ﷺ ذكر من السبعة اللي ربنا يظلهم يوم القيامة: «*رجلٌ تصدّق بصدقة فأخفاها حتى لا تعلم شمالُه ما تُنفق يمينُه*».<div class="src">متفق عليه</div>',no:['الناس ما عرفوش… بس ربنا *عارف*.']},()=>swap(kid,'hz_dua',{x:36,h:84}));}});
+
+/* 21 latif khabir: ant at night */
+scene({q:1,tip:'<ol><li>«نملة سودا… على صخرة سودا… في ليلة ضلمة». مين يلاقيها؟</li><li>حرّك الكشاف (الماوس أو الصباع) لحد ما تلاقيها واضغط عليها.</li><li>اقرا كلام ابن كثير عن «لطيف خبير».</li></ol>',
+ chk:{i:'كشاف نور بيتحرك على صورة صخرة حقيقية بالليل للبحث عن نملة حقيقية',a:'الدنيا ضلمة إلا دايرة نور دافية… النملة الحقيقية ماشية ببطء على الصخرة السودا، ولما تلاقيها النور يملى المشهد',s:'تجربة حسية للمعنى (Experiential learning) بصور حقيقية',t:'تأملي + معرفة أسماء الله'},
+ enter:()=>lamp(.4),
+ html:()=>wrap('<span class="tag g">﴿إِنَّ اللَّهَ لَطِيفٌ خَبِيرٌ﴾</span><h2>نملة سودا… في <mark>ليلة ضلمة</mark></h2><p class="p">في نملة سودا ماشية على صخرة سودا… في ليلة مفيهاش قمر. <b>حرّك الكشاف</b> ولاقيها!</p><div id="ax"></div>',
+  '<div style="width:100%;position:relative"><div class="nightrock" id="db"><img class="rb" src="img/r/rockb.webp" alt=""><img class="ant" id="ant" src="img/r/ant.webp" alt=""><div class="dark" id="dk"></div><div class="beam2" id="bm"></div></div>'+PZ('mk_flash',{x:-6,h:58,b:0,z:4})+'</div>'),
+ bind:(r,id)=>{const a=sv(id);const db=r.querySelector('#db'),dk=r.querySelector('#dk'),bm=r.querySelector('#bm'),ant=r.querySelector('#ant');let t=Math.random()*6,ax=50,ay=50,R=null,found=false;
+  const loop=()=>{t+=.0035;const nx=50+Math.sin(t)*22,ny=52+Math.sin(t*1.7)*14;const ang=Math.atan2(ny-ay,nx-ax)*180/Math.PI+90;ax=nx;ay=ny;ant.style.left=ax+'%';ant.style.top=ay+'%';ant.style.transform=`translate(-50%,-50%) rotate(${ang}deg)`;R=requestAnimationFrame(loop);};loop();
+  const fin=()=>{db.classList.add('lit');lamp(0);r.querySelector('#ax').innerHTML='<div class="reveal">لاقيتها بعد تعب… و<b>بكشّاف</b>! ربنا <mark>لطيف</mark>: يعلم أدق وأخفى الحاجات، و<mark>خبير</mark>: عارف كل اللي بيحصل.<div class="src">ابن كثير: «لطيف العلم، فلا تخفى عليه الأشياء وإن دقّت ولطُفت وتضاءلت… خبير بدبيب النمل في الليل البهيم».</div></div>';};
+  const mv=e=>{const b=db.getBoundingClientRect();const x=(e.clientX-b.left)/b.width*100,y=(e.clientY-b.top)/b.height*100;db.style.setProperty('--x',x+'%');db.style.setProperty('--y',y+'%');return {x,y};};
+  db.addEventListener('pointermove',mv);db.addEventListener('pointerdown',e=>{const p=mv(e);if(found)return;if(Math.hypot((p.x-ax)*1.33,p.y-ay)<7){found=true;a.f=1;save();win(id);SFX.fanfare();fin();autoNext(10000);}else SFX.tick();});
+  return ()=>cancelAnimationFrame(R);}});
+
+/* 22 order Luqman's advices */
+scene({sec:'المسابقة الكبرى',q:1,tip:'<ol><li>«رتّب وصايا لقمان من الأول للآخر» (الآيات 12 لـ16).</li><li>اختار طالب لكل كارت بـ🎲.</li></ol>',
+ chk:{i:'ترتيب 5 وصايا بالضغط',a:'كل وصية بتطير لمكانها في السلّم… والغلط بيتهز',s:'الاسترجاع النشط + التسلسل (Sequencing)',t:'تذكّر + تنظيم'},
+ html:()=>wrap('<span class="tag">تحدي الترتيب 🧩</span><h2>رتّب <mark>وصايا لقمان</mark></h2><p class="p">من أول وصية لآخر وصية أخدناها (الآيات 12–16):</p><div class="vpool" id="vp"></div><div class="row"><button class="btn ghost" type="button" id="vr">ابدأ من الأول</button></div>','<div class="seq" id="vs" style="flex-direction:column;align-items:stretch;min-height:12em"></div>'),
+ bind:(r,id)=>{const V=['💛 اشكر لله','💙 لا تشرك بالله','💚 بِرّ الوالدين واشكر لهم','🧡 لا طاعة في المعصية… وصاحبهما معروفًا','✨ ربنا يعلم أصغر عمل… لطيف خبير'];const a=sv(id);a.n=a.n||0;let ord=shuffle(V.map((x,i)=>i));
+  const draw=()=>{r.querySelector('#vs').innerHTML=a.n?V.slice(0,a.n).map((v,i)=>`<span style="text-align:center"><b style="font-family:var(--font-display);font-size:.6em;background:#fff;color:var(--teal-d);border-radius:50%;padding:0 .45em;margin-inline-end:.4em">${i+1}</b>${v}</span>`).join(''):'<p class="hint" style="text-align:center">الوصايا هتترتب هنا…</p>';
+   r.querySelector('#vp').innerHTML=ord.filter(i=>i>=a.n).map(i=>`<button type="button" data-v="${i}">${V[i]}</button>`).join('');
+   $$('[data-v]',r).forEach(b=>b.onclick=()=>{if(+b.dataset.v===a.n){a.n++;save();SFX.ok();draw();if(a.n===V.length){win(id);SFX.fanfare();autoNext(6000);toast('🏆 رتّبت الوصايا!');}}else{SFX.no();shake(b);}});};
+  r.querySelector('#vr').onclick=()=>{a.n=0;save();ord=shuffle(ord);draw();};draw();}});
+
+/* 23 TF */
+scene({q:1,tip:'<ol><li>اقرا الكارت… الطلاب يرفعوا إيد لـ«صح» وإيدين لـ«غلط».</li><li>ملك بتفرح لو صح وبتزعل لو غلط.</li></ol>',
+ chk:{i:'سحب الكروت يمين/شمال (5 جمل)',a:'ملك بتفكر ← بتنط فرحانة لما الإجابة صح ← بتزعل لما تغلط',s:'التقويم التكويني السريع (True/False)',t:'نقدي + تصحيح المفاهيم'},
+ html:()=>wrap('<span class="tag">صح ولا غلط؟ ⚡</span><h2>اسحب الكارت!</h2><p class="hint">👉 يمين = صح ✓ · 👈 شمال = غلط ✗</p><div class="dots" id="dts"></div><div id="tfz" style="display:flex;flex-direction:column;gap:.6em"></div>',
+  STAGE(BG.home(),PZ('mk_think',{x:36,h:82,id:'kid'}))),
+ bind:(r,id)=>{tfGame(r,id,[
+  ['لو أبويا وأمي طلبوا مني حاجة حرام… أعملها عشان ده بِرّ.',false,'﴿*فَلَا تُطِعْهُمَا*﴾… «لا طاعة في معصية».'],
+  ['لو رفضت المعصية… لازم أفضل أحسن لأهلي.',true,'﴿*وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا*﴾'],
+  ['صحابي مالهمش دعوة بديني.',false,'«*المرء على دين خليله*»… واتبع سبيل من أناب.'],
+  ['الحسنة الصغيرة اللي محدش شافها بتضيع.',false,'﴿*يَأْتِ بِهَا اللَّهُ*﴾… ولا ذرة بتضيع.'],
+  ['«لطيف» يعني ربنا يعلم أدق وأخفى الحاجات.',true,'لطيف العلم… *لا يخفى عليه شيء*.']
+ ],'خلّصت الكروت! 🎉');
+  const kid=r.querySelector('#kid'),z=r.querySelector('#tfz');new MutationObserver(()=>{if(z.querySelector('.fb.ok')||z.querySelector('.reveal'))swap(kid,'mk_happy');else if(z.querySelector('.tfcard'))swap(kid,'mk_think');}).observe(z,{childList:true});
+  z.addEventListener('click',e=>{if(e.target.closest('[data-v]'))setTimeout(()=>{const c=z.querySelector('.tfcard');if(c&&c.style.opacity!=='0')swap(kid,'mk_sad');},60);});}});
+/* 24 quiz */
+scene({q:1,tip:'<ol><li>التايمر بيبدأ لوحده (20 ثانية).</li><li>الطلاب يكتبوا حرف الإجابة، أو استخدم 🎲.</li><li>اضغط على الإجابة… وبعدين على أرقام اللي جاوبوا صح.</li></ol>',
+ chk:{i:'8 أسئلة بتايمر ونجوم',a:'دايرة التايمر بتخلص، وملك بتفكر ← بتنط فرحانة لما الإجابة صح ← بتزعل لما تغلط ← حمزة منبهر في النتيجة',s:'التقويم الختامي + التنافس الإيجابي',t:'تذكّر + فهم + تطبيق'},
+ html:()=>wrap('<span class="tag">مسابقة الجواهر الكبرى 🏆</span><div id="qz" style="display:flex;flex-direction:column;gap:.65em"></div>',STAGE(BG.home(),PZ('mk_think',{x:36,h:82,id:'kid'}))),
+ bind:(r,id)=>{const Q=[['«جَاهَدَاكَ» يعني؟',['سألوك سؤال','ضغطوا عليك بكل قوتهم','ساعدوك','زعلوا منك'],1],['لو حد طلب منك معصية… حتى لو أقرب الناس؟',['أعملها','لأ… بأدب','أعملها مرة واحدة','أسكت وأعملها'],1],
+   ['﴿وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾ يعني؟',['اقطعهم','فضل أحسن ليهم وعاملهم بلطف','ما تكلمهمش','اسمع كلامهم في كل حاجة حتى الحرام'],1],['الآية دي نزلت في قصة مين؟',['سعد بن أبي وقاص وأمه','أسماء وأختها','لقمان وابنه','عمر وأبوه'],0],
+   ['﴿سَبِيلَ مَنْ أَنَابَ إِلَيَّ﴾ يعني طريق…',['اللي بيرجعوا لربنا (الصالحين)','الأغنيا','الأقويا','أي حد'],0],['«مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ» بتوصف…',['حاجة كبيرة جدًا','حاجة في غاية الصغر','حاجة تقيلة','حاجة حلوة'],1],
+   ['﴿يَأْتِ بِهَا اللَّهُ﴾ يعني؟',['ربنا يحضرها يوم القيامة','الحبة بتضيع','الناس بتلاقيها','نساها'],0],['«لَطِيفٌ خَبِيرٌ» يعني ربنا…',['بعيد عننا','يعلم أدق وأخفى الحاجات','بيعرف الحاجات الكبيرة بس','محتاج حد يقوله'],1]];
+  const a=sv(id);a.i=a.i||0;a.r=a.r||[];let TM=null;const stop=()=>{clearInterval(TM);TM=null;};
+  function draw(){stop();const z=r.querySelector('#qz');
+   if(a.i>=Q.length){const ok=a.r.filter(Boolean).length,st=ok>=7?3:ok>=5?2:ok>=3?1:0;
+     z.innerHTML=`<h2 style="text-align:center">خلّصت المسابقة! 🎉</h2><div style="text-align:center"><div style="font-size:3em;color:var(--gold)">${'★'.repeat(st)}<span style="opacity:.3">${'★'.repeat(3-st)}</span></div><div class="p">جاوبت صح على ${ok} من ${Q.length}</div></div><div class="row" style="justify-content:center"><button class="btn" type="button" id="qa">العب تاني</button></div>`;
+     z.querySelector('#qa').onclick=()=>{a.i=0;a.r=[];a.p=null;save();draw();};if(ok>=6){SFX.fanfare();confetti(60);}swap(r.querySelector('#kid'),ok>=5?'mk_happy':'mk_think');return;}
+   const q=Q[a.i],ans=a.p!=null;{const kd=r.querySelector('#kid');const want=!ans?'mk_think':a.p===q[2]?'mk_happy':'mk_sad';if(kd&&!kd.src.includes(want))swap(kd,want,{x:36,h:82});}
+   z.innerHTML=`<div class="row" style="justify-content:space-between"><h2>سؤال ${a.i+1} <span class="hint">من ${Q.length}</span></h2><div style="position:relative;width:4em;height:4em"><svg viewBox="0 0 100 100" style="transform:rotate(-90deg);width:100%;height:100%"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="qr" cx="50" cy="50" r="42" fill="none" stroke="#f37045" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/></svg><b id="qv" style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:1.35em">20</b></div></div>
+    <div class="ask">${q[0]}</div><div class="opts">${q[1].map((o,i)=>`<button type="button" class="opt${ans?(i===q[2]?' right':i===a.p?' wrong':''):''}" data-q="${i}" style="animation-delay:${i*.08}s"><span class="k">${LET[i]}</span><span>${o}</span></button>`).join('')}</div><div id="qf"></div>`;
+   if(ans){z.querySelector('#qf').innerHTML=`<div class="fb ${a.p===q[2]?'ok':'no'}">${a.p===q[2]?'صح! 👏 ':(a.p===-1?'⏰ الوقت خلص! ':'لأ… ')}الإجابة: ${q[1][q[2]]}</div><div class="row" style="margin-top:.5em"><button class="btn" type="button" id="qn">${a.i+1<Q.length?'السؤال اللي بعده ←':'شوف النتيجة 🏆'}</button></div>`;
+     z.querySelector('#qn').onclick=()=>{a.i++;a.p=null;save();SFX.click();draw();};return;}
+   let left=20;TM=setInterval(()=>{left--;const v=z.querySelector('#qv'),c=z.querySelector('#qr');if(!v){stop();return;}v.textContent=left;c.style.strokeDashoffset=264*(1-left/20);if(left<=5)SFX.tick();if(left<=0){stop();SFX.alarm();a.p=-1;a.r[a.i]=false;save();draw();}},1000);
+   $$('[data-q]',z).forEach(b=>b.onclick=()=>{const i=+b.dataset.q;a.p=i;a.r[a.i]=(i===q[2]);save();if(i===q[2]){SFX.ok();win(id+'-'+a.i);}else SFX.no();draw();});}
+  draw();return stop;}});
+
+
+/* 25 memorize ayah 16 */
+scene({q:1,tip:'<ol><li>اقرا الآية 16 مرتين، والطلاب يرددوا.</li><li>رتّب الجمل بالضغط… وبعدين حاول تقولها من غير ما تبص.</li></ol>',
+ chk:{i:'ترتيب 5 جمل من الآية 16 بالضغط',a:'الجملة بتطير للسطر، والغلط بيتهز… وحبة الخردل بتنور مع كل جملة صح',s:'الحفظ بالتجزئة (Chunking) + الاسترجاع',t:'ذاكرة + تسلسل'},
+ html:()=>wrap('<span class="tag">احفظ الآية 🌟</span><h2>رتّب <mark>الآية 16</mark></h2><p class="p">اضغط على الجمل بالترتيب الصح:</p><div class="vpool" id="vp"></div><div class="row"><button class="btn ghost" type="button" id="vr">ابدأ من الأول</button></div>','<div class="seq" id="vs" style="flex-direction:column;align-items:stretch;min-height:12em"></div>'),
+ bind:(r,id)=>{const V=['يَا بُنَيَّ إِنَّهَا إِن تَكُ','مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ','فَتَكُن فِي صَخْرَةٍ','أَوْ فِي السَّمَاوَاتِ أَوْ فِي الْأَرْضِ','يَأْتِ بِهَا اللَّهُ ۚ إِنَّ اللَّهَ لَطِيفٌ خَبِيرٌ'];const a=sv(id);a.n=a.n||0;let ord=shuffle(V.map((x,i)=>i));
+  const draw=()=>{r.querySelector('#vs').innerHTML=a.n?V.slice(0,a.n).map((v,i)=>`<span style="text-align:center;font-family:var(--font-quran)"><b style="font-family:var(--font-display);font-size:.6em;background:#fff;color:var(--teal-d);border-radius:50%;padding:0 .45em;margin-inline-end:.4em">${i+1}</b>${v}</span>`).join(''):'<p class="hint" style="text-align:center">الآية هتترتب هنا…</p>';
+   r.querySelector('#vp').innerHTML=ord.filter(i=>i>=a.n).map(i=>`<button type="button" data-v="${i}" style="font-family:var(--font-quran)">${V[i]}</button>`).join('');
+   $$('[data-v]',r).forEach(b=>b.onclick=()=>{if(+b.dataset.v===a.n){a.n++;save();SFX.ok();draw();if(a.n===V.length){win(id);SFX.fanfare();autoNext(7000);toast('🏆 رتّبت الآية!');}}else{SFX.no();shake(b);}});};
+  r.querySelector('#vr').onclick=()=>{a.n=0;save();ord=shuffle(ord);draw();};draw();}});
+
+/* 26 mission: secret seeds jar */
+scene({sec:'التطبيق العملي',reset:'days',tip:'<ol><li>اشرح التحدي: كل يوم مهمة… ولما الطالب يعملها يحط «حبة دهبي» في البرطمان.</li><li>اطلب منهم يفتحوا الصفحة دي في البيت كل يوم.</li><li>في الحلقة الجاية: يحكوا عملوا إيه (من غير ما يقولوا الحسنة السرية 😉).</li></ol>',
+ chk:{i:'7 أيام بتتعلّم + برطمان بيتملى حبوب دهبي',a:'كل يوم حبة دهبي بتنزل في البرطمان وتنور… وملك بتفرح لما يكمل',s:'التطبيق الموزّع على أسبوع (Spaced practice)',t:'تطبيقي + محاسبة ذاتية'},
+ html:()=>wrap('<span class="tag g">التطبيق العملي</span><h2>برطمان <mark>الحبات الدهبي</mark> 🫙</h2><p class="p">كل يوم مهمة صغيرة… اضغط على اليوم لما تعملها وحط حبة في البرطمان.</p><div class="days" id="dy"></div>','<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:.3em"><div id="jr" style="width:100%;max-width:24em;position:relative;aspect-ratio:4/3"></div><div class="counter" id="mn" dir="ltr">0 / 7</div></div>'),
+ bind:(r,id)=>{const D=[['اعمل حسنة في السر… محدش يعرفها غير ربنا','يَأْتِ بِهَا اللَّهُ'],['قول «لأ» بأدب لأي حاجة غلط حد يطلبها منك','فَلَا تُطِعْهُمَا'],['لو مش موافق بابا أو ماما… قول رأيك بأدب وهدوء','وَصَاحِبْهُمَا مَعْرُوفًا'],['اعمل حاجة خير مع صاحب صالح (صلاة، مذاكرة، مساعدة)','سَبِيلَ مَنْ أَنَابَ'],['قبل النوم: افتكر يومك… واستغفر من الغلط الصغير','فَأُنَبِّئُكُم بِمَا كُنتُمْ تَعْمَلُونَ'],['شيل حاجة تأذي من الطريق أو الفصل','مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ'],['ادعي ربنا في سرك بحاجة نفسك فيها… هو سامعك','لَطِيفٌ خَبِيرٌ']];
+  const tog=i=>{ST.days[i]=!ST.days[i];save();if(ST.days[i]){SFX.gem();confetti(10);}if(ST.days.filter(Boolean).length===7){win(id);SFX.fanfare();}draw();};
+  function draw(){const n=ST.days.filter(Boolean).length;
+   r.querySelector('#dy').innerHTML=D.map((d,i)=>`<button type="button" class="day${ST.days[i]?' on':''}" data-d="${i}"><span class="d">${ST.days[i]?'✓':i+1}</span><span>${d[0]}<small>﴿${d[1]}﴾</small></span></button>`).join('');
+   const seeds=Array.from({length:n},(_,i)=>`<circle cx="${163+(i%3)*22}" cy="${232-Math.floor(i/3)*17}" r="9" fill="#e0a526" stroke="#b77e14" stroke-width="2"><animate attributeName="cy" from="60" to="${232-Math.floor(i/3)*17}" dur=".6s" fill="freeze"/></circle>`).join('');
+   r.querySelector('#jr').innerHTML=svg('0 0 400 300',`<ellipse cx="185" cy="258" rx="90" ry="10" fill="rgba(0,0,0,.08)"/><path d="M120 90 h130 v20 q30 20 30 60 v70 q0 18 -18 18 h-154 q-18 0 -18 -18 v-70 q0 -40 30 -60z" fill="rgba(200,230,255,.45)" stroke="#8fb3d9" stroke-width="5"/><rect x="112" y="74" width="146" height="20" rx="6" fill="#c9a87a"/>${seeds}${n===7?'<circle cx="185" cy="190" r="70" fill="rgba(255,214,110,.25)"><animate attributeName="r" values="60;80;60" dur="2s" repeatCount="indefinite"/></circle>':''}`)+PZ(n===7?'mk_happy':n>=3?'mk_explain':'mk_think',{x:70,b:0,h:80});r.querySelector('#mn').textContent=n+' / 7';
+   $$('[data-d]',r).forEach(b=>b.onclick=()=>tog(+b.dataset.d));}
+  draw();}});
+
+/* 27 video */
+scene({tip:'<ol><li>حدد مكان استلام الفيديوهات.</li><li>قولهم: «مش لازم تكون عملت كل حاجة صح… احكي اللي اتعلمته».</li><li>اعرض أحسن 2 في الحلقة الجاية.</li></ol>',
+ chk:{i:'اختيار موضوع الفيديو: كل اختيار بيغيّر ملك للحكاية دي',a:'الكاميرا بتسجّل بنقطة حمرا بتنور… وملك بتحكي ← بتفكر ← بتقرا قرآن',s:'التأمل والتعبير (Reflection)',t:'تأملي + لغوي'},
+ html:()=>wrap(`<span class="tag">التطبيق العملي التاني</span><h2>احكي لنا: <mark>إيه اللي اتغيّر؟</mark></h2><p class="p">سجّل فيديو قصير (دقيقة واحدة) واحكي عن واحدة من دول… اختار:</p><div class="opts">${['1️⃣ موقف قلت فيه «لأ» بأدب لحاجة غلط… حصل إيه؟','2️⃣ موقف كنت مش موافق فيه أهلك… وكلمتهم بمعروف.','3️⃣ إحساسك وإنت بتعمل حسنة في السر (من غير ما تقول هي إيه!).'].map((t,i)=>`<button type="button" class="opt" data-v="${i}" style="animation-delay:${i*.12}s"><span>${t}</span></button>`).join('')}</div><p class="hint">مش لازم تكون نجحت من أول مرة… احكي لنا اتعلمت إيه.</p>`,
+  STAGE('<rect width="400" height="300" fill="#eef0f8"/><rect y="236" width="400" height="64" fill="#d9cdb6"/><g transform="translate(92,150)"><rect x="-4" y="30" width="8" height="90" fill="#1d2440"/><path d="M-30 120 L0 110 L30 120" stroke="#1d2440" stroke-width="6" fill="none"/><rect x="-62" y="-40" width="124" height="76" rx="16" fill="#1d2440"/><circle cx="10" r="27" fill="#3f5aa8"/><circle cx="10" r="15" fill="#0d1230"/><circle cx="-42" cy="-22" r="7" fill="#d9663a"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle></g>',PZ('mk_explain',{x:50,h:84,id:'kid'}))),
+ bind:r=>{const kid=r.querySelector('#kid');const P=['mk_explain','mk_think','mk_quran'];$$('[data-v]',r).forEach(b=>b.onclick=()=>{$$('[data-v]',r).forEach(x=>x.classList.remove('right'));b.classList.add('right');SFX.pop();swap(kid,P[+b.dataset.v],{x:P[+b.dataset.v]==='mk_quran'?42:50,h:P[+b.dataset.v]==='mk_quran'?60:84});});}});
+/* 28 winner */
+scene({sec:'الختام',tip:'<ol><li>الطلاب يطبّلوا على الترابيزة مع الطبلة 🥁</li><li>صفّقوا للفائز… واطلب منه يقول جوهرة من جواهر النهارده.</li></ol>',
+ html:()=>'<section class="scene solo enter"><div class="txt sheet y" id="endx"></div></section>',
+ bind:r=>{const x=r.querySelector('#endx');const list=students().slice().sort((a,b)=>b.p-a.p);
+  const crown=svg('0 0 120 90','<path d="M10 80 L18 25 L42 50 L60 10 L78 50 L102 25 L110 80Z" fill="url(#gGold)" stroke="#e08a2e" stroke-width="4" stroke-linejoin="round"/><circle cx="18" cy="22" r="7" fill="#d9663a"/><circle cx="60" cy="8" r="8" fill="#e0a526"/><circle cx="102" cy="22" r="7" fill="#2f8f68"/>');
+  const btns='<div class="row" style="justify-content:center;margin-top:.6em"><button class="btn" type="button" id="again">كمّل ← دعاء الختام 🤲</button><button class="btn ghost" type="button" id="reset">حلقة جديدة (امسح كل حاجة)</button></div>';
+  const bindB=()=>{x.querySelector('#again').onclick=()=>go(ST.i+1);x.querySelector('#reset').onclick=()=>{panel('<h3>تمسح كل حاجة؟</h3><p class="p">هتتمسح النقط والإجابات والطلاب من الجهاز ده.</p><div class="row"><button class="btn" type="button" id="y">أيوه، امسح</button><button class="btn ghost" type="button" id="n">لأ</button></div>','reset');
+    $('#y').onclick=()=>{const m=ST.mute;ST=fresh();ST.mute=m;save();closeP();renderTop();go(0);};$('#n').onclick=closeP;};};
+  if(list.length&&list[0].p>0){const top=list.slice(0,3),hs=[12,9,7],cl=['#f4b942','#c9d6df','#e8a87c'];const ties=list.filter(s=>s.p===list[0].p);
+   x.innerHTML='<div class="win"><div class="suspense">🥁 والفائز هو…</div></div>';SFX.drum(28);lamp(.5);
+   setTimeout(()=>{if(!x.isConnected)return;lamp(0);SFX.fanfare();fireworks(6);confetti(120);
+    x.innerHTML=`<div class="win"><div class="crown">${crown}</div><div class="nm">${ties.map(s=>esc(s.n)).join(' و ')}</div><div class="p">بطل${ties.length>1?'ين':''} حلقة وصايا لقمان 💎 بـ ${list[0].p} نقطة</div></div>
+     <div class="podium">${[1,0,2].map(k=>{const s=top[k];if(!s)return '';return `<div class="pod"><span>${esc(s.n)}</span><div class="blk2" style="height:${hs[k]}em;background:${cl[k]}">${k+1}<small style="font-size:.55em">${s.p} 💎</small></div></div>`;}).join('')}</div>
+     ${list.length>3?'<div class="row" style="justify-content:center">'+list.slice(3).map(s=>`<span class="st">${esc(s.n)} <b>${s.p}</b></span>`).join('')+'</div>':''}${btns}`;bindB();},3200);}
+  else{x.innerHTML=`<div class="win"><div class="crown">${crown}</div><div class="p">لسه محدش أخد نقط… اضغط على اسم أو رقم الطالب اللي يجاوب صح في الشريط اللي تحت عشان نعرف الفائز 🏆</div></div>${btns}`;bindB();}}});
+
+/* 29 dua */
+scene({tip:'<ol><li>اقرا الحديث، والطلاب يرددوا الدعاء.</li><li>قول: «الحلقة الجاية نكمّل وصايا لقمان… من الآية 17: الصلاة والأمر بالمعروف» 💎</li></ol>',
+ html:()=>wrap('<span class="tag">دعاء ختام المجلس 🤲</span><p class="p">قال رسول الله ﷺ: «مَن جلس في مجلسٍ فكثُر فيه لَغَطُه، فقال قبل أن يقوم من مجلسه ذلك:</p><div class="ayah">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div><div class="ask">إلا غُفر له ما كان في مجلسه ذلك»</div><div class="reveal">الحلقة الجاية: <mark>الآية 17</mark>… وصية الصلاة والصبر 💎</div><div class="row startover"><button class="btn ghost" type="button" id="so">🔄 امسح كل حاجة وابدأ الحلقة من الأول</button></div>',STAGE(BG.sky(),PZ('mk_quran',{x:28,h:60})+'<span class="seed" style="left:70%;top:20%"></span>'),'','y'),
+ bind:r=>{r.querySelector('#so').onclick=()=>{panel('<h3>تبدأ الحلقة من الأول؟</h3><p class="p">هتتمسح كل الإجابات والنقط والطلاب، وكل الصفحات هترجع زي البداية.</p><div class="row"><button class="btn" type="button" id="y">أيوه، ابدأ من الأول</button><button class="btn ghost" type="button" id="n">لأ</button></div>','reset');$('#y').onclick=()=>{const m=ST.mute;ST=fresh();ST.mute=m;save();closeP();renderTop();go(0);SFX.whoosh();};$('#n').onclick=closeP;};}});
+
+
+/* ============ navigation ============ */
+const GEMS=[{at:SC.findIndex(s=>s.sec&&s.sec.includes('لا طاعة')),c:'#d9663a',l:'لا طاعة'},{at:SC.findIndex(s=>s.sec&&s.sec.includes('معروفًا')),c:'#2f8f68',l:'معروف'},{at:SC.findIndex(s=>s.sec&&s.sec.includes('الخردل')),c:'#e0a526',l:'حبة الخردل'}];
+$('#gems').innerHTML=GEMS.map((g,k)=>`<div class="gem" id="gm${k}" style="--c:${g.c};right:${g.at/(SC.length-1)*100}%"><i>${k+1}</i><span class="gl">${g.l}</span></div>`).join('');
+let cleanup=null,fitRaf=0;
+const mobile=matchMedia('(max-width:820px)');
+function fit(){cancelAnimationFrame(fitRaf);fitRaf=requestAnimationFrame(()=>{const m=$('#main'),sc=m.firstElementChild;if(!sc)return;
+  sc.style.zoom='1';sc.style.minHeight='0';const cs=getComputedStyle(m);const avail=m.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  let h=0;for(const c of sc.children)h=Math.max(h,c.offsetHeight);
+  let z=Math.max(.5,Math.min(1,(avail-4)/h));sc.style.zoom=String(z);sc.style.minHeight=(avail/z)+'px';
+  for(let k=0;k<4&&m.scrollHeight>m.clientHeight+1&&z>.5;k++){z=Math.max(.5,z*(m.clientHeight-2)/m.scrollHeight);sc.style.zoom=String(z);sc.style.minHeight=(avail/z)+'px';}});}
+new MutationObserver(fit).observe($('#main'),{childList:true,subtree:true,characterData:true});
+addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);mobile.addEventListener&&mobile.addEventListener('change',fit);
+function go(n){if(n<0||n>=SC.length)return;clearAuto();if(cleanup){try{cleanup();}catch(e){}cleanup=null;}lamp(0);const prevI=ST.i;ST.i=n;save();
+  if(prevI!==n&&!SC[n].keep){delete ST.s[n];delete ST.writes[n];Object.keys(ST.done).forEach(k=>{if(k===String(n)||k.startsWith(n+'f')||k.startsWith(n+'-'))delete ST.done[k];});save();}
+  const s=SC[n];const m=$('#main');m.innerHTML=s.html(n);m.scrollTop=0;if(s.enter)s.enter();
+  const root=m.firstElementChild;if(s.bind){const c=s.bind(root,n);if(typeof c==='function')cleanup=c;}
+  const pct=n/(SC.length-1);$('#tDone').style.width=(pct*100)+'%';$('#tMe').style.right=(pct*100)+'%';$('#cnt').textContent=(n+1)+' / '+SC.length;
+  GEMS.forEach((g,k)=>{const el=$('#gm'+k),was=el.classList.contains('on'),on=n>=g.at+1;el.classList.toggle('on',on);if(on&&!was&&prevI!==n&&prevI<n)SFX.gem();});
+  $('#prev').disabled=n===0;$('#next').disabled=n===SC.length-1;renderStrip();if(prevI!==n)SFX.page();fit();setTimeout(fit,700);}
+$('#next').onclick=()=>go(ST.i+1);$('#prev').onclick=()=>go(ST.i-1);
+(function(){const tr=$('#trail');let dragging=false,idx=0;
+ const at=x=>{const b=tr.getBoundingClientRect();return Math.max(0,Math.min(SC.length-1,Math.round((b.right-x)/b.width*(SC.length-1))));};
+ const show=i=>{const p=i/(SC.length-1)*100;$('#tMe').style.right=p+'%';$('#tDone').style.width=p+'%';const t=$('#tTip');t.style.right=p+'%';let sec='';for(let k=i;k>=0;k--){if(SC[k].sec){sec=SC[k].sec;break;}}t.textContent=(i+1)+' · '+sec;};
+ tr.addEventListener('pointerdown',e=>{dragging=true;tr.setPointerCapture(e.pointerId);tr.classList.add('drag');idx=at(e.clientX);show(idx);});
+ tr.addEventListener('pointermove',e=>{if(!dragging)return;const n=at(e.clientX);if(n!==idx){idx=n;show(idx);SFX.tick();}});
+ const up=()=>{if(!dragging)return;dragging=false;tr.classList.remove('drag');if(idx!==ST.i)go(idx);else show(ST.i);};
+ tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);})();
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;if($('#ov').classList.contains('on')){if(e.key==='Escape')closeP();return;}
+  if(e.key==='ArrowLeft'||e.key==='PageDown'){e.preventDefault();go(ST.i+1);}else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(ST.i-1);}});
+let tx=null,ty0=null;$('#main').addEventListener('touchstart',e=>{if(e.target.closest('.swipe,.sent,input,textarea,.tower,.stack')){tx=null;return;}tx=e.touches[0].clientX;ty0=e.touches[0].clientY;},{passive:true});
+$('#main').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty0;tx=null;if(Math.abs(dx)>90&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx>0)go(ST.i+1);else go(ST.i-1);}},{passive:true});
+$('#bMenu').onclick=()=>{let h='<h3>فهرس الرحلة</h3>',cur='';SC.forEach((s,i)=>{if(s.sec&&s.sec!==cur){cur=s.sec;h+=`<button type="button" class="jump${i<=ST.i?' cur':''}" data-j="${i}"><span>${s.sec}</span><small>${i+1}</small></button>`;}});
+  h+='<div class="row"><button class="btn" type="button" id="mc">إغلاق</button></div>';panel(h,'menu');$$('[data-j]').forEach(b=>b.onclick=()=>{closeP();go(+b.dataset.j);});$('#mc').onclick=closeP;};
+
+setMuteIcon();renderTop();go(ST.i<SC.length?ST.i:0);
+})();
+</script>
+</body>
+</html>
