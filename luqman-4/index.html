@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;600;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
 <style>
-/* وصايا لقمان (٤): الآيتان 18–19 — وشّك · مشيتك · صوتك */
+/* IDEA: "كراسة الحكمة" — a warm school notebook. Every page is a sheet taped on the desk; the journey collects 3 gems (شكر · توحيد · بر) into a treasure box. */
 :root{
   --teal:#1f8a70;--teal-d:#146b55;--sky:#9fd3c4;--peach:#f7cfa8;--orange:#e8704a;--orange-d:#b9532f;--gold:#f2b134;--green:#2f8f68;--green-d:#1f6b4c;
   --ink:#16324a;--muted:#55707a;--paper:#fffdf8;--desk:#f1ebe0;--line:#e2d9c8;--card:#ffffff;--soft:#f5f0e6;
@@ -564,82 +564,88 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 
 .btn.hold{min-width:15em}
 
-/* luqman-4 additions */
-.pzw{position:absolute;filter:drop-shadow(0 10px 12px rgba(22,50,60,.18));animation:pzIn .7s cubic-bezier(.2,1.2,.4,1) both;transform-origin:50% 100%;pointer-events:none}
-.pzw img{height:100%;width:auto;display:block}
-.pzw.mirror img{transform:scaleX(-1)}
-.pzw.bobp{animation:pzIn .7s cubic-bezier(.2,1.2,.4,1) both,bobp 3.4s 1s ease-in-out infinite}
-.pzw .medal{position:absolute;left:50%;top:21%;width:26%;translate:-50% 0;transform-origin:50% 0;animation:swing 2.6s ease-in-out infinite}
-.pzw .medal svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
-@keyframes swing{50%{rotate:7deg}}
-.pz.strut,.pzw.strut{transform-origin:50% 100%;animation:pzIn .7s both,strut 1.3s .7s ease-in-out infinite}
-@keyframes strut{0%,100%{rotate:-3deg;translate:0 0}50%{rotate:3deg;translate:0 -3%}}
-.pz.turned,.pzw.turned{rotate:-5deg;transform-origin:50% 100%}
-.pz.walkc{animation:pzIn .7s both,walkc .8s .7s ease-in-out infinite}
-@keyframes walkc{50%{translate:0 -1.5%}}
-.medal.solo{position:absolute}
-/* walk simulator */
-.walkst{background:#e8f3ef}
-.walkst .walker{position:absolute;bottom:4%;height:74%;left:62%;z-index:2}
-.walkst .walker img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 12px rgba(22,50,60,.18));transform-origin:50% 100%}
-.walker.strutw{animation:wkMove 7s linear infinite}.walker.strutw img{animation:strut .9s ease-in-out infinite}
-.walker.slow{animation:wkMove 13s linear infinite}.walker.slow img{rotate:6deg;animation:slowb 1.8s ease-in-out infinite}
-.walker.fast{animation:wkMove 2.6s linear infinite}.walker.fast img{animation:walkc .3s ease-in-out infinite}
-.walker.calm{animation:wkMove 6s linear infinite}.walker.calm img{animation:walkc .75s ease-in-out infinite}
-@keyframes wkMove{from{left:82%}to{left:-30%}}
-@keyframes slowb{50%{translate:0 1.5%;rotate:8deg}}
-.steps i{position:absolute;bottom:3%;width:2.4%;height:3.4%;background:rgba(22,50,60,.22);border-radius:50%;opacity:0;animation:stepIn .3s forwards}
-@keyframes stepIn{to{opacity:1}}
-/* coins, hearts, ladder */
-.coin{position:absolute;bottom:3%;font-size:2.2em;animation:drop .6s cubic-bezier(.3,1.5,.5,1) both;z-index:3}
-.ladder .pz{transition:bottom .9s cubic-bezier(.3,1.4,.5,1)}
-.hrt{position:absolute;font-size:1.7em;animation:float2 2.2s ease-in-out infinite;z-index:3}
-/* sound waves */
-.waves{position:absolute;right:5%;top:28%;display:flex;gap:5%;width:26%;height:42%;align-items:center;z-index:3;pointer-events:none}
-.waves i{flex:1;border-radius:99px;background:var(--teal);height:calc(14% + var(--v,.3)*86%);transition:height .25s,background .3s;animation:wv .55s ease-in-out infinite alternate}
-.waves i:nth-child(2){animation-delay:.12s}.waves i:nth-child(3){animation-delay:.24s}.waves i:nth-child(4){animation-delay:.36s}
-.waves.angry i{background:#c93a52}
-@keyframes wv{to{transform:scaleY(.55)}}
-.vlbl{display:flex;justify-content:space-between;font-size:.66em;font-weight:900;color:var(--muted);margin-top:-.4em}
-/* loud -> calm */
-.loud{border:2px solid #f3c1c1;background:#fff3f3;color:#b3261e;font-weight:900;font-size:1.15em;border-radius:16px;padding:.3em .8em;text-align:right;transition:all .5s;letter-spacing:.02em}
-.loud.calm{font-size:.95em;background:#eaf6ef;color:#1f6b4c;border-color:#bfe3cf;font-weight:700;letter-spacing:0}
-/* mirror */
-.mrow{display:flex;flex-direction:column;gap:.05em;background:#fff;border:2px solid var(--line);border-radius:14px;padding:.25em .7em;margin-bottom:.35em}
-.mrow small{font-size:.62em;white-space:nowrap;color:var(--muted);font-weight:800}
-.mirror2{width:100%;display:grid;place-items:center}
-.glass{--g:.3;width:min(58%,15em);aspect-ratio:3/4;border-radius:50% 50% 24px 24px;border:10px solid #c9a87a;background:linear-gradient(135deg,#e9f6f7,#b9dfe3 50%,#eef8f9);display:grid;place-items:center;font-size:4em;box-shadow:0 0 calc(var(--g)*70px) calc(var(--g)*24px) rgba(255,214,110,calc(var(--g)*.95));transition:box-shadow .5s}
-.mirror2.big .glass{width:min(64%,16em)}
-/* map of gems */
-.mgem{position:absolute;translate:-50% -50%;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:.1em;cursor:pointer;z-index:2}
-.mgem i{width:2.1em;height:2.1em;border-radius:50%;background:#fff;border:3px solid var(--c);display:grid;place-items:center;font-style:normal;font-family:var(--font-display);color:var(--c);transition:all .3s;font-size:.9em}
-.mgem.on i{background:var(--c);color:#fff;box-shadow:0 0 16px var(--c)}
-.mgem span{background:#fff;border-radius:10px;padding:0 .45em;font-size:.58em;font-weight:900;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.12);animation:pop .4s both;text-align:center;line-height:1.35}
-.mgem small{display:block;color:var(--muted);font-size:.85em}
-/* pledge card */
-.vrow{display:flex;flex-direction:column;gap:.05em}
-.vrow label{font-weight:900;font-size:.85em}
-.vrow input{border:2px solid var(--line);border-radius:12px;padding:.25em .6em;background:#fff}
-.pledge{position:relative;width:min(100%,22em);background:#fffdf3;border:3px dashed var(--gold);border-radius:22px;padding:1em 1.2em;box-shadow:0 18px 40px rgba(22,50,60,.12);rotate:-1.5deg}
-.pledge h4{margin:0 0 .3em;font-family:var(--font-display);color:var(--teal-d);font-size:1.4em}
-.pledge p{margin:.25em 0;font-weight:800}
-.pledge .aya{font-family:var(--font-quran);color:var(--teal-d);text-align:center;margin-top:.6em}
-.stamp{position:absolute;left:5%;top:6%;border:4px solid #c93a52;color:#c93a52;border-radius:12px;padding:0 .5em;font-weight:900;rotate:-14deg;scale:2.2;opacity:0;transition:all .45s cubic-bezier(.3,1.6,.5,1)}
-.stamp.on{opacity:.9;scale:1}
-.pz.flipx{transform:scaleX(-1)}
-.pzw.flipx img{transform:scaleX(-1)}
-.pz.noclock{clip-path:polygon(0 0,55% 0,55% 31%,100% 31%,100% 100%,0 100%)}
-.hs{background:var(--orange);font-family:var(--font-display);font-size:1.1em}
-.mirror2.big .glass{width:min(46%,11em)}
-.pz.turned,.pzw.turned img{transform:perspective(700px) rotateY(-62deg)}
-.pz.flipx.turned{transform:perspective(700px) rotateY(-62deg) scaleX(-1)}
-.pzw.turned{rotate:0deg}
-.wchips{display:flex;flex-wrap:wrap;gap:.35em}
-.wchip{background:#fff;border:2px solid var(--c);border-radius:12px;padding:0 .55em;font-weight:900;font-size:.82em;animation:pop .4s both}
-.wchip b{color:var(--c)}.wchip small{color:var(--muted);font-weight:700}
-.mgem.nxt i{animation:hsP 1.4s infinite;box-shadow:0 0 0 0 rgba(243,112,69,.6)}
-.days.two{display:grid;grid-template-columns:1fr 1fr;gap:.35em}
-.days.two .day small{font-size:.85em}
+/* ===== luqman-4 v2 ===== */
+.ph{position:relative;width:100%;aspect-ratio:3/2;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,50,60,.18);background:#cfd8d6}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s ease}
+.ph.kb img{animation:kb 16s ease-in-out infinite alternate;transform-origin:50% 45%}
+@keyframes kb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.13) translate(-2.2%,-1.6%)}}
+.ph .cap{position:absolute;bottom:0;inset-inline:0;padding:.55em .9em .5em;background:linear-gradient(transparent,rgba(10,20,25,.72));color:#fff;font-weight:800;font-size:.92em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+@media (prefers-reduced-motion:reduce){.ph.kb img,.cover2 .ph img{animation:none!important}}
+.cover2{height:100%;display:grid;grid-template-columns:1.1fr 1fr;gap:2.5em;align-items:center;padding:0 2em}
+.cover2 .ph.bleed{order:2;aspect-ratio:3/2;border-radius:28px}
+.cover2 .ph.bleed img{object-position:50% 40%}
+.cover2 .covercard{order:1;background:rgba(255,253,246,.95);border-radius:24px;padding:1.4em 1.8em;box-shadow:0 20px 50px rgba(22,50,60,.15)}
+.cover2 h1{font-family:var(--font-display);font-size:3em;margin:.05em 0;color:var(--teal-d)}
+.cover2 .sub{margin:.1em 0 .6em;font-weight:800;color:var(--muted)}
+.lbl{display:inline-block;font-size:.72em;font-weight:900;border-radius:999px;padding:.05em .65em;margin-inline-end:.3em;color:#fff;vertical-align:middle}
+.lbl.m{background:#1f8a70}.lbl.t{background:#8a5cc2}.lbl.a{background:#e8704a}
+.fogs{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:.6em}
+.fog{position:relative;min-height:9em;border-radius:20px;background:#fff;border:3px solid var(--line);padding:1em;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden;touch-action:none}
+.fog .fq{font-weight:900;font-size:1.05em}.fog .fa{font-family:var(--font-quran);color:var(--teal-d);font-size:1.15em}
+.fog .mist{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(135deg,#dfe8ec,#f4f7f8 40%,#d6e2e6);backdrop-filter:blur(8px);transition:opacity .25s;display:grid;place-items:center}
+.fog .mist::after{content:'☁️ امسح هنا';font-weight:900;color:#7a8c92}
+.fog.done{border-color:#1f8a70}
+.quiet{background:linear-gradient(#fffdf6,#f8f1e2)}
+.ayah.big{font-size:1.6em;line-height:2.2}
+.ayah .w.key.lit{background:#ffe6a6;border-radius:8px;transition:background .4s}
+.tabs3{display:flex;gap:.6em;justify-content:center;margin:.4em 0}
+.tabs3 button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.25em .9em;cursor:pointer}
+.tabs3 button.on{border-color:var(--teal);box-shadow:0 0 0 3px rgba(34,172,196,.2)}
+.tabx{min-height:5em}
+.cmp{position:relative;width:100%;aspect-ratio:3/2;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,50,60,.18)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp img.top{clip-path:inset(0 0 0 var(--c))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--c);width:4px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;direction:ltr;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin:.5em 0}
+.ice{position:relative;width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(22,50,60,.18)}
+.ice svg{width:100%;height:100%;display:block}.ice .wave{animation:wave 3s ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(4px)}}
+.ice .ib{position:absolute;left:50%;translate:-50% 0;border:3px solid #fff;background:rgba(255,255,255,.85);border-radius:999px;padding:.3em 1em;font-weight:900;cursor:pointer}
+.ice .ib.top{top:6%}.ice .ib.bot{top:62%}
+.ice .ib.on{background:#ffe6a6;border-color:#f2b134}
+.claim{background:#fff;border:3px dashed #e8704a;border-radius:18px;padding:.6em 1em;font-weight:800;font-size:1.05em;position:relative;transition:all .4s}
+.claim.struck{text-decoration:line-through;text-decoration-color:#c93a52;opacity:.55}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;margin-top:.4em}
+.wcard{position:relative;border:3px solid transparent;border-radius:22px;padding:0;background:none;cursor:pointer;text-align:right}
+.wcard .ph{aspect-ratio:3/4}
+.wcard .num{position:absolute;top:.4em;right:.4em;background:#fff;border-radius:50%;width:1.8em;height:1.8em;display:grid;place-items:center;font-weight:900;z-index:2}
+.wcard .why{position:absolute;inset:auto .3em .3em .3em;background:rgba(255,255,255,.95);border-radius:12px;padding:.3em .5em;font-size:.78em;font-weight:800;z-index:2;animation:pop .35s both}
+.wcard.ok{border-color:#1f8a70}.wcard.seen{border-color:#e8704a}
+.chips{display:flex;flex-wrap:wrap;gap:.4em;margin:.4em 0}
+.pk{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.25em .8em;cursor:pointer;font-weight:700}
+.pk.on{border-color:var(--teal);background:#e3f6f9;box-shadow:0 0 0 3px rgba(34,172,196,.18)}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em;margin-top:.4em;position:relative}
+.spec::before{content:'';position:absolute;inset:auto 0 -6px 0;height:8px;border-radius:99px;background:linear-gradient(90deg,#9fd3c4,#22acc4,#f2b134,#e8704a)}
+.zone{min-height:6.5em;border:2px dashed var(--line);border-radius:16px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3em;padding:.4em}
+.zone .pl{display:block;font-size:.72em;background:#eaf6ef;border-radius:10px;padding:.1em .4em;animation:pop .3s both}
+.path{font-size:.8em;color:var(--muted);font-weight:800;margin-bottom:.2em}
+.diaries{display:grid;grid-template-columns:1fr .7fr 1fr;gap:1em;align-items:start;margin-top:.4em}
+.diary{background:#fffdf3;border:2px solid #e6d9b8;border-radius:16px;padding:.6em .8em;box-shadow:inset 0 0 0 6px #fff8e6;background-image:repeating-linear-gradient(transparent 0 1.9em,#efe4c8 1.9em 2em)}
+.diary.b{background-color:#f3f8ff}
+.diary h4{margin:.1em 0 .3em;font-family:var(--font-display);color:var(--teal-d)}
+.dl{display:block;width:100%;text-align:right;border:0;background:none;padding:.3em .2em;font-family:inherit;font-size:.95em;cursor:pointer;border-radius:8px;line-height:1.5}
+.dl.f{background:#dff3e6}.dl.g{background:#efe3fb}
+.lg{font-weight:900;border-radius:999px;padding:.1em .7em;font-size:.82em}.lg.f{background:#dff3e6}.lg.g{background:#efe3fb}
+.comic{display:flex;flex-direction:column;gap:.5em;min-height:3em}
+.panel2{background:#fff;border:3px solid #1d3a4a;border-radius:16px;padding:.6em .9em;box-shadow:4px 4px 0 #1d3a4a;animation:pop .4s both}
+.brow{display:flex;flex-wrap:wrap;align-items:center;gap:.4em;margin:.3em 0}.brow>b{min-width:4.5em}
+.said{background:#fff;border-radius:16px;border:2px solid var(--line);padding:.5em .8em;font-weight:800;min-height:2.4em;margin-top:.3em}
+.crit{list-style:none;padding:0;margin:.4em 0;display:flex;gap:.5em;flex-wrap:wrap}
+.crit li{background:#f2f2f2;border-radius:999px;padding:.15em .7em;font-size:.82em;font-weight:800;color:#8a8a8a}
+.crit li::before{content:'○ '}.crit li.ok{background:#dff3e6;color:#1f6b4c}.crit li.ok::before{content:'✓ '}
+.plan{background:#fffdf3;border:3px dashed var(--gold);border-radius:18px;padding:.5em 1em;margin-top:.4em}
+.plan p{margin:.2em 0;font-weight:800}
+.plan .pk,.brow .pk{font-size:.95em;padding:.3em .9em}
+.wcard .ph img{object-position:50% 30%}
+@media (max-width:760px){
+.cover2{grid-template-columns:1fr;gap:1em;padding:0 .5em;align-content:center}
+.cover2 .ph.bleed{order:1}.cover2 .covercard{order:2}
+.cover2 h1{font-size:2.2em}
+.four,.spec{grid-template-columns:repeat(2,1fr)}
+.two,.fogs,.diaries{grid-template-columns:1fr}
+.wcard .ph{aspect-ratio:4/5}
+}
 
 </style>
 </head>
@@ -700,7 +706,7 @@ function shake(e){if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.
 function lamp(v){document.documentElement.style.setProperty('--lamp',String(v||0));}
 
 /* ============ state ============ */
-const KEY='rifaq-luqman-4-v1';
+const KEY='rifaq-luqman-4-v2';
 const fresh=()=>({i:0,students:[],s:{},done:{},days:[],writes:{},picks:[],mute:false});
 let ST=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw)ST=Object.assign(fresh(),JSON.parse(raw));}catch(e){}
@@ -880,7 +886,7 @@ $('#bTips').onclick=()=>{const s=SC[ST.i];const c=s.chk;
 /* ============ auto-next & reset ============ */
 let anT=null;
 function clearAuto(){clearTimeout(anT);anT=null;$('#auto').classList.remove('on');}
-function autoNext(ms){ms=ms||4500;if(ST.i>=SC.length-1)return;clearAuto();const el=$('#auto'),bar=el.querySelector('i');el.classList.add('on');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=`autobar ${ms}ms linear forwards`;anT=setTimeout(()=>{clearAuto();go(ST.i+1);},ms);}
+function autoNext(ms){return;ms=ms||4500;if(ST.i>=SC.length-1)return;clearAuto();const el=$('#auto'),bar=el.querySelector('i');el.classList.add('on');bar.style.animation='none';void bar.offsetWidth;bar.style.animation=`autobar ${ms}ms linear forwards`;anT=setTimeout(()=>{clearAuto();go(ST.i+1);},ms);}
 $('#autoX').onclick=()=>{clearAuto();toast('تمام… اضغط «كمّل» لما تخلص');};
 function resetSlide(){const i=ST.i;delete ST.s[i];Object.keys(ST.done).forEach(k=>{if(k===String(i)||k.startsWith(i+'f')||k.startsWith(i+'-'))delete ST.done[k];});
   if(SC[i].reset==='days')ST.days=[];if(SC[i].reset==='picks')ST.picks=[];delete ST.writes[i];save();go(i);SFX.whoosh();toast('↺ الصفحة رجعت زي البداية');}
@@ -953,383 +959,207 @@ const A14='وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَي�
 
 const A18='وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا ۖ إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ ﴿١٨﴾';
 const A19='وَاقْصِدْ فِي مَشْيِكَ وَاغْضُضْ مِن صَوْتِكَ ۚ إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ ﴿١٩﴾';
-const STARS=(n,h,o)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*67+13)%400}" cy="${(i*41+7)%(h||190)}" r="${.7+i%3*.55}" fill="#fff" opacity="${o||.75}"><animate attributeName="opacity" values="${o||.75};.2;${o||.75}" dur="${2+i%4}s" begin="${(i%7)*.4}s" repeatCount="indefinite"/></circle>`).join('');
-Object.assign(BG,{
- cls:()=>`<rect width="400" height="300" fill="#eef5f1"/><rect y="236" width="400" height="64" fill="#d9cdb6"/><rect x="40" y="40" width="200" height="110" rx="6" fill="#2c5e4c" stroke="#a8885a" stroke-width="7"/><path d="M70 80 h60 M70 105 h110" stroke="#e8f5e9" stroke-width="5" stroke-linecap="round" opacity=".75"/><rect x="290" y="70" width="70" height="80" rx="6" fill="#cfeee4" stroke="#8fb5a6" stroke-width="5"/>`,
- home:(extra)=>`<rect width="400" height="300" fill="#f4ede2"/><rect y="236" width="400" height="64" fill="#cdb393"/><rect x="290" y="40" width="70" height="80" rx="6" fill="#d7f1ea" stroke="#a8885a" stroke-width="6"/><path d="M325 40v80M290 80h70" stroke="#a8885a" stroke-width="4"/>${extra||''}`,
- masjid:()=>`<rect width="400" height="300" fill="#f3efe4"/><rect y="226" width="400" height="74" fill="#2f7d6a"/>${[0,1,2,3,4,5].map(i=>`<path d="M${i*70+6} 226 v-8 q29 -26 58 0 v8z" fill="#3a9478" opacity=".7"/>`).join('')}<g fill="#e7dcc4" stroke="#c9b68e" stroke-width="3">${[40,150,260].map(x=>`<path d="M${x} 210 V90 Q${x+50} 30 ${x+100} 90 V210Z"/>`).join('')}</g>`,
- yard:()=>`<rect width="400" height="300" fill="#dff1f6"/><circle cx="340" cy="56" r="24" fill="#ffd27a"/><ellipse cx="90" cy="54" rx="40" ry="13" fill="#fff"/><rect x="0" y="120" width="400" height="110" fill="#f3d9b8"/>${[0,1,2,3,4].map(i=>`<rect x="${20+i*78}" y="140" width="44" height="40" rx="4" fill="#fff" stroke="#e2c59d" stroke-width="3"/>`).join('')}<rect y="226" width="400" height="74" fill="#cfe3b8"/><path d="M0 262 H400" stroke="#fff" stroke-width="4" stroke-dasharray="14 10" opacity=".8"/>`,
- road:()=>`<rect width="400" height="300" fill="#e8f3ef"/><path d="M0 230 Q200 200 400 230 V300 H0Z" fill="#cfdcb8"/>`,
- hall:()=>`<rect width="400" height="300" fill="#eef1f7"/><path d="M0 0 L150 110 L250 110 L400 0Z" fill="#dfe5f0"/><path d="M0 300 L150 190 L250 190 L400 300Z" fill="#d3c3a8"/><rect x="150" y="110" width="100" height="80" fill="#f8f4ec"/>${[0,1,2].map(i=>`<rect x="${20+i*40}" y="${70+i*20}" width="22" height="${120-i*28}" fill="#c9d6e8"/><rect x="${358-i*40}" y="${70+i*20}" width="22" height="${120-i*28}" fill="#c9d6e8"/>`).join('')}`
-});
-const ADM=(n,o)=>{o=o||{};return `<div class="pzw${o.cls?' '+o.cls:''}" style="left:${o.x??30}%;bottom:${o.b??2}%;height:${o.h??80}%;animation-delay:${o.d||0}s"><img${o.id?` id="${o.id}"`:''} src="img/p/${n}.webp" alt=""><span class="medal"><svg viewBox="0 0 40 62"><defs><radialGradient id="mg"><stop offset="0" stop-color="#fff6c8"/><stop offset=".6" stop-color="#f4b942"/><stop offset="1" stop-color="#d98b1f"/></radialGradient></defs><path d="M8 0 L20 26 L32 0 Z" fill="#1f8a70"/><path d="M14 0 L20 14 L26 0Z" fill="#e8704a"/><circle cx="20" cy="42" r="16" fill="url(#mg)" stroke="#c9781a" stroke-width="2.5"/><path d="M20 33 l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="#fff8dc"/></svg></span></div>`;};
+const ALT={goal:'آدم بيشوط الكورة وبيجيب جون الفوز',medal:'المدرب بيلبّس آدم الميدالية وزمايله بيسقفوا',class_strut:'آدم داخل الفصل متنفخ ورافع راسه',class_kind:'آدم داخل الفصل مبتسم وبيسلّم على زمايله',yard_ask:'يوسف الجديد بيطلب من آدم يلعب معاهم',yard_away:'آدم لافف وشه عن يوسف',yard_later:'آدم بيقول ليوسف بعدين وهو بيكلم غيره',yard_invite:'آدم مبتسم وحاطط إيده على كتف يوسف',walk_strut:'ولد ماشي في الطرقة متنفخ',walk_drag:'ولد ماشي بيجرّ رجله',walk_run:'ولد بيجري في الطرقة وبيخبط',walk_calm:'ولد ماشي بهدوء وشايل كتبه',home_shout:'آدم بيزعق ومريم حاطة إيديها على ودانها',home_calm:'آدم بيكلم مريم بهدوء وهي مبتسمة',grandpa:'جدو قاعد مع آدم بالليل بيكلمه',together:'آدم ويوسف ماشيين مع بعض للمدرسة',prize:'مريم بتستلم جايزة مسابقة القرآن وسلمى جنبها',hug:'مريم بتشجع سلمى وهما مبتسمين',cheer:'ولاد بيشجعوا في ماتش المدرسة',alone:'يوسف قاعد لوحده في الفسحة',camel1:'جمل رقبته مستقيمة',camel2:'جمل لافف راسه بعيد',hero:'آدم بالميدالية في فناء المدرسة',cast:'أبطال الحكاية'};
+const PH=(n,o)=>{o=o||{};return `<div class="ph${o.kb===false?'':' kb'}${o.cls?' '+o.cls:''}"${o.st?` style="${o.st}"`:''}><img${o.id?` id="${o.id}"`:''} src="img/r/${n}.webp" alt="${ALT[n]||''}" loading="eager">${o.cap?`<div class="cap">${o.cap}</div>`:''}</div>`;};
+function phSwap(img,n,cap){if(!img)return;img.style.opacity=0;setTimeout(()=>{img.src='img/r/'+n+'.webp';img.alt=ALT[n]||'';img.style.opacity=1;},260);const c=img.parentElement.querySelector('.cap');if(c&&cap!=null)c.innerHTML=cap;}
+const LBL=(k)=>({m:'<span class="lbl m">معنى الآية</span>',t:'<span class="lbl t">نتأمل</span>',a:'<span class="lbl a">تطبيق في حياتنا</span>'})[k];
 
 /* 0 cover */
-scene({sec:'البداية',tip:'<ol><li>اضغط «👥 الطلاب» واكتب عددهم أو أسماءهم.</li><li>قول: «النهارده آخر حلقة في وصايا لقمان… وصايا عن حاجات الناس بتشوفها منك قبل ما تتكلم».</li><li>اسأل: «تفتكروا إيه هي؟»</li></ol>',
- chk:{i:'تجهيز الطلاب + زر البداية',a:'الأبطال واقفين في فناء المدرسة، وآدم لابس ميدالية',s:'تهيئة وتشويق',t:'فضول وتوقّع'},
- html:()=>`<section class="hero enter"><div class="ttlbox"><span class="kick">آية… وماذا بعد؟</span><h1>وصايا لقمان<b>الجزء الرابع والأخير</b></h1><span class="vchip">سورة لقمان · الآيتان ١٨ – ١٩</span>
-  <div class="gchips"><span><i style="background:#1f8a70"></i>وشّك</span><span><i style="background:#e8704a"></i>مشيتك</span><span><i style="background:#f2b134"></i>صوتك</span></div>
-  <div class="row"><button class="btn" type="button" id="go" style="font-size:1.15em;padding:.55em 2em">يلا نبدأ ←</button><button class="btn ghost" type="button" id="cS">👥 الطلاب (${students().length})</button></div></div>
-  <div class="coverph">${STAGE(BG.yard(),PZ('gp_std',{x:2,h:70,b:2,d:.1,cls:'bobp'})+PZ('ys_std',{x:21,h:58,b:2,d:.25,cls:'bobp'})+PZ('my_std',{x:38,h:58,b:2,d:.4,cls:'bobp'})+PZ('sl_std',{x:55,h:58,b:2,d:.55,cls:'bobp'})+ADM('ad_std',{x:74,h:62,b:2,d:.7,cls:'bobp'}),'','aspect-ratio:auto;height:100%;max-height:none;border:0;border-radius:0')}</div></section>`,
- bind:r=>{r.querySelector('#cS').onclick=studentsPanel;r.querySelector('#go').onclick=()=>{if(!students().length){toast('ضيف الطلاب الأول 👥');studentsPanel();return;}go(1);};}});
+scene({sec:'البداية',tip:'<ol><li>الحلقة دي آخر وصايا لقمان. قصة واحدة: «يوم الميدالية».</li><li>إضافة أسماء الطلاب <b>اختيارية</b> (لنقاط الفهم بس).</li></ol>',
+ chk:{i:'زر البداية + الطلاب (اختياري)',a:'صورة حقيقية لآدم بالميدالية بتتحرك ببطء',s:'تهيئة',t:'فضول'},
+ html:()=>`<section class="cover2 enter">${PH('hero',{cls:'bleed'})}<div class="covercard"><span class="kick">آية… وماذا بعد؟</span><h1>يوم الميدالية</h1><p class="sub">وصايا لقمان (٤) · الآيتان ١٨–١٩</p><div class="row"><button class="btn" type="button" id="go">يلا نبدأ ←</button><button class="btn ghost" type="button" id="cS">👥 الطلاب (${students().length})</button></div></div></section>`,
+ bind:r=>{r.querySelector('#cS').onclick=studentsPanel;r.querySelector('#go').onclick=()=>go(1);}});
 
-/* 1 review */
-scene({sec:'مراجعة',q:1,tip:'<ol><li>«فاكرين وصايا لقمان اللي فاتت؟» الطلاب يوصّلوا كل وصية بموقفها.</li><li>كل توصيلة صح = نقطة للي جاوب.</li></ol>',
- chk:{i:'توصيل 4 وصايا بمواقفها',a:'جدو بيسأل وسلمى بتفكر… ولما تخلص التوصيل بتفرح',s:'الاسترجاع النشط (Retrieval practice) + التباعد',t:'تذكّر + ربط'},
- html:()=>wrap('<span class="tag t">فاكر؟ 🧠</span><h2>وصايا لقمان <mark>اللي فاتت</mark></h2><p class="p">وصّل كل وصية بالموقف بتاعها:</p><div class="opts" id="lk" style="grid-template-columns:1fr 1.5fr"></div><div id="lkf"></div>',
-  STAGE(BG.home(),PZ('gp_teach',{x:2,h:86})+PZ('sl_think',{x:54,h:80,id:'kid'}))),
- bind:(r,id)=>{matchGame(r,id,['🕌 أقم الصلاة','🌱 حبة الخردل','💚 صاحبهما معروفًا','⛰ واصبر'],['سمع الأذان وهو بيلعب… وقف وراح يصلي','عمل حسنة في السر… وعارف إن ربنا شايفها','ماما نادت عليه… قال «حاضر» من غير ما يتأفف','نصح صاحبه… فاتريق عليه، فهدي وما ردش بغلط'],'برافو! 💎 النهارده <mark>آخر وصايا لقمان</mark>… وصايا عن <b>وشّك</b> و<b>مشيتك</b> و<b>صوتك</b>.');
-  const kid=r.querySelector('#kid');r.querySelector('#lk').addEventListener('click',()=>setTimeout(()=>{if(sv(id).m&&sv(id).m.length===4)swap(kid,'sl_happy');},80));}});
+/* 1 recall: fog cards */
+scene({sec:'فاكرين؟',tip:'<ol><li>اقرا السؤال على كل كارت… الطلاب يجاوبوا بصوتهم أو في الشات <b>قبل</b> ما تمسح الضباب.</li><li>امسح الضباب بالماوس (أو دوسة) عشان تكشف.</li></ol>',
+ chk:{i:'3 كروت عليها ضباب بيتمسح بالسحب أو الضغط',a:'الضباب بيختفي تدريجيًا والإجابة بتبان',s:'الاسترجاع النشط (Retrieval)',t:'تذكّر'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag t">فاكرين؟ 🧠</span><h2>لقمان وصّى ابنه بإيه <mark>قبل كده؟</mark></h2><p class="p">قولوا الإجابة الأول… وبعدين امسحوا الضباب:</p><div class="fogs" id="fg"></div></div></section>`,
+ bind:(r,id)=>{const F=[['وصية عن <b>ربنا</b>؟','﴿لَا تُشْرِكْ بِاللَّهِ﴾ 🤍 و«اشكر لله»'],['وصية عن <b>بابا وماما</b>؟','﴿وَصَاحِبْهُمَا فِي الدُّنْيَا مَعْرُوفًا﴾ 💚'],['وصية عن <b>الصلاة والصبر</b>؟','﴿أَقِمِ الصَّلَاةَ… وَاصْبِرْ﴾ 🕌']];const a=sv(id);a.f=a.f||[0,0,0];
+  r.querySelector('#fg').innerHTML=F.map((f,i)=>`<div class="fog" data-f="${i}" tabindex="0" role="button" aria-label="اكشف الإجابة"><div class="fq">${f[0]}</div><div class="fa">${f[1]}</div><div class="mist" style="opacity:${1-a.f[i]}"></div></div>`).join('');
+  $$('[data-f]',r).forEach(el=>{const i=+el.dataset.f,m=el.querySelector('.mist');const set=v=>{a.f[i]=Math.min(1,v);m.style.opacity=1-a.f[i];if(a.f[i]>=1&&!el.classList.contains('done')){el.classList.add('done');SFX.gem();save();if(a.f.every(x=>x>=1))win(id);}};
+   if(a.f[i]>=1)el.classList.add('done');
+   el.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')set(a.f[i]+.035);});el.addEventListener('click',()=>set(1));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')set(1);});});}});
 
-/* 2 hook: what people see first */
-scene({tip:'<ol><li>اسأل: «قبل ما حد يكلمك… بيعرف عنك إيه من بعيد؟»</li><li>اضغط على الـ3 أماكن اللي بتنوّر على جسم يوسف.</li><li>قول: «لقمان وصّى ابنه على التلاتة دول بالظبط».</li></ol>',
- chk:{i:'3 نقط بتنوّر على الشخصية (الوش، الرجلين، البُق)',a:'كل نقطة بتفتح كارت وبتنوّر جزء من الصورة',s:'سؤال مثير + التوقّع (Prediction)',t:'ملاحظة + توقّع'},
- html:()=>wrap('<span class="tag">سؤال بصراحة 🤔</span><h2>الناس بتعرف عنك إيه… <mark>قبل ما تتكلم؟</mark></h2><p class="p">اضغط على الـ3 نقط اللي بتنوّر:</p><div id="hx" class="opts one"></div><div id="hf"></div>',
-  STAGE(BG.yard(),PZ('ys_std',{x:38,h:86})+'<button type="button" class="hs" data-h="0" style="left:50%;top:22%" aria-label="الوش">1</button><button type="button" class="hs" data-h="1" style="left:50%;top:84%" aria-label="الرجلين">2</button><button type="button" class="hs" data-h="2" style="left:58%;top:30%" aria-label="الصوت">3</button>')),
- bind:(r,id)=>{const H=[['😊 وشّك','وشك بشوش ولا مكشّر؟ بتبص للي بيكلمك ولا بتلف وشك؟'],['🚶 مشيتك','ماشي بهدوء؟ ولا متنفخ ورافع مناخيرك؟'],['🗣 صوتك','بتتكلم بهدوء؟ ولا بتزعق في الناس؟']];const a=sv(id);a.o=a.o||[];
-  const draw=()=>{r.querySelector('#hx').innerHTML=a.o.map(i=>`<div class="line"><b>${H[i][0]}:</b> ${H[i][1]}</div>`).join('');$$('[data-h]',r).forEach(b=>b.classList.toggle('done',a.o.includes(+b.dataset.h)));
-   if(a.o.length===3)r.querySelector('#hf').innerHTML='<div class="reveal">التلاتة دول = <mark>رسالة من غير كلام</mark>. الناس بتقرا منها إنت شايف نفسك إزاي… وشايفهم إزاي. ولقمان وصّى ابنه عليهم بالظبط في آخر وصاياه!</div>';};
-  $$('[data-h]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.h;if(!a.o.includes(i)){a.o.push(i);save();SFX.gem();if(a.o.length===3){win(id);autoNext(9000);}}draw();});draw();}});
+/* 2 hook + prediction */
+scene({sec:'الحكاية',q:1,tip:'<ol><li>احكي: «آدم جاب جون الفوز… وخد ميدالية أحسن لاعب».</li><li>اسأل: «تفتكروا بكرة في المدرسة… آدم هيتغيّر؟» خلّي كل طالب يختار (بصوته أو برقم في الشات).</li><li>دوس على التوقع اللي أغلب الفصل اختاره عشان يتسجّل 🔒. <b>ما تكشفش إجابة</b> — هنرجع لها في الآخر.</li></ol>',
+ chk:{i:'صورتين (الجون ← الميدالية) + تسجيل توقع الفصل',a:'الصورة بتتحرك ببطء وبتتغير من الجون للميدالية',s:'التوقّع (Prediction) + خطّاف قصصي',t:'تنبؤ'},
+ html:()=>wrap(`<span class="tag">الحكاية ⚽</span><h2>آدم كسب <mark>ميدالية أحسن لاعب</mark></h2><div class="row"><button class="btn ghost" type="button" id="nx1">▶ شوف اللي حصل</button></div><div class="ask">تفتكروا… بكرة في المدرسة <b>آدم هيتغيّر؟</b></div><div class="opts one" id="pr">${['أيوه… هيتنفخ ويشوف نفسه أحسن من الكل','شوية… هيفرح بس ممكن يتعالى على حد','لأ… هيفضل متواضع زي ما هو'].map((t,i)=>`<button type="button" class="opt" data-p="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${t}</span><b class="vc">0</b></button>`).join('')}</div><div id="pf"></div>`,
+  PH('goal',{id:'hp',cap:'الدقيقة الأخيرة… جوووون! ⚽'})),
+ bind:(r,id)=>{const a=sv(id);a.c=a.c||[0,0,0];const img=r.querySelector('#hp');let st=0;
+  r.querySelector('#nx1').onclick=()=>{st=1-st;phSwap(img,st?'medal':'goal',st?'وخد ميدالية أحسن لاعب 🥇':'الدقيقة الأخيرة… جوووون! ⚽');SFX.whoosh();};
+  const draw=()=>{$$('[data-p]',r).forEach(b=>b.querySelector('.vc').textContent=a.c[+b.dataset.p]);if(a.c.some(x=>x>0)){ST.pred=a.c.slice();save();r.querySelector('#pf').innerHTML='<div class="fb info">🔒 التوقعات اتحفظت… هنرجع لها في آخر الحلقة.</div>';}};
+  $$('[data-p]',r).forEach(b=>b.onclick=()=>{a.c[+b.dataset.p]++;save();SFX.pop();draw();});draw();}});
 
-/* 3 poll: Adam medal */
-scene({tip:'<ol><li>احكي: «آدم جاب الجون اللي كسبوا بيه الدوري، وخد ميدالية أحسن لاعب».</li><li>اضغط على كل اختيار مرة لكل طالب اختاره.</li><li>اكشف السؤال الحقيقي.</li></ol>',
- chk:{i:'تصويت الفصل + كشف',a:'آدم واقف بالميدالية بتلمع وبيتحرك بفخر',s:'التعلم بالمواقف + سؤال مفتوح',t:'تنبؤ + صدق مع النفس'},
- html:()=>wrap(`<span class="tag">موقف ⚽</span><h2>آدم كسب <mark>ميدالية أحسن لاعب</mark>!</h2><p class="p">تاني يوم في المدرسة… تفتكروا إيه أكتر حاجة ممكن تتغير في واحد لسه كسبان؟</p><div class="opts one" id="vt">${['مشيته… يبقى ماشي متنفخ 😎','طريقة كلامه مع اللي أصغر منه','ولا حاجة… هيفضل زي ما هو'].map((t,i)=>`<button type="button" class="opt vote" data-v="${i}"><span class="k">${LET[i]}</span><span>${t}</span><b class="vc">0</b></button>`).join('')}</div><button class="btn" type="button" id="rv"></button><div id="rvx"></div>`,
-  STAGE(BG.yard(),ADM('ad_std',{x:34,h:84,cls:'strut'})+'<div class="spark" style="left:30%;top:22%">✨</div><div class="spark" style="left:62%;top:30%">✨</div>')),
- bind:(r,id)=>{const a=sv(id);a.c=a.c||[0,0,0];const draw=()=>$$('[data-v]',r).forEach(b=>b.querySelector('.vc').textContent=a.c[+b.dataset.v]);
-  $$('[data-v]',r).forEach(b=>b.onclick=()=>{a.c[+b.dataset.v]++;save();SFX.pop();draw();});draw();
-  revealBtn(r,id,'<div class="reveal">النجاح حلو ونعمة من ربنا 💚… بس فيه سؤال مهم: <mark>النعمة دي هتغيّر قلبه؟</mark> هيشوف نفسه أحسن من الناس؟ ده بالظبط اللي لقمان حذّر ابنه منه.</div>','السؤال الحقيقي ←',8000);}});
+/* 3 branching: the yard */
+scene({sec:'الحكاية',q:1,tip:'<ol><li>الفسحة: يوسف ولد جديد، بيطلب يلعب مع آدم وصحابه.</li><li>الفصل يختار رد آدم (تصويت سريع)… واضغط عليه.</li><li>لو اختاروا رد مش كويس: فيه طريق «تصليح». ما حدش بيغلط ويفضل غلطان.</li><li>بعد ما نوصل للنهاية: «إيه الحاجة الصغيرة اللي غيّرت الموقف؟» (الوش).</li></ol>',
+ chk:{i:'قصة متفرعة: 3 اختيارات ← نتيجة ← تصليح ← نهاية واحدة',a:'صورة النتيجة بتظهر جنب الاختيار: آدم لافف وشه / مشغول / بيرحّب',s:'القصة المتفرعة (Branching story) + العواقب',t:'سبب ونتيجة + أخلاقي'},
+ html:()=>wrap(`<span class="tag">الفسحة 🏫</span><h2>يوسف الجديد: «ممكن <mark>ألعب معاكم؟</mark>»</h2><div id="bq"></div><div class="opts one" id="bo"></div><div id="bf"></div>`,
+  PH('yard_ask',{id:'bp',cap:'يوسف واقف مستني الرد…'})),
+ bind:(r,id)=>{const a=sv(id);a.p=a.p||[];const img=r.querySelector('#bp');
+  const N={start:{q:'آدم هيرد يقول إيه؟',o:[['يلف وشه: «مش فاضيلك»','away'],['من غير ما يبص: «بعدين بعدين»','later'],['يبص له ويبتسم: «أهلًا! تعالى معانا»','invite']]},
+   away:{ph:'yard_away',cap:'يوسف رجع لورا… ووشه وقع 💔',fb:'آدم <b>لفّ وشّه</b>. ولا كلمة شتيمة… بس الرسالة وصلت: «إنت مش مهم».',q:'آدم لاحظ وش يوسف… يعمل إيه؟',o:[['يكمّل لعب كأن مفيش حاجة','ignore'],['يجري وراه: «استنى يا يوسف… تعالى»','fix']]},
+   later:{ph:'yard_later',cap:'«بعدين»… ومبصّش له خالص',fb:'مش رفض صريح… بس <b>من غير ما يبص له</b>. يوسف فهمها «إنت مش في دماغنا».',q:'يعمل إيه دلوقتي؟',o:[['خلاص… يوسف يستنى','ignore'],['يلف له بوشه: «معلش! تعالى العب معانا»','fix']]},
+   ignore:{ph:'alone',cap:'يوسف قعد لوحده بقية الفسحة',fb:'الموقف عدّى… بس يوسف قعد لوحده. <b>الفرصة لسه موجودة</b>:',q:'',o:[['آدم يروح له: «إيه رأيك تلعب معانا بكرة؟ أو دلوقتي؟»','fix']]},
+   fix:{ph:'yard_invite',cap:'نفس الفسحة… بس يوم يوسف اتغيّر 💚',fb:'رجّع <b>وشّه</b> ليوسف وابتسم. التصليح ممكن دايمًا 💚',end:1},
+   invite:{ph:'yard_invite',cap:'يوسف دخل الماتش… وضحك من قلبه 💚',fb:'من أول مرة! <b>وش بشوش</b> وترحيب = يوسف حس إنه مهم.',end:1}};
+  const draw=()=>{const k=a.p.length?a.p[a.p.length-1]:'start',n=N[k];
+   r.querySelector('#bq').innerHTML=a.p.length?`<div class="path">${['start',...a.p].map((x,i)=>i?`<span>${({away:'لف وشه',later:'«بعدين»',ignore:'سابه',fix:'صلّح',invite:'رحّب'})[x]}</span>`:'').join(' ← ')}</div>`:'';
+   r.querySelector('#bf').innerHTML=n.fb?`<div class="reveal">${n.fb}</div>`:'';
+   r.querySelector('#bo').innerHTML=n.end?'':`${n.q?`<div class="ask">${n.q}</div>`:''}${n.o.map((o,i)=>`<button type="button" class="opt" data-b="${o[1]}" style="animation:none"><span class="k">${LET[i]}</span><span>${o[0]}</span></button>`).join('')}`;
+   if(n.end){r.querySelector('#bf').innerHTML+='<div class="ask">🤔 إيه <b>الحاجة الصغيرة</b> اللي فرّقت بين النهايتين؟</div><div class="row"><button class="btn ghost" type="button" id="rv">اكشف</button><button class="btn ghost" type="button" id="rp">↺ جرّب طريق تاني</button></div><div id="rvx"></div>';
+    r.querySelector('#rv').onclick=()=>{r.querySelector('#rvx').innerHTML='<div class="reveal"><mark>الوش</mark>… لفّة وش صغيرة ممكن تكسر قلب حد، وابتسامة صغيرة ممكن تصلّح يومه. ولقمان وصّى ابنه على الحتة دي بالظبط 👇</div>';SFX.ok();win(id);};
+    r.querySelector('#rp').onclick=()=>{a.p=[];save();phSwap(img,'yard_ask','يوسف واقف مستني الرد…');draw();};}
+   $$('[data-b]',r).forEach(b=>b.onclick=()=>{const nk=b.dataset.b;a.p.push(nk);save();const nn=N[nk];phSwap(img,nn.ph,nn.cap);(nk==='away'||nk==='later'||nk==='ignore')?SFX.no():SFX.ok();draw();});};
+  if(a.p.length){const n=N[a.p[a.p.length-1]];img.src='img/r/'+n.ph+'.webp';const c=img.parentElement.querySelector('.cap');if(c)c.innerHTML=n.cap;}draw();}});
 
-/* 4 the ayat */
-scene({sec:'الآيتان 18 و19',tip:'<ol><li>اقرا الآيتين بصوت واضح، والطلاب يرددوا وراك.</li><li>اقلب الكروت… كل كارت بيغيّر المشهد.</li></ol>',
- chk:{i:'6 كروت معاني: كل كارت بيغيّر المشهد',a:'آدم بيلف وشه ← آدم ماشي متنفخ ← آدم بيتريق ← يوسف ماشي بهدوء ← مريم بتتكلم بهدوء ← آدم بيزعق',s:'المفردات المفتاحية + ربط الكلمة بصورة (Dual coding)',t:'لغوي + بصري'},
- html:()=>wrap(`<span class="tag g">قال الله تعالى</span><div class="ayah" style="font-size:1.35em">${ayahWords(A18,['تُصَعِّرْ','خَدَّكَ','مَرَحًا','مُخْتَالٍ','فَخُورٍ'])}<br>${ayahWords(A19,['وَاقْصِدْ','وَاغْضُضْ','أَنكَرَ'])}</div>${flipCards([{w:'تُصَعِّرْ خَدَّكَ',m:'تِلْوي وشّك و*تعرض* عن الناس تكبّرًا.'},{w:'مَرَحًا',m:'ماشي *متنفخ* ومعجب بنفسه.'},{w:'مُخْتَالٍ فَخُورٍ',m:'*معجب بنفسه* من جوه… و*بيتفاخر* على غيره بلسانه.'},{w:'وَاقْصِدْ فِي مَشْيِكَ',m:'امشي *مشي معتدل*: لا تبختر ولا تكاسل.'},{w:'وَاغْضُضْ مِن صَوْتِكَ',m:'*وطّي* صوتك… وما ترفعوش من غير داعي.'},{w:'أَنكَرَ الْأَصْوَاتِ',m:'*أقبح* الأصوات وأوحشها.'}])}`,
-  STAGE(BG.yard(),'<div id="sc">'+PZ('ad_std',{x:36,h:82})+'</div>'),'','g'),
- bind:(r,id)=>{bindFlips(r,id,6,()=>autoNext(9000));const sc=r.querySelector('#sc');
-  const S=[[['ys_std',{x:6,h:78}],['ad_std',{x:52,h:80,cls:'flipx turned'}]],[['ad_std',{x:30,h:82,cls:'strut'}]],[['ad_mock',{x:24,h:80}]],[['ys_std',{x:36,h:80,cls:'walkc'}]],[['my_remind',{x:20,h:80}],['sl_std',{x:56,h:78}]],[['ad_shout',{x:30,h:82}]]];
-  $$('[data-flip]',r).forEach(b=>b.addEventListener('click',()=>{sc.innerHTML=S[+b.dataset.flip].map(p=>PZ(p[0],p[1])).join('');}));}});
+/* 4 quiet verse 18 */
+scene({sec:'الوصية: وشّك',tip:'<ol><li>اقرا الآية بهدوء (أو شغّل تلاوة من عندك) — <b>من غير مؤثرات صوت</b>.</li><li>افتح التلات طبقات بالترتيب: معنى الآية ← نتأمل ← تطبيق في حياتنا.</li></ol>',
+ chk:{i:'3 تبويبات: معنى الآية / نتأمل / تطبيق',a:'الكلمات المفتاحية بتنوّر لما يتفتح معناها',s:'الشرح المجزّأ + فصل التفسير عن التطبيق',t:'فهم + تأمل'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet quiet" style="max-width:100%"><span class="tag g">قال الله تعالى</span><div class="ayah big">${ayahWords(A18,['تُصَعِّرْ','خَدَّكَ','مَرَحًا','مُخْتَالٍ','فَخُورٍ'])}</div><div class="tabs3" id="tb">${['m','t','a'].map((k,i)=>`<button type="button" data-t="${k}">${LBL(k)}</button>`).join('')}</div><div id="tx" class="tabx"></div></div></section>`,
+ bind:(r,id)=>{const T={m:'<b>لا تُصعّر خدك للناس:</b> ما تلفّش وشّك عن الناس وما تعرضش عنهم <mark>تكبّرًا واحتقارًا</mark>. <b>ولا تمش في الأرض مرحًا:</b> ما تمشيش <mark>متنفخ</mark> ومعجب بنفسك ناسي إن النعمة من ربنا. <b>مختال فخور:</b> معجب بنفسه، وبيتفاخر على الناس.<div class="src">ابن كثير والسعدي</div>',t:'لقمان ما قالش «ما تشتمش الناس»… قال «ما تلفّش <b>وشّك</b>». يعني الكبر ممكن يبان من غير ولا كلمة! 🤔 وربنا ما بيحبش الصفة دي.',a:'وإنت كسبان، أو درجاتك حلوة، أو عندك حاجة جديدة: <b>وشّك</b> لكل الناس واحد… الجديد، والأصغر، واللي مش من شلتك.'};
+  const a=sv(id);a.o=a.o||[];const show=k=>{r.querySelector('#tx').innerHTML=`<div class="reveal" style="animation:pop .35s both">${T[k]}</div>`;$$('[data-t]',r).forEach(b=>b.classList.toggle('on',b.dataset.t===k));if(k==='m')$$('.ayah .w.key',r).forEach(w=>w.classList.add('lit'));};
+  $$('[data-t]',r).forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(!a.o.includes(k)){a.o.push(k);save();}SFX.pop();show(k);if(a.o.length===3)win(id);});if(a.o.length)show(a.o[a.o.length-1]);}});
 
-/* 5 verse map */
-scene({tip:'<ol><li>«الآيتين فيهم 6 أجزاء». اضغط على كل جزء بالترتيب.</li><li>مع كل جزء: اقرا الشرح واسأل «فين ده في يومنا؟»</li></ol>',
- chk:{i:'الضغط على 6 أجزاء من الآيتين نفسهم',a:'الجزء بينوّر دهبي والمشهد يتغير للمعنى',s:'الشرح الموجّه بالتقسيم (Chunking)',t:'تحليلي + ربط بالواقع'},
- html:()=>wrap('<span class="tag t">نفهم الآيتين حتة حتة 🧩</span><h2>2 «<mark>لا</mark>»… و2 «<mark>افعل</mark>»</h2><p class="p">اضغط على كل جزء:</p><div class="vmap" id="vm"></div><div id="vx"></div>',
-  '<div id="mv" style="width:100%">'+STAGE(BG.yard(),PZ('gp_teach',{x:30,h:86}))+'</div>'),
- bind:(r,id)=>{const a=sv(id);a.o=a.o||[];const P=[
-  ['وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ','<b>1️⃣ وشّك:</b> ما تلفّش وشك عن الناس وإنت بتكلمهم كأنهم <mark>أقل منك</mark>.<div class="src">ابن كثير: لا تُعرض بوجهك عن الناس إذا كلمتهم أو كلموك، احتقارًا منك لهم واستكبارًا.</div>',[['ys_std',{x:6,h:78}],['ad_std',{x:52,h:80,cls:'flipx turned'}]],BG.yard()],
-  ['وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا','<b>2️⃣ مشيتك:</b> ما تمشيش <mark>متنفخ</mark> ومعجب بنفسك كأن الأرض مش شايلاك.<div class="src">السعدي: بطرًا بالنعم، ناسيًا المنعم، معجبًا بنفسك.</div>',[['ad_std',{x:30,h:82,cls:'strut'}]],BG.road()],
-  ['إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ','<b>3️⃣ السبب:</b> ربنا ما بيحبش <mark>المختال</mark> (المعجب بنفسه من جوه) ولا <mark>الفخور</mark> (اللي بيتفاخر على الناس بلسانه).',[['ad_mock',{x:4,h:80}],['sl_sad',{x:54,h:76}]],BG.cls()],
-  ['وَاقْصِدْ فِي مَشْيِكَ','<b>4️⃣ امشي معتدل:</b> <mark>لا بطيء متكاسل</mark>، و<mark>لا سريع متهوّر</mark>… في النص، بهدوء ووقار.<div class="src">ابن كثير: مشيًا مقتصدًا، ليس بالبطيء المتثبّط ولا بالسريع المفرط.</div>',[['ys_std',{x:36,h:80,cls:'walkc'}]],BG.road()],
-  ['وَاغْضُضْ مِن صَوْتِكَ','<b>5️⃣ وطّي صوتك:</b> مش يعني تسكت… يعني <mark>على قد الحاجة</mark>، وما تعلّيش صوتك على الناس.<div class="src">ابن كثير: لا تبالغ في الكلام، ولا ترفع صوتك فيما لا فائدة فيه.</div>',[['my_remind',{x:20,h:80}],['sl_std',{x:56,h:78}]],BG.home()],
-  ['إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ','<b>6️⃣ التشبيه:</b> أوحش صوت = صوت الحمار. اللي بيزعق من غير داعي… صوته بيشبه أوحش صوت!<div class="src">مجاهد: أقبح الأصوات صوت الحمير.</div>',[['ad_shout',{x:30,h:82}]],BG.cls()]];
-  const show=i=>{const p=P[i];r.querySelector('#vx').innerHTML=`<div class="reveal" style="animation:pop .4s both">${p[1]}</div>`;r.querySelector('#mv').innerHTML=STAGE(p[3],p[2].map(q=>PZ(q[0],q[1])).join(''));};
-  const draw=()=>{r.querySelector('#vm').innerHTML=P.map((p,i)=>`<button type="button" data-v="${i}" class="${a.o.includes(i)?'seen':''}${a.c===i?' on':''}">${p[0]}</button>`).join(' ');
-   $$('[data-v]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.v;a.c=i;if(!a.o.includes(i))a.o.push(i);save();SFX.pop();show(i);draw();if(a.o.length===6&&!ST.done[id]){win(id);autoNext(12000);}});};
-  draw();}});
+/* 5 camel before/after */
+scene({q:1,tip:'<ol><li>«تُصَعِّر» جاية من «الصَّعَر»: مرض بيصيب رقبة الجمل فيلوي راسه.</li><li>اسحب الخط في نص الصورة ← شوف الفرق.</li><li>اسأل: «ليه ربنا وصف المتكبر بكلمة جاية من مرض؟»</li></ol>',
+ chk:{i:'مقارنة قبل/بعد بالسحب (أو زرارين)',a:'خط بيتسحب يكشف الجمل الطبيعي والجمل اللاوي راسه',s:'قبل/بعد + أصل الكلمة (تشبيه محسوس)',t:'لغوي + استنتاج'},
+ html:()=>wrap('<span class="tag t">كلمة «تُصَعِّرْ» 🐪</span><h2>الكلمة دي <mark>أصلها إيه؟</mark></h2><p class="p">«الصَّعَر» عند العرب: مرض بيصيب رقبة الجمل… فيلوي راسه ناحية واحدة. اسحب الخط وقارن:</p><div class="row"><button class="btn ghost" type="button" data-c="100">الجمل السليم</button><button class="btn ghost" type="button" data-c="0">الجمل اللي فيه صعر</button></div><div id="cx"></div>',
+  `<div class="cmp" id="cmp" style="--c:50%"><img src="img/r/camel1.webp" alt="${ALT.camel1}"><img class="top" src="img/r/camel2.webp" alt="${ALT.camel2}"><input type="range" min="0" max="100" value="50" aria-label="قارن بين الصورتين"><i class="bar"></i></div>`),
+ bind:(r,id)=>{const c=r.querySelector('#cmp'),s=c.querySelector('input');let seen=new Set();const set=v=>{c.style.setProperty('--c',v+'%');if(v<15)seen.add(0);if(v>85)seen.add(1);if(seen.size===2&&!ST.done[id]){win(id);r.querySelector('#cx').innerHTML='<div class="reveal">المتكبر بيعمل نفس الشكل: <mark>بيلوي وشّه</mark> عن الناس كأن رقبته فيها مرض! التشبيه بيقولك: الكبر <b>عيب</b> مش قوة.<div class="src">ابن كثير: أصل الصعر داء يأخذ الإبل في أعناقها… فشُبّه به المتكبر.</div></div>';}};
+  s.oninput=()=>set(+s.value);$$('[data-c]',r).forEach(b=>b.onclick=()=>{s.value=b.dataset.c;set(+b.dataset.c);SFX.whoosh();});}});
 
-/* 6 the word: camel neck */
-scene({sec:'الوصية 1: وشّك',q:1,tip:'<ol><li>اسأل: «كلمة تُصَعِّرْ جاية منين؟»</li><li>اضغط «المرض» وشوف رقبة الجمل.</li><li>قول: «المتكبر شكله كده… بيلوي وشه كأن رقبته عيانة!»</li></ol>',
- chk:{i:'زرار بيمرّض رقبة الجمل، وزرار بيعالجها',a:'رقبة الجمل بتلتوي وراسه بتميل… وبعدين بترجع مستقيمة',s:'أصل الكلمة + التشبيه المحسوس (Analogy)',t:'لغوي + بصري + استنتاجي'},
- html:()=>wrap('<span class="tag t">كلمة «تُصَعِّرْ» 🐪</span><h2>الكلمة دي جاية <mark>منين؟</mark></h2><p class="p">«الصَّعَر» عند العرب: <b>مرض بيصيب رقبة الجمل</b>… شوف عمل فيه إيه:</p><div class="row"><button class="btn" type="button" id="sick">🤒 المرض</button><button class="btn teal" type="button" id="heal">💚 الشفا</button></div><div class="capline" id="cc"></div><div id="cx"></div>',
-  '<div class="stage" style="background:linear-gradient(#fde9c8,#f6d49c)"><svg viewBox="0 0 400 300" style="position:absolute;inset:0;width:100%;height:100%"><circle cx="330" cy="60" r="26" fill="#fff4d6"/><path d="M0 240 Q120 215 220 235 T400 228 V300 H0Z" fill="#e6b877"/>'+
-   '<g transform="translate(150,150)"><ellipse cx="40" cy="30" rx="78" ry="44" fill="#c98f4f"/><path d="M10 -10 q30 -38 60 0" fill="#b97d40"/>'+['-20','10','60','90'].map(x=>`<rect x="${x}" y="60" width="13" height="70" rx="6" fill="#b47a3d"/>`).join('')+
-   '<g id="neck" style="transform-origin:-28px 20px;transition:transform 1s cubic-bezier(.3,1.4,.5,1)"><path d="M-30 20 Q-60 -20 -52 -70" stroke="#c98f4f" stroke-width="26" fill="none" stroke-linecap="round"/><g transform="translate(-60,-82)"><ellipse cx="-8" cy="0" rx="28" ry="17" fill="#c98f4f"/><circle cx="-6" cy="-5" r="3.2" fill="#2b1d14"/><path d="M8 -16 l6 -8" stroke="#b97d40" stroke-width="5" stroke-linecap="round"/></g></g></g></svg></div>'),
- bind:(r,id)=>{const n=r.querySelector('#neck');const a=sv(id);
-  r.querySelector('#sick').onclick=()=>{n.style.transform='rotate(-38deg) translate(-6px,4px)';SFX.no();r.querySelector('#cc').textContent='الرقبة اتلوت… والراس مايلة لناحية واحدة 😵';a.s=1;save();};
-  r.querySelector('#heal').onclick=()=>{if(!a.s){toast('جرّب «المرض» الأول');return;}n.style.transform='';SFX.ok();r.querySelector('#cc').textContent='رجعت مستقيمة 💚';if(!ST.done[id]){win(id);
-    r.querySelector('#cx').innerHTML='<div class="reveal">والمتكبر بيعمل نفس الشكل: <mark>بيلوي وشه</mark> عن الناس وهو بيكلمهم، كأن رقبته عيانة! عشان كده ربنا وصفه بالكلمة دي.<div class="src">ابن كثير: وأصل الصعر داء يأخذ الإبل في أعناقها أو رؤوسها حتى تلفت أعناقها عن رؤوسها، فشُبّه به الرجل المتكبر.</div></div>';autoNext(11000);}};}});
+/* 6 compare two worlds */
+scene({sec:'الوصية: مشيتك',q:1,tip:'<ol><li>نفس الولد، نفس الفصل، نفس الصبح… بس فيه <b>حاجة واحدة</b> مختلفة.</li><li>الطلاب يدوّروا عليها الأول، وبعدين يختاروا.</li></ol>',
+ chk:{i:'صورتين جنب بعض + اختيار «المتغيّر الوحيد»',a:'الصورتين بيتحركوا، ولما الإجابة تبان بينوّر مكان الفرق',s:'مقارنة عالمين (Compare two worlds)',t:'ملاحظة + تحليل'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag t">لاحظ الفرق 🔍</span><h2>نفس الصبح… <mark>إيه اللي اختلف؟</mark></h2><div class="two">${PH('class_strut',{cap:'الصبح 1'})}${PH('class_kind',{cap:'الصبح 2'})}</div><div class="opts" id="dif" style="grid-template-columns:repeat(4,1fr)"></div><div id="dfx"></div></div></section>`,
+ bind:(r,id)=>{const O=[['👕 هدومه',0,'لأ… نفس الهدوم بالظبط.'],['🥇 الميدالية',0,'الميدالية موجودة في الاتنين… النعمة مش المشكلة!'],['🚶 مشيته ووشّه',1,''],['🏫 المكان',0,'نفس الفصل.']];const a=sv(id);
+  const draw=()=>{r.querySelector('#dif').innerHTML=O.map((o,i)=>`<button type="button" class="opt${a.p===i?(o[1]?' right':' wrong'):''}" data-d="${i}" style="animation:none;justify-content:center">${o[0]}</button>`).join('');
+   r.querySelector('#dfx').innerHTML=a.p==null?'':O[a.p][1]?`<div class="reveal">${LBL('m')} ﴿وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا﴾: ما تمشيش <mark>متنفخ</mark> ورافع راسك على الناس. ${LBL('t')} الميدالية هي هي… اللي اتغيّر <b>إحساسه بنفسه</b> قدام الناس.</div>`:`<div class="fb no">${O[a.p][2]} دوّر تاني 👀</div>`;
+   $$('[data-d]',r).forEach(b=>b.onclick=()=>{a.p=+b.dataset.d;save();O[a.p][1]?(SFX.ok(),win(id)):SFX.no();draw();});};draw();}});
 
-/* 7 face slider simulation */
-scene({q:1,tip:'<ol><li>يوسف بيقول لآدم: «ممكن ألعب معاكم؟»</li><li>حرّك المؤشر: وش آدم بيتغير… وقلب يوسف بيتغير معاه.</li><li>اسأل: «إمتى حسيت إن حد لف وشه عنك؟»</li></ol>',
- chk:{i:'مؤشر بيحرك وش آدم من «لافف وشه» لـ«وش بشوش»',a:'آدم بيلف ناحية يوسف ويبتسم، ويوسف بيتحول من زعلان لفرحان، والقلب بيتملي',s:'المحاكاة (Simulation) + السبب والنتيجة',t:'تعاطف + استنتاج'},
- html:()=>wrap('<span class="tag t">جرّب بنفسك 🎚</span><h2>وشّك… <mark>بيعمل إيه في اللي قدامك؟</mark></h2><p class="p">يوسف سأل: «ممكن ألعب معاكم؟»… حرّك وش آدم:</p><input type="range" id="fs" min="0" max="100" value="0" aria-label="وش آدم"><div class="meter" style="margin-top:.2em"><i id="hm"></i></div><div class="capline" id="fc"></div><div id="fx"></div>',
-  STAGE(BG.yard(),PZ('ys_late',{x:4,h:78,id:'ys',cls:'noclock'})+PZ('ad_std',{x:52,h:82,id:'ad',cls:'flipx turned'})+'<div class="bubble" id="bb" style="left:48%;top:6%;--tail:70%">…</div>')),
- bind:(r,id)=>{const s=r.querySelector('#fs'),ad=r.querySelector('#ad'),ys=r.querySelector('#ys'),bb=r.querySelector('#bb');let st=-1;
-  const up=()=>{const v=+s.value;r.querySelector('#hm').style.width=v+'%';const k=v<35?0:v<75?1:2;if(k===st)return;st=k;
-   if(k===0){ad.className='pz flipx turned';swap(ad,'ad_std');swap(ys,'ys_late');ys.classList.add('noclock');bb.textContent='😒 «مش فاضيلك»… وهو لافف وشه';r.querySelector('#fc').textContent='يوسف حاسس إنه مش مهم 💔';}
-   else if(k===1){ad.className='pz';swap(ad,'ad_std');swap(ys,'ys_std');ys.classList.remove('noclock');bb.textContent='«ماشي…» من غير ما يبص له';r.querySelector('#fc').textContent='أحسن شوية… بس لسه بارد 😐';}
-   else{ad.className='pz';swap(ad,'ad_listen');swap(ys,'ys_thumb');ys.classList.remove('noclock');bb.textContent='😊 «أهلًا يا يوسف! تعالى معانا»';r.querySelector('#fc').textContent='قلب يوسف اتملى! 💚';
-    if(!ST.done[id]){win(id);r.querySelector('#fx').innerHTML='<div class="reveal">نفس الكلمة تقريبًا… بس <mark>الوش</mark> غيّر كل حاجة! وشك رسالة: يا «إنت مهم» يا «إنت ولا حاجة».</div>';autoNext(10000);}}};
-  s.oninput=()=>{SFX.tick();up();};up();}});
+/* 7 iceberg */
+scene({q:1,tip:'<ol><li>الكبر زي جبل التلج: حتة بتبان… وحتة كبيرة مستخبية.</li><li>اضغط على كل طبقة.</li><li>⚠️ مهم: إحنا <b>ما نقدرش نشوف قلب حد</b>. نتكلم عن التصرف بس، وكل واحد يراجع قلبه هو.</li></ol>',
+ chk:{i:'جبل جليد: طبقة فوق الماية وطبقة تحت',a:'الماية بتتموّج والطبقة اللي بتدوس عليها بتنوّر وتكشف',s:'جبل الجليد (Iceberg) + تمييز مفهومين',t:'تحليلي + تأملي'},
+ html:()=>wrap('<span class="tag t">مختال… فخور</span><h2>الكبر <mark>زي جبل التلج</mark></h2><p class="p">اضغط على اللي فوق الماية… وبعدين اللي تحتها:</p><div id="ix"></div>',
+  '<div class="ice"><svg viewBox="0 0 400 300" aria-hidden="true"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8cf"/><stop offset="1" stop-color="#1d5e78"/></linearGradient></defs><rect width="400" height="110" fill="#e9f6fb"/><rect y="110" width="400" height="190" fill="url(#sea)"/><path class="wave" d="M0 110 Q50 100 100 110 T200 110 T300 110 T400 110" fill="none" stroke="#fff" stroke-width="3"/><path d="M160 110 L190 50 L215 70 L235 40 L262 110Z" fill="#fff" stroke="#bfe3ee" stroke-width="3"/><path d="M110 112 L290 112 L330 200 L280 280 L130 285 L80 210Z" fill="#cfeaf4" opacity=".75"/></svg><button type="button" class="ib top" data-i="0">👀 اللي بيبان</button><button type="button" class="ib bot" data-i="1">❤️ اللي جوه</button></div>'),
+ bind:(r,id)=>{const I=['<b>فخور</b> = اللي بيبان: كلام «أنا أحسن منكم»، تفاخر، تريقة على الناس، مشية متنفخة.','<b>مختال</b> = اللي جوه: إعجاب بالنفس… «أنا أحسن من دول». ده محدش يشوفه غير ربنا… وإنت.'];const a=sv(id);a.o=a.o||[];
+  const draw=()=>{r.querySelector('#ix').innerHTML=a.o.map(i=>`<div class="line">${I[i]}</div>`).join('')+(a.o.length===2?`<div class="reveal">${LBL('t')} الحاجة اللي تحت الماية هي الأصل… لو اتصلحت، اللي فوق بيتصلح لوحده. وإحنا <mark>ما نحكمش على قلب حد</mark> من شكله… كل واحد يراجع قلبه هو.</div>`:'');$$('[data-i]',r).forEach(b=>b.classList.toggle('on',a.o.includes(+b.dataset.i)));};
+  $$('[data-i]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(!a.o.includes(i)){a.o.push(i);save();SFX.gem();if(a.o.length===2)win(id);}draw();});draw();}});
 
-/* 8 both sides */
-scene({q:1,tip:'<ol><li>المشهد نفسه من ناحيتين: الأول إنت يوسف… وبعدين إنت آدم.</li><li>خلّي الطلاب يتكلموا بصراحة: ليه ممكن حد يعمل كده؟</li></ol>',
- chk:{i:'تبديل الدور: «لو إنت يوسف» ثم «لو إنت آدم» + اختيار',a:'المشهد بيتقلب بين يوسف وآدم، وكل اختيار بيظهر رد فعل',s:'تبنّي وجهات النظر (Perspective-taking)',t:'وجداني + أخلاقي + تحليل موقف'},
- html:()=>wrap(`<span class="tag">من الناحيتين 🔄</span><h2>لو إنت <mark id="who">يوسف</mark>…</h2><div class="line" id="ql"></div><div class="opts one" id="po"></div><div id="pf"></div><div class="row"><button class="btn teal" type="button" id="sw" style="display:none">🔄 دلوقتي: لو إنت آدم</button></div>`,
-  STAGE(BG.yard(),'<div id="sc"></div>')),
- bind:(r,id)=>{const a=sv(id);a.side=a.side||0;a.p=a.p||[null,null];
-  const D=[{who:'يوسف',q:'آدم لف وشه عنك قدام الولاد وقال «مش فاضيلك». <b>بتحس بإيه؟</b>',o:['عادي… مش فارقة','بحس إني صغير ومش مهم 💔','بزعل وبقول لنفسي: هو فاكر نفسه مين؟'],f:'كل الإحساسات دي <mark>طبيعية</mark>. المهم إنك ما ترُدّش بنفس الطريقة… ولما تبقى إنت «الكبير» في موقف، افتكر الإحساس ده.',pz:[['ys_late',{x:30,h:82,cls:'noclock'}]]},
-   {who:'آدم',q:'إنت لسه كسبان الميدالية، وصحابك حواليك… ويوسف جه يطلب يلعب. <b>تعمل إيه؟</b>',o:['ألف وشي… أنا الكابتن دلوقتي','أبص له وأبتسم: «تعالى معانا»','أقول له «بعدين» وأنا بكلم غيره'],c:1,f:'الكابتن الحقيقي <mark>بيكبّر الناس اللي حواليه</mark> مش بيصغّرهم. وده اللي لقمان قاله: ﴿وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ﴾.',pz:[['ad_std',{x:30,h:82}]]}];
-  const draw=()=>{const d=D[a.side];r.querySelector('#who').textContent=d.who;r.querySelector('#ql').innerHTML=d.q;
-   r.querySelector('#sc').innerHTML=a.side===0?PZ('ys_late',{x:30,h:82,cls:'noclock'}):a.p[1]===1?ADM('ad_listen',{x:30,h:82}):a.p[1]!=null?ADM('ad_std',{x:30,h:82,cls:'flipx turned'}):ADM('ad_std',{x:30,h:82});
-   r.querySelector('#po').innerHTML=d.o.map((t,i)=>`<button type="button" class="opt${a.p[a.side]===i?(d.c==null||d.c===i?' right':' wrong'):''}" data-o="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${t}</span></button>`).join('');
-   r.querySelector('#pf').innerHTML=a.p[a.side]!=null&&(d.c==null||a.p[a.side]===d.c)?`<div class="reveal">${d.f}</div>`:'';
-   r.querySelector('#sw').style.display=(a.side===0&&a.p[0]!=null)?'':'none';
-   $$('[data-o]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.o;a.p[a.side]=i;save();
-    if(a.side===0){SFX.pop();}else if(i===d.c){SFX.ok();win(id);autoNext(10000);}else{SFX.no();toast('فكّر تاني… يوسف هيحس بإيه؟');}
-    draw();});};
-  r.querySelector('#sw').onclick=()=>{a.side=1;save();SFX.whoosh();draw();};draw();}});
+/* 8 misconception lab */
+scene({q:1,tip:'<ol><li>اقرا «الادعاء»… الفصل يقول موافق ولا مش موافق؟</li><li>اختاروا <b>الدليل</b> اللي يحسم.</li><li>وبعدين صلّحوا الجملة.</li></ol>',
+ chk:{i:'ادعاء ← اختيار الدليل ← تصحيح الجملة',a:'الادعاء بيتشطب ويتكتب مكانه الجملة الصح',s:'معمل المفاهيم الخاطئة (Misconception lab)',t:'نقدي + استدلال بالدليل'},
+ html:()=>wrap('<span class="tag">معمل الأفكار 🧪</span><div class="claim" id="cl">«آدم فرحان إنه كسب ولبس الميدالية… <b>يبقى متكبر</b>»</div><div class="ask">1) أنهي دليل يحسم الموضوع؟</div><div class="opts one" id="ev"></div><div id="ex"></div>',
+  PH('medal',{cap:'الفرحة بالفوز…'})),
+ bind:(r,id)=>{const E=[['«إنّ الله جميل يحب الجمال، الكِبر بطَرُ الحق وغَمْطُ الناس» — مسلم (91)',1],['«اللي بيفرح كتير بيزعل كتير» — مثل شعبي',0],['﴿وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ﴾ — الضحى (11)',1]];const R=[['الفرح بالنعمة مش كبر… الكبر إنك ترفض الحق وتحتقر الناس',1],['يبقى لازم آدم يخبي الميدالية ويقول «أنا ولا حاجة»',0]];const a=sv(id);a.e=a.e||[];
+  const draw=()=>{r.querySelector('#ev').innerHTML=E.map((e,i)=>`<button type="button" class="opt${a.e.includes(i)?(e[1]?' right':' wrong'):''}" data-e="${i}" style="animation:none"><span class="k">${a.e.includes(i)?(e[1]?'✓':'✗'):LET[i]}</span><span>${e[0]}</span></button>`).join('');
+   const ok=a.e.filter(i=>E[i][1]).length;let h='';if(a.e.includes(1))h+='<div class="fb no">المثل الشعبي <b>مش دليل</b>… دوّر على دليل من القرآن أو السنة.</div>';
+   if(ok>=1)h+=`<div class="ask">2) صلّح الجملة:</div><div class="opts one">${R.map((x,i)=>`<button type="button" class="opt${a.r===i?(x[1]?' right':' wrong'):''}" data-r="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${x[0]}</span></button>`).join('')}</div>`;
+   if(a.r===0)h+=`<div class="reveal">صح ✓ آدم يفرح ويحمد ربنا ويحكي بنعمة ربنا… <mark>من غير ما يصغّر حد</mark>. ولا هو كمان محتاج يهين نفسه: التواضع <b>مش</b> «أنا ولا حاجة».</div>`;else if(a.r===1)h+='<div class="fb no">لأ… التواضع مش إنك تهين نفسك أو تخبّي نعمة ربنا. فكّر تاني.</div>';
+   r.querySelector('#ex').innerHTML=h;r.querySelector('#cl').classList.toggle('struck',a.r===0);
+   $$('[data-e]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.e;if(!a.e.includes(i)){a.e.push(i);save();E[i][1]?SFX.ok():SFX.no();}draw();});
+   $$('[data-r]',r).forEach(b=>b.onclick=()=>{a.r=+b.dataset.r;save();if(a.r===0){SFX.ok();win(id);}else SFX.no();draw();});};draw();}});
 
-/* 9 smile = sadaqa */
-scene({q:1,tip:'<ol><li>اقرا الحديثين.</li><li>اضغط على كل موقف لما «تبتسم» فيه… وعدّاد الصدقات يزيد.</li><li>اسأل: «مين أكتر حد محتاج ابتسامتك النهارده؟»</li></ol>',
- chk:{i:'6 مواقف في اليوم: كل ضغطة = ابتسامة = صدقة',a:'العداد بيزيد بعملة لامعة، وفي الآخر الكيس بيتملى',s:'التطبيق على الروتين اليومي + حديث عملي',t:'تطبيقي + وجداني'},
- html:()=>wrap('<span class="tag g">قال رسول الله ﷺ</span><div class="line">«لا تحقِرَنَّ من المعروف شيئًا، ولو أن تلقى أخاك بوجهٍ طَلْق»<div class="src">مسلم (2626)</div></div><div class="line">«تبسُّمُك في وجه أخيك لك صدقة»<div class="src">الترمذي (1956)</div></div><p class="p">يومك فيه كام فرصة؟ اضغط على كل موقف تبتسم فيه:</p><div class="opts" id="sm"></div>',
-  '<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:.3em"><div class="counter big" id="sn" dir="ltr">0</div><div class="capline">ابتسامة = صدقة 🪙</div>'+STAGE(BG.home(),PZ('my_calm',{x:34,h:80,id:'kid'})+'<div id="coins"></div>','','aspect-ratio:16/10')+'</div>'),
- bind:(r,id)=>{const M=['🌅 ماما الصبح','🚌 عمو السواق/البواب','🧑‍🏫 المدرّس وهو داخل','👦 الولد الجديد في الفصل','👶 أخوك الصغير','👴 جدو/تيتة بالليل'];const a=sv(id);a.s=a.s||[];
-  const draw=()=>{r.querySelector('#sm').innerHTML=M.map((m,i)=>`<button type="button" class="opt${a.s.includes(i)?' right':''}" data-m="${i}" style="animation:none"><span class="k">${a.s.includes(i)?'😊':LET[i]||i+1}</span><span>${m}</span></button>`).join('');
-   r.querySelector('#sn').textContent=a.s.length;r.querySelector('#coins').innerHTML=a.s.map((x,i)=>`<span class="coin" style="left:${12+i*13}%;animation-delay:${i*.05}s">🪙</span>`).join('');
-   $$('[data-m]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(a.s.includes(i))return;a.s.push(i);save();SFX.gem();confetti(8);if(a.s.length===M.length){win(id);swap(r.querySelector('#kid'),'my_wake');toast('6 صدقات في يوم واحد! 🪙');autoNext(9000);}draw();});};
-  draw();}});
+/* 9 verse 19 + evidence detective */
+scene({sec:'الوصية: مشيتك وصوتك',q:1,tip:'<ol><li>اقرا الآية 19 بهدوء.</li><li>4 ولاد في الطرقة… مين فيهم ماشي بـ«قصد»؟ كل طالب يقول رقم وليه.</li><li>افتح الكروت واحد واحد.</li></ol>',
+ chk:{i:'4 صور حقيقية لمشيات مختلفة + اختيار ودليل',a:'كل صورة بتتحرك ببطء، والكارت بيتقلب يكشف التحليل',s:'محقق الأدلة (Evidence detective)',t:'ملاحظة + تقييم'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><div class="ayah">${ayahWords(A19,['وَاقْصِدْ','مَشْيِكَ'])}</div><h2 style="margin:.2em 0">مين ماشي بـ«<mark>قصد</mark>»؟ 🔍</h2><div class="four" id="wk"></div><div id="wx"></div></div></section>`,
+ bind:(r,id)=>{const W=[['walk_strut','متنفخ ورافع راسه… ده «مرحًا» مش قصد.',0],['walk_drag','بيجرّ رجله ومتكاسل… «القصد» مش تماوت.',0],['walk_run','بيجري ويخبط في الناس… ده إفراط.',0],['walk_calm','بهدوء… لا بطيء ولا سريع، ولا متنفخ. ده «القصد» ✓',1]];const a=sv(id);a.o=a.o||[];
+  const draw=()=>{r.querySelector('#wk').innerHTML=W.map((w,i)=>`<button type="button" class="wcard${a.o.includes(i)?(w[2]?' ok':' seen'):''}" data-w="${i}" aria-label="${ALT[w[0]]}">${PH(w[0])}<span class="num">${i+1}</span>${a.o.includes(i)?`<span class="why">${w[1]}</span>`:''}</button>`).join('');
+   r.querySelector('#wx').innerHTML=a.o.includes(3)?`<div class="reveal">${LBL('m')} ﴿وَاقْصِدْ فِي مَشْيِكَ﴾: امشي <mark>معتدل</mark> — لا بطيء متثاقل ولا سريع متهوّر، وبتواضع.<div class="src">ابن كثير؛ السعدي</div>${LBL('a')} حتى لو متأخر على الصلاة: «إذا أقيمت الصلاة فلا تأتوها تسعون، وأتوها تمشون <b>وعليكم السكينة</b>» — البخاري (908) ومسلم (602).</div>`:'';
+   $$('[data-w]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.w;if(!a.o.includes(i)){a.o.push(i);save();W[i][2]?(SFX.ok(),win(id)):SFX.pop();}draw();});};draw();}});
 
-/* 10 walk simulator */
-scene({sec:'الوصية 2: مشيتك',q:1,tip:'<ol><li>جرّب الـ4 مشيات… والطلاب يقلدوها في مكانهم 😄</li><li>اسأل: «أنهي واحدة هي ﴿وَاقْصِدْ فِي مَشْيِكَ﴾؟»</li></ol>',
- chk:{i:'4 أزرار مشي + اختيار المشية المعتدلة',a:'آدم بيمشي على الطريق بـ4 طرق: متنفخ بيتمايل، متكاسل بيجرّ رجله، بيجري بتهور، ومعتدل بهدوء… وآثار الرجلين بتتغير',s:'المحاكاة البصرية + المقارنة',t:'ملاحظة + تقييم'},
- html:()=>wrap('<span class="tag t">مشيتك 🚶</span><h2>جرّب <mark>4 مشيات</mark>… أنهي الصح؟</h2><p class="p">اضغط على كل مشية وشوف:</p><div class="opts" id="wm"></div><div class="capline" id="wc"></div><div id="wx"></div>',
-  '<div class="stage walkst" id="ws">'+'<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">'+BG.road()+'<path d="M0 262 H400" stroke="#b9c79c" stroke-width="3" stroke-dasharray="10 8"/></svg><div class="steps" id="stp"></div><div class="walker" id="wk"><img class="wimg" src="img/p/ad_std.webp" alt=""></div></div>'),
- bind:(r,id)=>{const W=[['😎 متنفخ (مَرَحًا)','strutw','ad_std',0,'ماشي متمايل ورافع راسه… كأنه أحسن من الكل.'],['🐢 متكاسل متماوت','slow','ad_sorry',0,'بيجرّ رجله وموطي… ده كمان مش «قصد».'],['🏃 بيجري بتهوّر','fast','ys_run',0,'بيجري ومش شايف حد… ممكن يخبط في الناس.'],['🙂 معتدل بهدوء','calm','ad_listen',1,'ماشي بهدوء… لا بطيء ولا سريع، ومتواضع.']];const a=sv(id);a.t=a.t||[];
-  const wk=r.querySelector('#wk'),img=wk.querySelector('img');
-  const play=i=>{const w=W[i];wk.className='walker '+w[1];img.src='img/p/'+w[2]+'.webp';void wk.offsetWidth;
-   const sn=w[1]==='fast'?4:w[1]==='slow'?12:w[1]==='strutw'?6:7;r.querySelector('#stp').innerHTML=Array.from({length:sn},(_,k)=>`<i style="left:${88-k*(80/sn)}%;bottom:${k%2?3:7}%;animation-delay:${k*(w[1]==='fast'?.25:w[1]==='slow'?.5:.38)}s"></i>`).join('');
-   r.querySelector('#wc').textContent=w[4];};
-  const draw=()=>{r.querySelector('#wm').innerHTML=W.map((w,i)=>`<button type="button" class="opt${a.t.includes(i)?' sel':''}${a.ok&&w[3]?' right':''}" data-w="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${w[0]}</span></button>`).join('');
-   $$('[data-w]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.w;play(i);SFX.whoosh();if(!a.t.includes(i)){a.t.push(i);save();}
-    if(a.t.length===4&&W[i][3]&&!a.ok){a.ok=1;save();win(id);r.querySelector('#wx').innerHTML='<div class="reveal">دي ﴿<mark>وَاقْصِدْ فِي مَشْيِكَ</mark>﴾: مشي <b>معتدل</b>… مش متنفخ ولا متماوت ولا متهوّر.<div class="src">السعدي: متواضعًا مستكينًا، لا مشي البطر والتكبر، ولا مشي التماوت.</div></div>';autoNext(11000);}
-    else if(a.t.length<4)toast('جرّب كل المشيات الأول… ('+a.t.length+' من 4)');draw();});};
-  draw();}});
+/* 10 conversation repair: home */
+scene({q:1,tip:'<ol><li>آدم رجع البيت فرحان… وعايز يحكي لمريم اللي بتذاكر في الأوضة التانية.</li><li>الفصل يختار الجملة… وشوفوا النتيجة.</li><li>اسأل: «إمتى بنعلّي صوتنا من غير ما ناخد بالنا؟»</li></ol>',
+ chk:{i:'اختيار جملة ← صورة النتيجة ← إعادة المحاولة',a:'الصورة بتتغير بين آدم بيزعق ومريم سادّة ودانها، وآدم بيكلمها بهدوء وهي مبتسمة',s:'إصلاح الحوار (Conversation repair)',t:'اجتماعي/عاطفي + تطبيق'},
+ html:()=>wrap('<span class="tag">في البيت 🏠</span><h2>آدم عايز يحكي… <mark>بس إزاي؟</mark></h2><div class="line">مريم بتذاكر لامتحان بكرة… وآدم لسه داخل البيت بالميدالية.</div><div class="opts one" id="cv"></div><div id="cvx"></div>',
+  PH('home_calm',{id:'hp2',cap:'آدم داخل البيت…'})),
+ bind:(r,id)=>{const C=[['(من باب الشقة) «مرييييم!!! تعالي بسرعة شوفي!!!»','home_shout','مريم سدّت ودانها… واتلخبطت في المذاكرة 🙉',0],['(يقرّب لحد الأوضة) «مريم… ممكن دقيقة؟ عايز أوريكي حاجة»','home_calm','مريم ابتسمت وقامت معاه 💚',1],['(بيعلّي صوت التلفزيون عشان تسمع الجون في الإعادة)','home_shout','الصوت عالي من غير لازمة… حتى لو مش بيزعق بنفسه!',0]];const a=sv(id);const img=r.querySelector('#hp2');
+  const draw=()=>{r.querySelector('#cv').innerHTML=C.map((c,i)=>`<button type="button" class="opt${a.p===i?(c[3]?' right':' wrong'):''}" data-c="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${c[0]}</span></button>`).join('');
+   r.querySelector('#cvx').innerHTML=a.p==null?'':C[a.p][3]?`<div class="reveal">${LBL('m')} ﴿وَاغْضُضْ مِن صَوْتِكَ﴾: ما ترفعش صوتك <mark>أكتر من الحاجة</mark>. نفس الفرحة… بس بأدب. 💚</div>`:`<div class="fb no">${C[a.p][2]} جرّب جملة تانية.</div>`;
+   $$('[data-c]',r).forEach(b=>b.onclick=()=>{a.p=+b.dataset.c;save();const c=C[a.p];phSwap(img,c[1],c[2]);c[3]?(SFX.ok(),win(id)):SFX.no();draw();});};
+  if(sv(id).p!=null){const c=C[sv(id).p];img.src='img/r/'+c[1]+'.webp';}draw();}});
 
-/* 11 mukhtal vs fakhur */
-scene({q:1,tip:'<ol><li>«المختال» و«الفخور»… فيه فرق!</li><li>المختال: الكِبر <b>جوه قلبه</b>. الفخور: بيطلّعه <b>على لسانه</b>.</li><li>اسحب كل كارت للسلة الصح.</li></ol>',
- chk:{i:'تصنيف 6 مواقف: مختال (جوه) أو فخور (على اللسان)',a:'آدم بيتريق لما يكون فخور، وبيقف متنفخ لما يكون مختال',s:'التصنيف + التمييز بين مفهومين',t:'تحليلي + لغوي'},
- html:()=>wrap('<span class="tag t">مختال ولا فخور؟</span><h2>الكبر… <mark>جوه ولا بره؟</mark></h2><div class="dots" id="sdt"></div><div id="sz" style="min-height:4em"></div><div class="row bks"><button type="button" class="bk" style="--c:#1f8a70">💭 مختال (جوه قلبه)</button><button type="button" class="bk" style="--c:#e8704a">🗣 فخور (على لسانه)</button></div>',
-  STAGE(BG.cls(),PZ('ad_std',{x:34,h:82,id:'kid'}))),
- bind:(r,id)=>{const I=[['حاسس من جواه إنه أحسن واحد في الفصل',0,'ده *إعجاب بالنفس* في القلب = مختال.'],['قال لزمايله: «أنا جبت أعلى منكم كلكم… انتوا ولا حاجة»',1,'طلّعها *بلسانه* على الناس = فخور.'],['بيحكي لكل الناس إن عربية أبوه أغلى من عربياتهم',1,'*بيتفاخر* بحاجة عنده قدام غيره = فخور.'],['ماشي في الفسحة وشايف إن كل اللي حواليه أقل منه',0,'ده *جوه قلبه* = مختال، حتى لو ما اتكلمش.'],['بيتريق على اللي بيغلط في القراية',1,'*بيصغّر* الناس بلسانه = فخور.'],['مش بيسمع نصيحة حد… «أنا عارف أكتر منكم»',0,'شايف نفسه *فوق النصيحة* = مختال.']];
-  const kid=r.querySelector('#kid');r.addEventListener('sg',ev=>{const d=ev.detail;if(d.next){swap(kid,'ad_std');kid.classList.remove('strut');return;}if(d.ok){if(d.v===1)swap(kid,'ad_mock');else{swap(kid,'ad_std');kid.classList.add('strut');}}});
-  sortGame(r,id,I,['مختال 💭','فخور 🗣'],'الاتنين من شجرة واحدة: <mark>الكِبْر</mark>. المختال بيكبر في <b>قلبه</b>… والفخور بيكبر على <b>الناس</b>. وربنا ما بيحبش الاتنين.');}});
+/* 11 choice spectrum: volume */
+scene({q:1,tip:'<ol><li>«اغضض من صوتك» مش يعني «اسكت»! كل موقف وله صوت.</li><li>اختار موقف، وبعدين دوس على المكان المناسب على الشريط.</li><li>آخر حاجة: اسمعوا الصوت اللي ربنا شبّه بيه الزعيق.</li></ol>',
+ chk:{i:'طيف من «همس» لـ«عالي»: 4 مواقف تتحط في مكانها',a:'الكارت بيطير لمكانه على الشريط، وصورة التشجيع بتظهر لما الصوت العالي يكون مسموح',s:'طيف الاختيارات (Choice spectrum) + تمييز السياق',t:'تقدير + تطبيق'},
+ html:()=>wrap('<span class="tag t">صوتك 🔊</span><h2>كل موقف… <mark>وله صوته</mark></h2><div class="chips" id="sc"></div><div class="spec" id="sp">'+['🤫 واطي','🙂 هادي','🗣 واضح','📣 عالي'].map((z,i)=>`<button type="button" class="zone" data-z="${i}"><b>${z}</b><span class="slot"></span></button>`).join('')+'</div><div id="sx"></div>',
+  PH('cheer',{cap:'فيه أماكن الصوت العالي فيها طبيعي 🎉'})),
+ bind:(r,id)=>{const S=[['📖 بتقرا قرآن في المسجد وجنبك حد بيصلي',0],['👴 بتكلم جدو وهو قاعد جنبك',1],['🙋 بتجاوب سؤال في الفصل',2],['⚽ فريقك جاب جون في الماتش',3]];const a=sv(id);a.pl=a.pl||{};let sel=null;
+  const draw=()=>{r.querySelector('#sc').innerHTML=S.map((s,i)=>a.pl[i]!=null?'':`<button type="button" class="pk${sel===i?' on':''}" data-s="${i}">${s[0]}</button>`).join('')||'<span class="hint">خلصت ✓</span>';
+   $$('.zone',r).forEach(z=>{const k=+z.dataset.z;z.querySelector('.slot').innerHTML=Object.keys(a.pl).filter(i=>a.pl[i]===k).map(i=>`<span class="pl">${S[i][0]}</span>`).join('');});
+   const done=Object.keys(a.pl).length===S.length;r.querySelector('#sx').innerHTML=done?`<div class="reveal">${LBL('m')} «اغضض» = <mark>ما تعلّيش أكتر من الحاجة</mark>، خصوصًا مع الكبار ووقت الزعل. والتشجيع في الماتش؟ مكانه وما فيهوش أذى ✓<div class="src">ابن كثير: لا ترفع صوتك فيما لا فائدة فيه.</div></div><div class="row"><button class="btn ghost" type="button" id="snd">🔊 ﴿إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ﴾ اسمع</button></div><div id="snx"></div>`:'';
+   $$('[data-s]',r).forEach(b=>b.onclick=()=>{sel=+b.dataset.s;SFX.pop();draw();});
+   const sb=r.querySelector('#snd');if(sb)sb.onclick=()=>{for(let i=0;i<3;i++){tone(780,i*.7,.32,'sawtooth',.1,640);tone(260,i*.7+.34,.36,'sawtooth',.12,200);}r.querySelector('#snx').innerHTML='<div class="fb info">صوت عالي ومن غير فايدة = أوحش صوت. ⚠️ الآية بتوصف <b>الصوت</b>… مش رخصة نقول لحد «يا حمار».</div>';};};
+  $$('.zone',r).forEach(z=>z.onclick=()=>{if(sel==null){toast('اختار موقف الأول ☝️');return;}const k=+z.dataset.z;if(S[sel][1]===k){a.pl[sel]=k;save();SFX.ok();sel=null;if(Object.keys(a.pl).length===S.length)win(id);}else{SFX.no();shake(z);toast(k>S[sel][1]?'عالي زيادة عن الموقف ده':'واطي أوي… محدش هيسمع');}draw();});draw();}});
 
-/* 12 beauty is not arrogance */
-scene({sec:'يعني إيه كِبر؟',q:1,tip:'<ol><li>اسأل: «اللي بيحب يلبس جزمة حلوة… يبقى متكبر؟»</li><li>اقرا الحديث، واقلب الكارتين.</li></ol>',
- chk:{i:'سؤال + كشف الحديث + كارتين بيتقلبوا',a:'سلمى بتفكر ← بتفرح لما تعرف الإجابة',s:'تصحيح المفاهيم (Misconception) + حديث',t:'نقدي + تمييز'},
- html:()=>wrap(`<span class="tag g">قال رسول الله ﷺ</span><div class="ask">واحد سأل النبي ﷺ: «الراجل بيحب هدومه تبقى حلوة وجزمته حلوة… ده كِبر؟»</div><button class="btn" type="button" id="rv"></button><div id="rvx"></div>`,
-  STAGE(BG.home(),PZ('sl_think',{x:34,h:82,id:'kid'}))),
- bind:(r,id)=>{revealBtn(r,id,`<div class="line">«إنّ الله جميلٌ يحب الجمال، <b>الكِبْرُ بَطَرُ الحقِّ وغَمْطُ الناس</b>»<div class="src">مسلم (91)</div></div>${flipCards([{w:'بَطَرُ الحقّ',m:'ترفض *الصح* وإنت عارف إنه صح… عشان مش عايز تعترف إنك غلطان.'},{w:'غَمْطُ الناس',m:'*تحتقر* الناس وتشوفهم أقل منك.'}])}<div class="reveal" id="bf" style="display:none">يعني: تلبس حلو وتبقى نضيف = <mark>حاجة ربنا بيحبها</mark>. الكبر في <b>القلب</b>: ترفض الحق، وتحتقر الناس.</div>`,'اكشف رد النبي ﷺ',0);
-  const hook=()=>{bindFlips(r,id,2,()=>{const f=r.querySelector('#bf');if(f)f.style.display='';swap(r.querySelector('#kid'),'sl_happy');autoNext(10000);});};
-  const b=r.querySelector('#rv');const old=b.onclick;b.onclick=()=>{old();hook();};if(sv(id).o)hook();}});
+/* 12 perspective switch: two diaries */
+scene({q:1,tip:'<ol><li>نفس اليوم… في كراسة يوسف وكراسة آدم.</li><li>دوس على كل جملة: <b>حصلت فعلًا</b> ولا <b>ظن</b> (تخمين)؟</li><li>اسأل: «لو كل واحد عرف اللي في كراسة التاني… الموقف كان هيتغير إزاي؟»</li></ol>',
+ chk:{i:'كراستين: تصنيف الجمل لـ«حقيقة» أو «ظن»',a:'الجملة بتتلون أخضر (حقيقة) أو بنفسجي (ظن)، وصورة يوسف لوحده في الفسحة',s:'تبديل المنظور (Perspective switch)',t:'تعاطف + تفكير نقدي'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag">من الناحيتين 📓</span><h2>نفس اليوم… <mark>في كراستين</mark></h2><div class="diaries"><div class="diary"><h4>كراسة يوسف</h4><div id="d1"></div></div>${PH('alone',{st:'aspect-ratio:3/4'})}<div class="diary b"><h4>كراسة آدم</h4><div id="d2"></div></div></div><div class="row" style="justify-content:center"><span class="lg f">✓ حصلت فعلًا</span><span class="lg g">💭 ظن</span></div><div id="dx"></div></div></section>`,
+ bind:(r,id)=>{const D=[['آدم لفّ وشّه وقال «مش فاضيلك».',1,1],['أكيد هو شايفني ولا حاجة عشان أنا جديد.',0,1],['أنا قعدت لوحدي بقية الفسحة.',1,1],['كنت متوتر عشان الماتش التاني بعد الفسحة.',1,2],['يوسف أكيد مش بيعرف يلعب.',0,2],['ما خدتش بالي إن وشّه زعل.',1,2]];const a=sv(id);a.c=a.c||{};
+  const draw=()=>{[1,2].forEach(k=>{r.querySelector('#d'+k).innerHTML=D.map((d,i)=>d[2]!==k?'':`<button type="button" class="dl${a.c[i]!=null?(a.c[i]?' f':' g'):''}" data-l="${i}">${d[0]}</button>`).join('');});
+   const done=Object.keys(a.c).length===D.length;r.querySelector('#dx').innerHTML=done?`<div class="reveal">آدم ما كانش قاصد يهين… بس <mark>لف وشّه</mark>، ويوسف بنى عليها ظن. ${LBL('a')} قبل ما تلف وشّك افتكر إحساس اللي قدامك… وقبل ما تحكم على حد، افصل <b>اللي حصل</b> عن <b>اللي ظنّيته</b>.</div>`:'';
+   $$('[data-l]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(a.c[i]!=null)return;a.c[i]=D[i][1];save();D[i][1]?SFX.pop():SFX.soft();if(Object.keys(a.c).length===D.length)win(id);draw();});};draw();}});
 
-/* 13 hinge question */
-scene({q:1,tip:'<ol><li>سؤال مهم قبل ما نكمّل: الطلاب يرفعوا صوابعهم (أ، ب، ج، د) في نفس الوقت.</li><li>لو أغلب الفصل غلط… ارجع للحديث تاني قبل ما تكمّل.</li></ol>',
- chk:{i:'سؤال تشخيصي (Hinge question) بـ4 اختيارات',a:'كل اختيار غلط بيشرح الفهم الغلط اللي وراه',s:'السؤال المفصلي (Hinge question) + تقويم تكويني',t:'تقييمي + تمييز'},
- html:()=>wrap(`<span class="tag">سؤال الفهم 🎯</span><h2>أنهي واحد فيهم <mark>كِبر</mark>؟</h2>${mcqHTML({q:'كلهم في الفسحة… مين فيهم بيتكبّر؟',opts:['مريم لابسة لبس العيد الجديد وفرحانة بيه','آدم غلط في قانون اللعبة… وصاحبه وضّح له، فقال: «لأ، أنا الصح ومش هسمع منك»','سلمى جابت الدرجة النهائية وقالت: «الحمد لله»','يوسف رفع إيده يجاوب بثقة في الفصل']})}`,
-  STAGE(BG.yard(),PZ('gp_teach',{x:30,h:86}))),
- bind:(r,id)=>{bindMCQ(r,id,{c:1,ok:'بالظبط! ده *بطر الحق*: رفض الصح وهو عارفه، عشان ما يعترفش إنه غلطان.',no:['اللبس الحلو مش كبر… «إن الله جميل يحب الجمال».',null,'الحمد لله = شكر للنعمة، مش كبر 💚','الثقة بالنفس مش كبر… الكبر إنك تحتقر غيرك.']});}});
+/* 13 interactive comic: grandpa */
+scene({sec:'قدوتنا ﷺ',q:1,tip:'<ol><li>بالليل… جدو بيكلم آدم، زي ما لقمان كلّم ابنه.</li><li>افتح الكادرات بالترتيب. قبل كل كادر اسأل: «تتوقعوا جدو هيقول إيه؟»</li></ol>',
+ chk:{i:'كوميك 3 كادرات + اختيار رد آدم',a:'الكادرات بتنفتح واحد ورا التاني جنب صورة جدو وآدم بالليل',s:'القصة المصوّرة التفاعلية + القدوة',t:'تأمل + توقّع'},
+ html:()=>wrap('<span class="tag g">بالليل مع جدو 🌙</span><div class="comic" id="cm"></div><div class="row"><button class="btn" type="button" id="cn">الكادر اللي بعده ←</button></div><div id="cmx"></div>',
+  PH('grandpa',{cap:'«تعالى يا آدم… أحكيلك حاجة»'})),
+ bind:(r,id)=>{const K=[['جدو','«عارف يا آدم؟ النبي ﷺ — وهو أعظم إنسان — كان لما يعدّي على أطفال بيلعبوا… <b>يسلّم عليهم</b>».<div class="src">أنس رضي الله عنه: مرّ على صبيان فسلّم عليهم وقال: كان النبي ﷺ يفعله — البخاري (6247) ومسلم (2168)</div>'],['جدو','«وفي بيته كان <b>بيساعد أهله</b> في شغل البيت… ولما الصلاة تيجي يقوم يصلي».<div class="src">عائشة رضي الله عنها: كان يكون في مهنة أهله — البخاري (676)</div>'],['جدو','«والنبي ﷺ قال: <b>وما تواضع أحدٌ لله إلا رفعه الله</b>». <div class="src">مسلم (2588)</div>']];const a=sv(id);a.n=a.n||0;
+  const draw=()=>{r.querySelector('#cm').innerHTML=K.slice(0,a.n).map((k,i)=>`<div class="panel2" style="animation-delay:${i?0:0}s"><b>${k[0]}:</b> ${k[1]}</div>`).join('')||'<p class="hint">دوس «الكادر اللي بعده» ←</p>';
+   const btn=r.querySelector('#cn');btn.style.display=a.n<K.length?'':'none';
+   r.querySelector('#cmx').innerHTML=a.n<K.length?'':`<div class="ask">آدم يرد يقول إيه؟</div><div class="opts one">${['«بس أنا كابتن الفريق يا جدو…»','«يعني لما أتواضع مش هقل… ربنا هيرفعني؟»'].map((t,i)=>`<button type="button" class="opt${a.p===i?(i?' right':' wrong'):''}" data-p="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${t}</span></button>`).join('')}</div>${a.p===1?'<div class="reveal">جدو ابتسم: «بالظبط. والكابتن الحقيقي <mark>بيكبّر اللي حواليه</mark>… مش بيصغّرهم» 💚</div>':a.p===0?'<div class="fb no">جدو: «وأعظم إنسان كان بيسلّم على الأطفال… الكابتن يتعلّم منه». جرّب الرد التاني.</div>':''}`;
+   $$('[data-p]',r).forEach(b=>b.onclick=()=>{a.p=+b.dataset.p;save();a.p?(SFX.ok(),win(id)):SFX.no();draw();});};
+  r.querySelector('#cn').onclick=()=>{a.n=Math.min(K.length,a.n+1);save();SFX.pop();draw();};draw();}});
 
-/* 14 humility raises */
-scene({q:1,tip:'<ol><li>اقرا الحديث… واسأل: «عكس ما نتخيل؟»</li><li>اضغط على المواقف: التواضع بيطلّع آدم لفوق، والكبر بينزّله.</li></ol>',
- chk:{i:'6 كروت: تواضع يرفع / تكبر ينزّل على السلم',a:'آدم بيطلع على سلم القلوب درجة درجة، والقلوب بتطير حواليه',s:'التمثيل البصري للمفهوم المجرد + حديث',t:'استنتاجي + وجداني'},
- html:()=>wrap('<span class="tag g">قال رسول الله ﷺ</span><div class="line">«وما تواضع أحدٌ لله إلا رفعه الله»<div class="src">مسلم (2588)</div></div><p class="p">اضغط على كل موقف… وشوف آدم هيطلع ولا هينزل:</p><div class="opts" id="ld"></div><div id="lx"></div>',
-  '<div class="stage ladder" style="background:linear-gradient(#e9f6f3,#fdf7ea)"><svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><g stroke="#c9a87a" stroke-width="7"><path d="M150 300 L170 10"/><path d="M250 300 L230 10"/></g>'+[0,1,2,3,4,5].map(k=>`<path d="M${152+k*3} ${270-k*46} H${248-k*3}" stroke="#c9a87a" stroke-width="6"/>`).join('')+'</svg><div id="hearts"></div><img class="pz" id="kid" src="img/p/ad_std.webp" alt="" style="left:41%;bottom:2%;height:34%"></div>'),
- bind:(r,id)=>{const L=[['سلّم على الولد الجديد الأول',1],['ساعد ماما في المطبخ من غير ما تطلب',1],['اتريق على واحد وقع في الماتش',0],['اعتذر لما غلط',1],['قال لصاحبه: «الفكرة بتاعتك أحسن من بتاعتي»',1],['رفض يقعد جنب واحد «مش من مستواه»',0]];const a=sv(id);a.s=a.s||[];a.h=a.h||0;
-  const kid=r.querySelector('#kid');
-  const place=()=>{kid.style.bottom=(2+a.h*14)+'%';r.querySelector('#hearts').innerHTML=Array.from({length:a.h},(_,k)=>`<span class="hrt" style="left:${20+(k*29)%60}%;top:${70-k*12}%">💚</span>`).join('');};
-  const draw=()=>{r.querySelector('#ld').innerHTML=L.map((l,i)=>`<button type="button" class="opt${a.s.includes(i)?(l[1]?' right':' wrong'):''}" data-l="${i}" style="animation:none"><span class="k">${a.s.includes(i)?(l[1]?'⬆':'⬇'):LET[i]||i+1}</span><span>${l[0]}</span></button>`).join('');
-   $$('[data-l]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.l;if(a.s.includes(i))return;a.s.push(i);if(L[i][1]){a.h=Math.min(5,a.h+1);SFX.ok();swap(kid,'ad_listen');}else{a.h=Math.max(0,a.h-1);SFX.no();swap(kid,'ad_mock');shake(kid);}save();place();draw();
-    if(a.s.length===L.length&&!ST.done[id]){win(id);swap(kid,'ad_listen');r.querySelector('#lx').innerHTML='<div class="reveal">عكس ما الناس فاكرة! المتكبر فاكر نفسه فوق… بس هو بينزل في قلوب الناس. و<mark>المتواضع ربنا بيرفعه</mark>: في قلوب الناس، وعند ربنا.</div>';autoNext(10000);}});};
-  place();draw();}});
+/* 14 transfer: build Maryam's reply */
+scene({sec:'موقف جديد',q:1,tip:'<ol><li>موقف جديد خالص: مريم كسبت مسابقة القرآن في المسجد… وصاحبتها سلمى ما كسبتش.</li><li>الفصل يبني رد مريم من 3 أجزاء. فيه أكتر من رد صح!</li><li>المهم <b>ليه</b>: القائمة بتتحقق لوحدها.</li></ol>',
+ chk:{i:'بناء جملة من 3 أجزاء + 3 معايير بتتحقق',a:'المعايير بتنوّر لما تتحقق، وصورة مريم وسلمى بتتغير لحضن وتشجيع',s:'النقل لموقف جديد (Transfer) + بناء الاستجابة',t:'تطبيق + إبداع + تقييم'},
+ html:()=>wrap('<span class="tag">موقف جديد 🌟</span><h2>مريم كسبت… <mark>وسلمى لأ</mark></h2><p class="p">ابنوا رد مريم لسلمى:</p><div id="bd"></div><div class="said" id="sd">…</div><ul class="crit" id="cr"></ul>',
+  PH('prize',{id:'pp',cap:'مسابقة القرآن في المسجد 🏅'})),
+ bind:(r,id)=>{const P=[['البداية',['«الحمد لله… ربنا كرمني»','«أنا الأولى طبعًا!»']],['لسلمى',['«وإنتي تلاوتك حلوة أوي»','«إنتي لسه محتاجة كتير»']],['الآخر',['«تعالي نراجع سوا للمسابقة الجاية»','«المرة الجاية حاولي تبقي زيي»']]];const a=sv(id);a.s=a.s||[null,null,null];const img=r.querySelector('#pp');
+  const draw=()=>{r.querySelector('#bd').innerHTML=P.map((p,k)=>`<div class="brow"><b>${p[0]}:</b>${p[1].map((o,i)=>`<button type="button" class="pk${a.s[k]===i?' on':''}" data-k="${k}" data-i="${i}">${o}</button>`).join('')}</div>`).join('');
+   r.querySelector('#sd').textContent=a.s.every(x=>x!=null)?a.s.map((x,k)=>P[k][1][x].replace(/[«»]/g,'')).join(' … '):'…';
+   const c=[a.s[0]===0,a.s[1]===0,a.s[2]===0];const L=['شكرت ربنا على النعمة','احترمت صاحبتها وشجعتها','ما فيش تفاخر ولا تصغير'];
+   r.querySelector('#cr').innerHTML=L.map((l,i)=>`<li class="${(i<2?c[i]:(a.s.every(x=>x!=null)&&c.every(Boolean)))?'ok':''}">${l}</li>`).join('');
+   if(a.s.every(x=>x!=null)){if(c.every(Boolean)){if(!ST.done[id]){win(id);SFX.fanfare();}phSwap(img,'hug','مريم وسلمى… والفرحة اتقسمت على اتنين 💚');}else phSwap(img,'prize','سلمى زعلت أكتر… 💔');}
+   $$('[data-k]',r).forEach(b=>b.onclick=()=>{a.s[+b.dataset.k]=+b.dataset.i;save();SFX.pop();draw();});};draw();}});
 
-/* 15 the Prophet's humility */
-scene({sec:'قدوتنا ﷺ',q:1,tip:'<ol><li>اسأل الأول: «تفتكروا النبي ﷺ وهو أعظم إنسان… كان بيعمل إيه لما يعدّي على أطفال؟»</li><li>خلّيهم يتوقعوا… وبعدين اكشف.</li></ol>',
- chk:{i:'توقّع قبل الكشف (سؤالين) + كشف الأحاديث',a:'الكروت بتتقلب وتظهر الإجابة الحقيقية',s:'التوقّع ثم الاكتشاف (Predict–Reveal) + القدوة',t:'توقّع + تأملي'},
- html:()=>wrap(`<span class="tag g">قدوتنا ﷺ</span><h2>أعظم إنسان… <mark>كان بيعمل إيه؟</mark></h2><div class="ask">1) لما كان النبي ﷺ يعدّي على أطفال بيلعبوا… كان بيعمل إيه؟</div><div class="opts" id="q1">${['يكمّل ماشي','يسلّم عليهم','يقولهم يبطّلوا دوشة'].map((t,i)=>`<button type="button" class="opt" data-a="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${t}</span></button>`).join('')}</div><div id="a1"></div><div class="ask">2) والنبي ﷺ في بيته… كان بيعمل إيه؟</div><div class="opts" id="q2">${['يرتاح والكل يخدمه','يساعد أهله في شغل البيت'].map((t,i)=>`<button type="button" class="opt" data-b="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${t}</span></button>`).join('')}</div><div id="a2"></div>`,
-  STAGE(BG.masjid(),PZ('gp_story',{x:22,h:80}))),
- bind:(r,id)=>{const a=sv(id);
-  const s1=()=>{r.querySelector('#a1').innerHTML='<div class="reveal">أنس رضي الله عنه <b>مرّ على صِبيان فسلّم عليهم</b>، وقال: «كان النبي ﷺ يفعله».<div class="src">البخاري (6247) ومسلم (2168)</div></div>';$$('[data-a]',r).forEach(b=>{if(+b.dataset.a===1)b.classList.add('right');});};
-  const s2=()=>{r.querySelector('#a2').innerHTML='<div class="reveal">عائشة رضي الله عنها قالت: «كان يكون في <b>مِهْنة أهله</b> -تعني خدمة أهله- فإذا حضرت الصلاة خرج إلى الصلاة».<div class="src">البخاري (676)</div></div>';$$('[data-b]',r).forEach(b=>{if(+b.dataset.b===1)b.classList.add('right');});};
-  if(a.a1)s1();if(a.a2)s2();
-  $$('[data-a]',r).forEach(b=>b.onclick=()=>{if(a.a1)return;a.a1=1;save();if(+b.dataset.a===1)SFX.ok();else SFX.pop();s1();if(a.a2){win(id);autoNext(10000);}});
-  $$('[data-b]',r).forEach(b=>b.onclick=()=>{if(a.a2)return;a.a2=1;save();if(+b.dataset.b===1)SFX.ok();else SFX.pop();s2();if(a.a1){win(id);autoNext(10000);}});}});
-
-/* 16 sort: arrogance vs confidence */
-scene({q:1,tip:'<ol><li>فرق مهم: <b>الثقة بالنفس</b> مش كبر… و<b>التواضع</b> مش إنك تهين نفسك.</li><li>كل كارت: كبر ولا مش كبر؟</li></ol>',
- chk:{i:'تصنيف 6 مواقف: كبر ⚠️ أو مش كبر ✓',a:'يوسف بيفرح لما الإجابة صح، وآدم بيتريق في مواقف الكبر',s:'التصنيف + الحالات الحدّية (Boundary cases)',t:'نقدي + تمييز'},
- html:()=>wrap('<span class="tag t">كبر ولا لأ؟</span><h2>الثقة… <mark>مش كبر</mark></h2><div class="dots" id="sdt"></div><div id="sz" style="min-height:4em"></div><div class="row bks"><button type="button" class="bk" style="--c:#e8704a">⚠️ كبر</button><button type="button" class="bk" style="--c:#1f8a70">✓ مش كبر</button></div>',
-  STAGE(BG.cls(),PZ('ys_std',{x:34,h:82,id:'kid'}))),
- bind:(r,id)=>{const I=[['مريم قالت في الإذاعة المدرسية بصوت واضح وواثق',1,'دي *ثقة بالنفس*… مش كبر 👏'],['آدم رفض يعترف إن الجون كان «أوفسايد» رغم إن الحكم وضّح',0,'رفض الحق وهو عارفه = *بطر الحق*.'],['يوسف قال لنفسه «أنا ولا حاجة… مفيش حاجة حلوة فيّا»',1,'ده مش كبر… بس كمان *مش تواضع*! التواضع مش إنك تهين نفسك 💚'],['سلمى ضحكت على لهجة البنت الجديدة قدام البنات',0,'احتقار للناس = *غمط الناس*.'],['آدم قال لما كسب: «الحمد لله… الفريق كله تعب»',1,'شكر لربنا *وتقدير للناس* = تواضع 💚'],['واحد مش بيرد السلام على الأصغر منه',0,'شايف الصغير مش «مستواه» = كبر.']];
-  const kid=r.querySelector('#kid');r.addEventListener('sg',ev=>{const d=ev.detail;if(d.next){swap(kid,'ys_std');return;}if(d.ok)swap(kid,d.v===1?'ys_thumb':'ys_late');});
-  sortGame(r,id,I,['كبر ⚠️','مش كبر ✓'],'الميزان: <mark>ما تشوفش نفسك فوق الناس… وما تشوفش نفسك تحت رجليهم</mark>. اعرف نعمة ربنا عليك، واحترم كل الناس.');}});
-
-/* 17 walking in real places */
-scene({q:1,tip:'<ol><li>«واقصد في مشيك» في أماكن حقيقية… اختار السرعة الصح لكل مكان.</li><li>خلّي بالك من المسجد: حتى لو متأخر!</li></ol>',
- chk:{i:'4 أماكن × 3 سرعات (عدّاد سرعة)',a:'إبرة العدّاد بتتحرك على السرعة اللي اخترتها، والمشهد بيتغير لكل مكان',s:'التطبيق في سياقات متعددة (Transfer)',t:'تطبيقي + اتخاذ قرار'},
- html:()=>wrap('<span class="tag t">مشيتك في كل مكان 📍</span><h2>إيه السرعة الصح <mark>هنا؟</mark></h2><div class="line" id="pl"></div><div class="row" id="pb"></div><div id="pf"></div>',
-  '<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:.3em"><div id="pst" style="width:100%"></div><svg viewBox="0 0 200 110" style="width:46%"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#e2d9c8" stroke-width="16"/><path d="M20 100 A80 80 0 0 1 60 31" fill="none" stroke="#9fd3c4" stroke-width="16"/><path d="M60 31 A80 80 0 0 1 140 31" fill="none" stroke="#1f8a70" stroke-width="16"/><path d="M140 31 A80 80 0 0 1 180 100" fill="none" stroke="#e8704a" stroke-width="16"/><g id="ndl" style="transform-origin:100px 100px;transition:transform .8s cubic-bezier(.3,1.5,.5,1)"><path d="M100 100 L100 30" stroke="#16324a" stroke-width="6" stroke-linecap="round"/></g><circle cx="100" cy="100" r="9" fill="#16324a"/></svg></div>'),
- bind:(r,id)=>{const P=[['🕌 إقامة الصلاة اتقالت وإنت لسه داخل المسجد',1,'«إذا أُقيمت الصلاة فلا تأتوها تَسْعَوْن، وأتوها تمشون <b>وعليكم السكينة</b>».<div class="src">البخاري (908) ومسلم (602)</div>',BG.masjid(),'ys_std'],['🏫 طرقة المدرسة والفصول فيها حصص',1,'مشي هادي… من غير جري ولا خبط في الناس.',BG.hall(),'sl_std'],['👴 ماشي في الشارع مع جدو',0,'امشي على قد خطوته… ده كمان «قصد» واحترام 💚',BG.road(),'gp_walk'],['🚸 بتعدّي الشارع مع صحابك',1,'بُص يمين وشمال، وعدّي بخطوة ثابتة… من غير جري ولا لعب، ولا وقوف في النص.',BG.road(),'ys_std']];
-  const SP=['🐢 بطيء','🙂 معتدل','🏃 سريع'],ANG=[-55,0,55];const a=sv(id);a.k=a.k||0;a.r=a.r||[];
-  const draw=()=>{if(a.k>=P.length){r.querySelector('#pl').innerHTML='كده عرفت تمشي صح في كل مكان 👏';r.querySelector('#pb').innerHTML='';r.querySelector('#pf').innerHTML='<div class="reveal">﴿وَاقْصِدْ فِي مَشْيِكَ﴾ = <mark>المشية اللي تناسب المكان</mark> وفيها هدوء واحترام للناس… مش سرعة واحدة لكل حاجة.</div>';return;}
-   const p=P[a.k];r.querySelector('#pl').innerHTML=`<b>${a.k+1}/${P.length}:</b> ${p[0]}`;r.querySelector('#pst').innerHTML=STAGE(p[3],PZ(p[4],{x:p[4]==='gp_walk'?20:34,h:82}),'','aspect-ratio:16/9');
-   r.querySelector('#pb').innerHTML=SP.map((s,i)=>`<button type="button" class="btn ${i===1?'teal':'ghost'}" data-s="${i}">${s}</button>`).join('');r.querySelector('#pf').innerHTML='';
-   $$('[data-s]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.s;r.querySelector('#ndl').style.transform=`rotate(${ANG[i]}deg)`;
-    if(i===p[1]){SFX.ok();r.querySelector('#pf').innerHTML=`<div class="fb ok">✓ ${p[2]}</div><div class="row"><button class="btn teal" type="button" id="nx">${a.k===P.length-1?'شوف النتيجة 🎉':'المكان اللي بعده ←'}</button></div>`;
-     r.querySelector('#nx').onclick=()=>{a.k++;save();SFX.click();if(a.k>=P.length){win(id);autoNext(9000);}draw();};}
-    else{SFX.no();shake(b);r.querySelector('#pf').innerHTML=`<div class="fb no">${i===2?'سريع أوي هنا… ممكن تضايق حد أو تتخبط.':'بطيء أوي… «القصد» مش تكاسل.'}</div>`;}});};
-  draw();}});
-
-/* 18 volume meter */
-scene({sec:'الوصية 3: صوتك',q:1,tip:'<ol><li>«وطّي صوتك» مش يعني اسكت! يعني على قد الحاجة.</li><li>لكل موقف: حرّك مؤشر الصوت للمستوى الصح، واضغط «قول».</li><li>لاحظوا: في مواقف الصوت العالي مسموح… زي تشجيع الماتش!</li></ol>',
- chk:{i:'مؤشر صوت من «همس» لـ«زعيق» × 5 مواقف',a:'الموجات الصوتية بتكبر وتصغر مع المؤشر، والشخصية بتتغير حسب الصوت',s:'المحاكاة + التطبيق في سياقات (Transfer)',t:'تطبيقي + تقدير المقادير'},
- html:()=>wrap('<span class="tag t">صوتك 🔊</span><h2>الصوت الصح… <mark>على قد الموقف</mark></h2><div class="line" id="vl"></div><input type="range" id="vs" min="0" max="100" value="50" aria-label="مستوى الصوت"><div class="vlbl"><span>🤫 همس</span><span>🙂 هادي</span><span>🗣 واضح</span><span>📢 عالي</span><span>😡 زعيق</span></div><div class="row"><button class="btn" type="button" id="say">🗣 قول</button></div><div id="vf"></div>',
-  '<div style="width:100%;display:flex;flex-direction:column;gap:.3em">'+STAGE(BG.home(),'<div id="vsc"></div><div class="waves" id="wv"><i></i><i></i><i></i><i></i></div>','','aspect-ratio:16/11')+'</div>'),
- bind:(r,id)=>{const P=[['تجاوب على سؤال المدرّس في الفصل',40,70,'واضح… عشان الكل يسمعك، من غير زعيق.',BG.cls(),'ys_advise'],['أخوك أخد الريموت وإنت متضايق',15,45,'حتى وإنت متضايق: <b>هادي</b>. الزعيق مش هيرجّع الريموت 😅',BG.home(),'ys_advise'],['بتقرا قرآن في المسجد وجنبك ناس بتصلي',5,35,'بصوت <b>واطي</b>… عشان ما تشوّشش على اللي بيصلي.',BG.masjid(),'ys_calm'],['فريقك جاب جون في الماتش!',60,95,'هنا الصوت العالي <b>مسموح</b> 🎉… لإنه في مكانه ومن غير أذى.',BG.yard(),'ad_ball'],['بتكلم جدو وهو قاعد جنبك',15,50,'<b>هادي</b> وباحترام… هو جنبك مش في الأوضة التانية.',BG.home(),'sl_explain']];
-  const a=sv(id);a.k=a.k||0;const s=r.querySelector('#vs'),wv=r.querySelector('#wv');
-  const lvl=()=>{const v=+s.value;wv.style.setProperty('--v',v/100);wv.className='waves'+(v>85?' angry':'');};
-  const draw=()=>{if(a.k>=P.length){r.querySelector('#vl').innerHTML='خلّصت الـ5 مواقف 👏';r.querySelector('#say').style.display='none';r.querySelector('#vf').innerHTML='<div class="reveal">﴿وَاغْضُضْ مِن صَوْتِكَ﴾: مش «اسكت»… يعني <mark>ما ترفعش صوتك أكتر من الحاجة</mark>، خصوصًا مع الناس الكبار، ولما تكون متضايق.</div>';return;}
-   const p=P[a.k];r.querySelector('#vl').innerHTML=`<b>${a.k+1}/${P.length}:</b> ${p[0]}`;r.querySelector('#vsc').innerHTML='<svg class="bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">'+p[4]+'</svg>'+PZ(p[5],{x:30,h:82,id:'kid'});r.querySelector('#vf').innerHTML='';};
-  s.oninput=()=>{lvl();};lvl();
-  r.querySelector('#say').onclick=()=>{if(a.k>=P.length)return;const p=P[a.k],v=+s.value;const kid=r.querySelector('#kid');tone(300+v*4,0,.25,'sine',.04+v/900);
-   if(v>=p[1]&&v<=p[2]){SFX.ok();r.querySelector('#vf').innerHTML=`<div class="fb ok">✓ ${p[3]}</div><div class="row"><button class="btn teal" type="button" id="nx">${a.k===P.length-1?'شوف النتيجة 🎉':'الموقف اللي بعده ←'}</button></div>`;
-    r.querySelector('#nx').onclick=()=>{a.k++;save();SFX.click();s.value=50;lvl();if(a.k>=P.length){win(id);autoNext(9000);}draw();};}
-   else{SFX.no();const LOUD={ys_advise:'ys_angry',ys_calm:'ys_angry',ad_ball:'ad_shout'};if(v>p[2]&&kid){if(LOUD[p[5]])swap(kid,LOUD[p[5]]);else shake(kid);}r.querySelector('#vf').innerHTML=`<div class="fb no">${v>p[2]?'عالي زيادة عن اللزوم 🙉 وطّيه شوية.':'واطي أوي… محدش هيسمعك 🤏 علّيه شوية.'}</div>`;}};
-  draw();}});
-
-/* 19 the ugliest sound */
-scene({q:1,tip:'<ol><li>شغّل الأصوات… وخلّي الطلاب يختاروا «أوحش صوت».</li><li>قول: «ربنا شبّه الزعيق من غير داعي بصوت الحمار… عشان نكرهه».</li><li>⚠️ مهم: الآية بتوصف <b>الصوت</b>… مش رخصة نشتم بيها حد «يا حمار»!</li></ol>',
- chk:{i:'3 أزرار أصوات (عصفورة، قطة، حمار) + اختيار',a:'كل صوت بيطلع بموجاته، وصوت الحمار بيهز الشاشة',s:'التعلم متعدد الحواس (الصوت) + التشبيه القرآني',t:'حسّي + استنتاجي + أخلاقي'},
- html:()=>wrap('<span class="tag">اسمع 🎧</span><h2>أنهي صوت… <mark>أوحش؟</mark></h2><p class="p">اسمع التلاتة، واختار:</p><div class="opts" id="sd" style="grid-template-columns:repeat(3,1fr)"></div><div id="sf"></div>',
-  '<div class="stage" id="snd" style="background:linear-gradient(#e7f5f7,#fdf7ea);display:grid;place-items:center"><div id="big" style="font-size:7em;line-height:1">🎧</div><div class="waves" id="wv2" style="--v:.2"><i></i><i></i><i></i><i></i></div></div>'),
- bind:(r,id)=>{const S=[['🐦 عصفورة',()=>{[0,.18,.36].forEach(t=>tone(2600,t,.12,'sine',.08,3400));},.35],['🐱 قطة',()=>{tone(600,0,.6,'sawtooth',.05,420);},.55],['🔊 حمار',()=>{for(let i=0;i<3;i++){tone(780,i*.7,.32,'sawtooth',.11,640);tone(260,i*.7+.34,.36,'sawtooth',.13,200);}},1]];const a=sv(id);a.h=a.h||[];
-  const draw=()=>{r.querySelector('#sd').innerHTML=S.map((s,i)=>`<button type="button" class="opt${a.h.includes(i)?' sel':''}${a.c===2&&i===2?' right':''}" data-s="${i}" style="animation:none;justify-content:center;font-size:1.1em">${s[0]}${a.h.includes(i)?' ✓':''}</button>`).join('');
-   $$('[data-s]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.s;S[i][1]();r.querySelector('#big').textContent=['🐦','🐱','📢'][i];r.querySelector('#wv2').style.setProperty('--v',S[i][2]);if(i===2)shake(r.querySelector('#snd'));
-    if(!a.h.includes(i)){a.h.push(i);save();}
-    if(a.h.length===3&&i===2&&a.c!==2){a.c=2;save();win(id);r.querySelector('#sf').innerHTML='<div class="reveal">﴿إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ﴾: صوت عالي… ومن غير فايدة! واللي بيزعق في الناس من غير داعي <mark>صوته بيشبه أوحش صوت</mark>.<div class="src">السعدي: لو كان في رفع الصوت البليغ فائدة ومصلحة، لما اختص بذلك الحمار.</div></div><div class="fb info">⚠️ الآية بتوصف <b>الصوت</b>… مش رخصة نقول لحد «يا حمار»! ده غلط كمان.</div>';autoNext(12000);}
-    else if(a.h.length<3)toast('اسمع التلاتة الأول ('+a.h.length+' من 3)');draw();});};
-  draw();}});
-
-/* 20 Salma full mark, both sides */
-scene({q:1,tip:'<ol><li>سلمى جابت الدرجة النهائية، ومريم صاحبتها جابت درجة واطية.</li><li>اختار رد فعل سلمى… وشوف إحساس مريم.</li><li>اربطها بحلقة الضحى: ﴿وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ﴾ = تشكر… مش تتفاخر.</li></ol>',
- chk:{i:'3 ردود فعل لسلمى، وكل واحد بيغيّر إحساس مريم',a:'سلمى بتزعق «أنا الأولى!» ومريم بتعيط… أو سلمى بتحمد ربنا بهدوء وبتشجع مريم فتفرح',s:'التعلم بالمواقف + تبنّي وجهات النظر + ربط بحلقة سابقة',t:'تعاطف + اتخاذ قرار'},
- html:()=>wrap(`<span class="tag">موقف في الفصل 📝</span><h2>الدرجة النهائية… <mark>وصاحبتي زعلانة</mark></h2><div class="line">سلمى جابت <b>20 من 20</b> 🎉… ومريم جنبها جابت <b>9</b> وموطية راسها.</div>${mcqHTML({q:'سلمى تعمل إيه؟',opts:['تقوم تزعق بفرحة: «أنا الأولى!! محدش زيي!!»','تقول بهدوء: «الحمد لله» وتهمس لمريم: «تعالي نذاكر سوا المرة الجاية»','تخبّي فرحتها خالص وتزعل إنها جابت حلو']})}`,
-  STAGE(BG.cls(),PZ('sl_grade',{x:4,h:80,id:'sl'})+PZ('my_cry',{x:52,h:78,id:'my'}))),
- bind:(r,id)=>{const sl=r.querySelector('#sl'),my=r.querySelector('#my');
-  const act=i=>{if(i===0){swap(sl,'sl_laugh');swap(my,'my_cry');}else if(i===1){swap(sl,'sl_explain');setTimeout(()=>r.isConnected&&swap(my,'my_calm'),900);}else{swap(sl,'sl_sad');}};
-  $$('[data-o]',r).forEach(b=>b.addEventListener('click',()=>act(+b.dataset.o)));
-  bindMCQ(r,id,{c:1,ok:'برافو! *شكرت ربنا* (﴿وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ﴾)… *وما رفعتش صوتها* على صاحبتها، وكمان ساعدتها 💚',no:['الفرحة حلوة… بس الزعيق والـ«محدش زيي» = تفاخر بيجرح مريم 💔','الفرحة بنعمة ربنا مش غلط! المهم من غير تفاخر.']},()=>act(1));}});
-
-/* 21 rewrite loud sentences */
-scene({q:1,tip:'<ol><li>كل جملة متقالة بزعيق… الطلاب يقترحوا يقولوها إزاي بهدوء.</li><li>اضغط الجملة عشان «توطّيها».</li><li>اطلب من طالبين يمثّلوا الجملة بالطريقتين 🎭</li></ol>',
- chk:{i:'4 جمل «زعيق» بتتقلب لجمل هادية بالضغط',a:'الجملة بتصغر وتهدى… وحرفها بيتغير من أحمر كبير لأخضر هادي',s:'الأمثلة الخاطئة (Erroneous examples) + لعب الأدوار',t:'لغوي + اجتماعي/عاطفي'},
- html:()=>wrap('<span class="tag t">مهارة 🛠</span><h2>قولها <mark>بهدوء</mark></h2><p class="p">اضغط على كل جملة عشان توطّيها:</p><div id="lq" style="display:flex;flex-direction:column;gap:.45em"></div><div id="lqf"></div>',
-  STAGE(BG.home(),PZ('ys_angry',{x:4,h:80,id:'ys'})+PZ('my_std',{x:52,h:78,id:'my'}))),
- bind:(r,id)=>{const Q=[['هاااات الريموت!!!','ممكن الريموت لو سمحت؟ أنا بعدك.'],['انتي مبتفهميش؟!!','خليني أشرحلك تاني بطريقة أسهل.'],['اسكت إنت ما تعرفش حاجة!!','ممكن أكمّل كلامي وبعدين أسمعك؟'],['ماااااامااا فين الشراب بتاعي!!!','(تروح لماما) ماما، لو سمحتي ما شفتيش الشراب بتاعي؟']];const a=sv(id);a.d=a.d||[];
-  const ys=r.querySelector('#ys'),my=r.querySelector('#my');
-  const draw=()=>{r.querySelector('#lq').innerHTML=Q.map((q,i)=>`<button type="button" class="loud${a.d.includes(i)?' calm':''}" data-q="${i}">${a.d.includes(i)?'🙂 '+q[1]:'😡 '+q[0]}</button>`).join('');
-   $$('[data-q]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(a.d.includes(i))return;a.d.push(i);save();SFX.soft();swap(ys,'ys_advise');swap(my,a.d.length===Q.length?'my_calm':'my_std');
-    if(a.d.length===Q.length&&!ST.done[id]){win(id);r.querySelector('#lqf').innerHTML='<div class="reveal">نفس الطلب… بس <mark>الصوت الهادي</mark> بيخلّي الناس تسمعك وتحبك. والزعيق بيخلّيهم يقفلوا ودانهم.</div>';autoNext(10000);}draw();});};
-  draw();}});
-
-/* 22 mirror self-check */
-scene({sec:'المراية',tip:'<ol><li>ده سؤال بينك وبين نفسك… مش هنعرض الإجابات.</li><li>الطلاب يحركوا المؤشرات في دماغهم أو على ورقة.</li><li>قول: «مفيش حد كامل… المهم نعرف نشتغل على إيه».</li></ol>',
- chk:{i:'3 مؤشرات تقييم ذاتي (وشي، مشيتي، صوتي)',a:'المراية بتنوّر أكتر كل ما الإجابات تكون أصدق',s:'التأمل الذاتي (Self-reflection) + التقييم الذاتي',t:'تأملي + محاسبة النفس'},
- html:()=>wrap('<span class="tag">المراية 🪞</span><h2>بيني وبين <mark>نفسي</mark></h2><p class="p">بصراحة… الأسبوع ده كنت إزاي؟</p><div id="mr"></div><div id="mf"></div><div class="row"><button class="btn" type="button" id="mk">شوف المراية بتقول إيه</button></div>',
-  '<div class="mirror2"><div class="glass" id="gl"><span id="gm">🪞</span></div></div>'),
- bind:(r,id)=>{const Q=[['😊 وشّي مع الناس','مكشّر','بشوش'],['🚶 مشيتي','متنفخ / متهور','هادية ومتواضعة'],['🗣 صوتي في البيت','بزعق كتير','هادي']];const a=sv(id);a.v=a.v||[50,50,50];
-  r.querySelector('#mr').innerHTML=Q.map((q,i)=>`<div class="mrow"><b>${q[0]}</b><div class="row" style="flex-wrap:nowrap;gap:.4em"><small>${q[1]}</small><input type="range" min="0" max="100" value="${a.v[i]}" data-m="${i}" aria-label="${q[0]}"><small>${q[2]}</small></div></div>`).join('');
-  $$('[data-m]',r).forEach(s=>s.oninput=()=>{a.v[+s.dataset.m]=+s.value;save();SFX.tick();r.querySelector('#gl').style.setProperty('--g',(a.v.reduce((x,y)=>x+y,0)/300).toFixed(2));});
-  r.querySelector('#gl').style.setProperty('--g',(a.v.reduce((x,y)=>x+y,0)/300).toFixed(2));
-  r.querySelector('#mk').onclick=()=>{const low=a.v.indexOf(Math.min(...a.v));SFX.soft();win(id);r.querySelector('#gm').textContent='✨';
-   r.querySelector('#mf').innerHTML=`<div class="reveal">أكتر حاجة محتاج تشتغل عليها الأسبوع ده: <mark>${Q[low][0]}</mark>. اختار موقف واحد بس وجرّب فيه 💪. وافتكر: التواضع رحلة… مش امتحان مرة واحدة.</div>`;};}});
-
-/* 23 summary: full map of Luqman */
-scene({sec:'خريطة الوصايا',tip:'<ol><li>«خلّصنا وصايا لقمان كلها!» اضغط على كل جوهرة… والطلاب يقولوا الوصية قبل ما تتقلب.</li><li>دي مراجعة لكل الحلقات (12 لـ19).</li></ol>',
- chk:{i:'9 جواهر على خريطة: كل جوهرة بتتقلب وتكشف وصية',a:'الطريق بينوّر جوهرة جوهرة لحد الكنز',s:'التلخيص البصري (Visual summary) + الاسترجاع التراكمي',t:'تذكّر + تنظيم'},
- html:()=>wrap('<span class="tag g">كنز لقمان 💎</span><h2>خريطة <mark>وصايا لقمان</mark> كلها</h2><p class="p">اضغط على الجواهر بالترتيب… وقول الوصية قبل ما تتفتح:</p><div class="wchips" id="gl2"></div><div id="mx"></div>',
-  '<div class="stage" style="background:linear-gradient(#fff7e6,#f6e7c8)"><svg viewBox="0 0 400 300" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="32,258 88,216 56,156 128,120 192,168 248,126 216,66 296,54 360,30" stroke="#c9a87a" stroke-width="6" fill="none" stroke-dasharray="10 9" stroke-linejoin="round"/></svg><div id="gms"></div></div>'),
- bind:(r,id)=>{const G=[['اشكر لله','12'],['لا تشرك بالله','13'],['بِرّ الوالدين','14–15'],['ربنا شايف حبة الخردل','16'],['أقم الصلاة','17'],['أمر بالمعروف وانهَ عن المنكر','17'],['اصبر','17'],['لا تتكبر بوشّك ولا مشيتك','18'],['امشي معتدل ووطّي صوتك','19']];
-  const pos=[[8,86],[22,72],[14,52],[32,40],[48,56],[62,42],[54,22],[74,18],[90,10]],col=['#f4b942','#1f8a70','#e8704a','#2f8f68','#1f8a70','#e8704a','#f2b134','#8a5cc2','#c9531f'];const a=sv(id);a.n=a.n||0;
-  const draw=()=>{r.querySelector('#gms').innerHTML=G.map((g,i)=>`<button type="button" class="mgem${i<a.n?' on':''}${i===a.n?' nxt':''}" data-g="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--c:${col[i]}"><i>${i+1}</i></button>`).join('');
-   r.querySelector('#gl2').innerHTML=G.slice(0,a.n).map((g,i)=>`<span class="wchip" style="--c:${col[i]}"><b>${i+1}</b> ${g[0]} <small>(${g[1]})</small></span>`).join('');
-   $$('[data-g]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.g;if(i!==a.n){if(i>a.n){SFX.no();shake(b);toast('بالترتيب… الجوهرة رقم '+(a.n+1));}return;}a.n++;save();SFX.gem();confetti(10,b.getBoundingClientRect().left,b.getBoundingClientRect().top);
-    if(a.n===G.length){win(id);SFX.fanfare();r.querySelector('#mx').innerHTML='<div class="reveal">9 جواهر من أب حكيم لابنه 💎. لقمان بدأ بـ<mark>ربنا</mark> (التوحيد والشكر)… وبعدين <mark>الأهل</mark>… وبعدين <mark>الصلاة</mark>… وختم بـ<mark>أخلاقك مع الناس</mark>.</div>';autoNext(11000);}draw();});};
-  draw();}});
-
-/* 24 order the ayat */
-scene({q:1,tip:'<ol><li>اقرا الآيتين مرتين، والطلاب يرددوا.</li><li>رتّب الجمل بالضغط… وبعدين حاولوا تقولوها من غير ما تبصوا.</li></ol>',
- chk:{i:'ترتيب 6 جمل من الآيتين بالضغط',a:'الجملة بتطير للسطر، والغلط بيتهز… ويوسف بيرفع إيده لما يخلّص',s:'الحفظ بالتجزئة (Chunking) + الاسترجاع',t:'ذاكرة + تسلسل'},
- html:()=>wrap('<span class="tag">احفظ الآيتين 🌟</span><h2>رتّب <mark>الآيتين 18 و19</mark></h2><p class="p">اضغط على الجمل بالترتيب الصح:</p><div class="vpool" id="vp"></div><div class="row"><button class="btn ghost" type="button" id="vr">ابدأ من الأول</button></div>','<div style="width:100%;display:flex;flex-direction:column;gap:.4em">'+STAGE(BG.yard(),PZ('ys_std',{x:36,h:84,id:'kid'}),'','aspect-ratio:16/9')+'<div class="seq" id="vs" style="flex-direction:column;align-items:stretch;min-height:5em;font-size:.8em"></div></div>'),
- bind:(r,id)=>{const V=['وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ','وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا','إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ','وَاقْصِدْ فِي مَشْيِكَ','وَاغْضُضْ مِن صَوْتِكَ','إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ'];const a=sv(id);a.n=a.n||0;let ord=shuffle(V.map((x,i)=>i));
-  const draw=()=>{r.querySelector('#vs').innerHTML=a.n?V.slice(0,a.n).map((v,i)=>`<span style="text-align:center;font-family:var(--font-quran)"><b style="font-family:var(--font-display);font-size:.6em;background:#fff;color:var(--teal-d);border-radius:50%;padding:0 .45em;margin-inline-end:.4em">${i+1}</b>${v}</span>`).join(''):'<p class="hint" style="text-align:center">الآيتين هيترتبوا هنا…</p>';
+/* 15 retrieval + order */
+scene({sec:'نراجع',q:1,tip:'<ol><li>كل كلمة: طالب يقول معناها <b>بكلامه</b> قبل ما تقلب الكارت.</li><li>بعدين رتّبوا الآيتين.</li><li>اضغط على اسم الطالب اللي شرح صح (نقطة فهم).</li></ol>',
+ chk:{i:'4 كروت معاني بتتقلب + ترتيب 6 أجزاء من الآيتين',a:'الكروت بتتقلب، والأجزاء بتطير لمكانها في السطر',s:'تحدّي الاسترجاع + التجزئة للحفظ',t:'تذكّر + تسلسل'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag">قول بكلامك 🗣</span><div class="row" style="align-items:flex-start;gap:1.2em;flex-wrap:nowrap"><div style="flex:1">${flipCards([{w:'تُصَعِّرْ خَدَّكَ',m:'تلوي وشّك عن الناس *تكبّرًا*'},{w:'مَرَحًا',m:'*متنفخ* ومعجب بنفسك'},{w:'وَاقْصِدْ فِي مَشْيِكَ',m:'امشي *معتدل* بهدوء'},{w:'وَاغْضُضْ مِن صَوْتِكَ',m:'ما تعلّيش صوتك *أكتر من الحاجة*'}])}</div><div style="flex:1.2"><h3 style="margin:.1em 0">رتّب الآيتين:</h3><div class="seq" id="vs" style="flex-direction:column;align-items:stretch;min-height:5em;font-size:.78em"></div><div class="vpool" id="vp"></div></div></div></div></section>`,
+ bind:(r,id)=>{bindFlips(r,id,4,()=>{});const V=['وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ','وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا','إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ','وَاقْصِدْ فِي مَشْيِكَ','وَاغْضُضْ مِن صَوْتِكَ','إِنَّ أَنكَرَ الْأَصْوَاتِ لَصَوْتُ الْحَمِيرِ'];const a=sv(id);a.n=a.n||0;let ord=shuffle(V.map((x,i)=>i));
+  const draw=()=>{r.querySelector('#vs').innerHTML=a.n?V.slice(0,a.n).map(v=>`<span style="text-align:center;font-family:var(--font-quran)">${v}</span>`).join(''):'<p class="hint" style="text-align:center">هنا…</p>';
    r.querySelector('#vp').innerHTML=ord.filter(i=>i>=a.n).map(i=>`<button type="button" data-v="${i}" style="font-family:var(--font-quran)">${V[i]}</button>`).join('');
-   $$('[data-v]',r).forEach(b=>b.onclick=()=>{if(+b.dataset.v===a.n){a.n++;save();SFX.ok();draw();if(a.n===V.length){win(id);SFX.fanfare();swap(r.querySelector('#kid'),'ys_thumb');autoNext(7000);toast('🏆 رتّبت الآيتين!');}}else{SFX.no();shake(b);}});};
-  r.querySelector('#vr').onclick=()=>{a.n=0;save();ord=shuffle(ord);draw();};draw();}});
+   $$('[data-v]',r).forEach(b=>b.onclick=()=>{if(+b.dataset.v===a.n){a.n++;save();SFX.ok();if(a.n===V.length){win(id);SFX.fanfare();}draw();}else{SFX.no();shake(b);}});};draw();}});
 
-/* 25 true / false */
-scene({q:1,tip:'<ol><li>اسحب الكارت يمين (صح) أو شمال (غلط)… أو اضغط الزرار.</li><li>بعد كل كارت: «ليه؟»</li></ol>',
- chk:{i:'5 كروت صح/غلط بالسحب',a:'الكارت بيطير يمين أو شمال، والغلط بيتهز',s:'التقويم التكويني السريع (True/False)',t:'نقدي + تصحيح المفاهيم'},
- html:()=>wrap('<span class="tag t">صح ولا غلط؟ ⚡</span><h2>اسحب <mark>الكارت!</mark></h2><div class="dots" id="dts"></div><div id="tfz"></div>',STAGE(BG.cls(),PZ('sl_think',{x:34,h:82}))),
- bind:(r,id)=>{tfGame(r,id,[['«واغضض من صوتك» يعني ما تتكلمش خالص',0,'لأ… يعني *على قد الحاجة*، من غير زعيق.'],['لبس الهدوم الحلوة النضيفة مش كبر',1,'صح: «*إن الله جميل يحب الجمال*».'],['المشي على مهلك أوي وإنت بتجرّ رجلك هو «القصد»',0,'لأ… القصد *معتدل*: لا متكاسل ولا متهور.'],['المتواضع ربنا بيرفعه',1,'صح: «*وما تواضع أحد لله إلا رفعه الله*».'],['عادي أقول لصاحبي «يا حمار» لأن الآية فيها الحمار',0,'لأ! الآية بتوصف *الصوت*… والشتيمة غلط.']],'برافو! 💎 كده إنت فاهم الفرق بين <mark>الثقة والكبر</mark>، و<mark>الهدوء والسكوت</mark>.');}});
+/* 16 back to prediction + exit ticket */
+scene({sec:'وماذا بعد؟',q:1,tip:'<ol><li>ارجعوا لتوقعاتكم في أول الحلقة… كانت إيه؟</li><li>سؤال الخروج: موقف جديد. كل طالب يختار <b>لوحده</b> (رقم في الشات) قبل ما تكشف.</li></ol>',
+ chk:{i:'عرض توقعات الفصل + سؤال خروج تشخيصي',a:'صورة آدم ويوسف ماشيين مع بعض الصبح',s:'الرجوع للتوقع + تذكرة الخروج (Exit ticket)',t:'تقييم + نقل'},
+ html:()=>wrap(`<span class="tag">رجعنا للتوقعات 🔓</span><div id="pv"></div>${mcqHTML({q:'سؤال الخروج: المدرّس صحّح لك غلطة قدام الفصل… أنهي رد فيه كِبر؟',opts:['«شكرًا يا أستاذ… فهمت دلوقتي»','«لأ أنا صح… حضرتك اللي مش واخد بالك»','«ممكن حضرتك تشرحها تاني؟»']})}`,
+  PH('together',{cap:'تاني يوم الصبح… 🌅'})),
+ bind:(r,id)=>{const p=ST.pred;const L=['هيتنفخ','هيتعالى شوية','هيفضل متواضع'];r.querySelector('#pv').innerHTML=p?`<div class="line">توقعاتكم: ${p.map((c,i)=>`<b>${L[i]}</b> (${c})`).join(' · ')}<br>والحكاية قالت: <b>النعمة ما بتغيّرش حد… هو اللي بيختار</b> يمشي بيها إزاي.</div>`:'<div class="line">الحكاية قالت: <b>النعمة ما بتغيّرش حد… هو اللي بيختار</b> يمشي بيها إزاي.</div>';
+  bindMCQ(r,id,{c:1,ok:'بالظبط: رفض التصحيح وهو صح = *بطر الحق*… ده الكِبر.',no:['ده شكر وقبول للحق = تواضع 💚',null,'ده سؤال وتعلّم = تواضع وثقة مع بعض 💚']});}});
 
-/* 26 quiz */
-scene({sec:'المسابقة',q:1,tip:'<ol><li>كل سؤال له 20 ثانية ⏱</li><li>استخدم «🎲 مين يجاوب؟» واضغط على اسم الطالب لما يجاوب صح.</li></ol>',
- chk:{i:'8 أسئلة بمؤقت 20 ثانية',a:'سلمى بتفكر وبتفرح أو بتزعل حسب الإجابة، والمؤقت بيلف',s:'التقويم الختامي + التنافس الإيجابي',t:'تذكّر + فهم + تطبيق'},
- html:()=>wrap('<span class="tag">مسابقة الجواهر الكبرى 🏆</span><div id="qz"></div>',STAGE(BG.cls(),PZ('sl_think',{x:34,h:82,id:'kid'}))),
- bind:(r,id)=>{const Q=[['«تُصَعِّرْ خَدَّكَ» معناها:',['تلوي وشك عن الناس تكبّرًا','تنام على خدك','تضحك بصوت عالي'],0],['«الصَّعَر» في الأصل مرض بيصيب:',['رجل الحصان','رقبة الجمل','جناح الطير'],1],['«مَرَحًا» معناها:',['بفرحة وضحك','متنفخ ومعجب بنفسه','بسرعة'],1],['الفرق بين المختال والفخور:',['مفيش فرق','المختال جوه قلبه، والفخور على لسانه','الفخور جوه قلبه، والمختال على لسانه'],1],['«الكِبر بطر الحق وغمط الناس» يعني:',['رفض الحق واحتقار الناس','لبس الهدوم الحلوة','الثقة بالنفس'],0],['«واقصد في مشيك» يعني:',['امشي بسرعة','امشي ببطء شديد','امشي معتدل بهدوء'],2],['إمتى الصوت العالي مسموح؟',['لما أتخانق مع أخويا','لما أشجّع فريقي في الماتش','لما أكلم جدو وهو جنبي'],1],['«وما تواضع أحد لله إلا…»',['رفعه الله','تعب','نسيه الناس'],0]];
-  const a=sv(id);a.i=a.i||0;a.r=a.r||[];let TM=null;const stop=()=>{clearInterval(TM);TM=null;};
-  function draw(){stop();const z=r.querySelector('#qz');
-   if(a.i>=Q.length){const ok=a.r.filter(Boolean).length,st=ok>=7?3:ok>=5?2:ok>=3?1:0;
-     z.innerHTML=`<h2 style="text-align:center">خلّصت المسابقة! 🎉</h2><div style="text-align:center"><div style="font-size:3em;color:var(--gold)">${'★'.repeat(st)}<span style="opacity:.3">${'★'.repeat(3-st)}</span></div><div class="p">جاوبت صح على ${ok} من ${Q.length}</div></div><div class="row" style="justify-content:center"><button class="btn" type="button" id="qa">العب تاني</button></div>`;
-     z.querySelector('#qa').onclick=()=>{a.i=0;a.r=[];a.p=null;save();draw();};if(ok>=6){SFX.fanfare();confetti(60);}swap(r.querySelector('#kid'),ok>=5?'sl_happy':'sl_think');return;}
-   const q=Q[a.i],ans=a.p!=null;{const kd=r.querySelector('#kid');const want=!ans?'sl_think':a.p===q[2]?'sl_happy':'sl_sad';if(kd&&!kd.src.includes(want))swap(kd,want,{x:34,h:82});}
-   z.innerHTML=`<div class="row" style="justify-content:space-between"><h2>سؤال ${a.i+1} <span class="hint">من ${Q.length}</span></h2><div style="position:relative;width:4em;height:4em"><svg viewBox="0 0 100 100" style="transform:rotate(-90deg);width:100%;height:100%"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--line)" stroke-width="9"/><circle id="qr" cx="50" cy="50" r="42" fill="none" stroke="#f37045" stroke-width="9" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="0" style="transition:stroke-dashoffset 1s linear"/></svg><b id="qv" style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:1.2em">${ans?'✓':20}</b></div></div>
-    <div class="ask">${q[0]}</div><div class="opts one">${q[1].map((o,i)=>`<button type="button" class="opt${ans?(i===q[2]?' right':i===a.p?' wrong':''):''}" data-q="${i}" style="animation-delay:${i*.08}s"><span class="k">${LET[i]}</span><span>${o}</span></button>`).join('')}</div><div id="qf"></div>`;
-   if(ans){z.querySelector('#qf').innerHTML=`<div class="fb ${a.p===q[2]?'ok':'no'}">${a.p===q[2]?'صح! 👏 ':(a.p===-1?'⏰ الوقت خلص! ':'لأ… ')}الإجابة: ${q[1][q[2]]}</div><div class="row" style="margin-top:.5em"><button class="btn" type="button" id="qn">${a.i+1<Q.length?'السؤال اللي بعده ←':'شوف النتيجة 🏆'}</button></div>`;
-     z.querySelector('#qn').onclick=()=>{a.i++;a.p=null;save();SFX.click();draw();};return;}
-   let left=20;TM=setInterval(()=>{left--;const v=z.querySelector('#qv'),c=z.querySelector('#qr');if(!v){stop();return;}v.textContent=left;c.style.strokeDashoffset=264*(1-left/20);if(left<=5)SFX.tick();if(left<=0){stop();SFX.alarm();a.p=-1;a.r[a.i]=false;save();draw();}},1000);
-   $$('[data-q]',z).forEach(b=>b.onclick=()=>{const i=+b.dataset.q;a.p=i;a.r[a.i]=(i===q[2]);save();if(i===q[2]){SFX.ok();win(id+'-'+a.i);}else SFX.no();draw();});}
-  draw();return stop;}});
-
-/* 27 mission: mirror week */
-scene({sec:'التطبيق العملي',reset:'days',tip:'<ol><li>اشرح التحدي: كل يوم مهمة صغيرة… ولما الطالب يعملها يعلّم عليها، والمراية تنوّر.</li><li>اطلب منهم يفتحوا الصفحة دي في البيت كل يوم.</li><li>في الحلقة الجاية: كل واحد يحكي موقف واحد بس.</li></ol>',
- chk:{i:'7 أيام بتتعلّم + مراية بتنوّر',a:'كل يوم المراية بتلمع أكتر، ولما الأسبوع يكمل بتطلع نجوم',s:'التطبيق الموزّع على أسبوع (Spaced practice)',t:'تطبيقي + محاسبة ذاتية'},
- html:()=>wrap('<span class="tag g">التطبيق العملي</span><h2>أسبوع <mark>المراية</mark> 🪞</h2><p class="p">كل يوم مهمة صغيرة… اضغط على اليوم لما تعملها:</p><div class="days two" id="dy"></div>','<div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:.3em"><div class="mirror2 big"><div class="glass" id="gl"><span id="gm">🪞</span></div></div><div class="counter" id="mn" dir="ltr">0 / 7</div></div>'),
- bind:(r,id)=>{const D=[['ابتسم في وش 5 ناس','وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ'],['سلّم على حد مش من صحابك','وَلَا تُصَعِّرْ خَدَّكَ'],['اتكلم بهدوء وإنت متضايق','وَاغْضُضْ مِن صَوْتِكَ'],['ساعد في البيت من غير ما حد يطلب','وما تواضع أحد لله إلا رفعه'],['امشي للصلاة بسكينة','وَاقْصِدْ فِي مَشْيِكَ'],['اعترف بغلطة: «عندك حق»','الكبر بطر الحق'],['اسمع حد للآخر من غير مقاطعة','وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا']];
-  ST.days=ST.days||[];const tog=i=>{ST.days[i]=!ST.days[i];save();if(ST.days[i]){SFX.gem();confetti(10);}if(ST.days.filter(Boolean).length===7){win(id);SFX.fanfare();}draw();};
-  function draw(){const n=ST.days.filter(Boolean).length;
-   r.querySelector('#dy').innerHTML=D.map((d,i)=>`<button type="button" class="day${ST.days[i]?' on':''}" data-d="${i}"><span class="d">${ST.days[i]?'✓':i+1}</span><span>${d[0]}<small>﴿${d[1]}﴾</small></span></button>`).join('');
-   r.querySelector('#gl').style.setProperty('--g',(n/7).toFixed(2));r.querySelector('#gm').textContent=n===7?'🌟':'🪞';r.querySelector('#mn').textContent=n+' / 7';
-   $$('[data-d]',r).forEach(b=>b.onclick=()=>tog(+b.dataset.d));}
-  draw();}});
-
-/* 28 commitment card */
-scene({tip:'<ol><li>كل طالب يكتب وعد واحد بس: هعمل إيه + مع مين + إمتى.</li><li>اختار أمثلة من الطلاب واقراها بصوت عالي (بإذنهم).</li></ol>',
- chk:{i:'كارت وعد: 3 خانات + ختم',a:'الكارت بيتملي بالكلام اللي بتكتبه وبيتختم بختم «وعد بطل»',s:'التعهّد (Commitment) + نية التطبيق (Implementation intention)',t:'تخطيطي + تأملي'},
- html:()=>wrap('<span class="tag g">وعدي 🤝</span><h2>هعمل إيه <mark>الأسبوع ده؟</mark></h2><div class="vrow"><label for="w1">هعمل إيه؟</label><input id="w1" type="text" maxlength="60" placeholder="مثلًا: هسلّم على الولد الجديد"></div><div class="vrow"><label for="w2">مع مين؟</label><input id="w2" type="text" maxlength="40" placeholder="مثلًا: زميلي في الفصل"></div><div class="vrow"><label for="w3">إمتى؟</label><input id="w3" type="text" maxlength="40" placeholder="مثلًا: بكرة في الفسحة"></div><div class="row"><button class="btn" type="button" id="seal">اختم الوعد ✅</button></div>',
-  '<div class="pledge" id="pc"><h4>وعد بطل 💎</h4><p><b>هعمل:</b> <span id="p1">…</span></p><p><b>مع:</b> <span id="p2">…</span></p><p><b>إمتى:</b> <span id="p3">…</span></p><p class="aya">﴿وَاقْصِدْ فِي مَشْيِكَ وَاغْضُضْ مِن صَوْتِكَ﴾</p><div class="stamp" id="st">✓ مختوم</div></div>'),
- bind:(r,id)=>{ST.writes[id]=ST.writes[id]||{};const W=ST.writes[id];['w1','w2','w3'].forEach((k,i)=>{const el=r.querySelector('#'+k);el.value=W[k]||'';const out=r.querySelector('#p'+(i+1));const up=()=>{W[k]=el.value;save();out.textContent=el.value||'…';};el.oninput=up;up();});
-  if(W.sealed)r.querySelector('#st').classList.add('on');
-  r.querySelector('#seal').onclick=()=>{if(!(W.w1||'').trim()){toast('اكتب هتعمل إيه الأول ✍️');r.querySelector('#w1').focus();return;}W.sealed=1;save();r.querySelector('#st').classList.add('on');SFX.thud();win(id);confetti(30);};}});
-
-/* 29 winner */
-scene({sec:'الختام',tip:'<ol><li>الطلاب يطبّلوا على الترابيزة مع الطبلة 🥁</li><li>صفّقوا للفائز… واطلب منه يقول وصية من وصايا لقمان.</li></ol>',
- html:()=>'<section class="scene solo enter"><div class="txt sheet y" id="endx"></div></section>',
- bind:r=>{const x=r.querySelector('#endx');const list=students().slice().sort((a,b)=>b.p-a.p);
-  const crown=svg('0 0 120 90','<path d="M10 80 L18 25 L42 50 L60 10 L78 50 L102 25 L110 80Z" fill="url(#gGold)" stroke="#e08a2e" stroke-width="4" stroke-linejoin="round"/><circle cx="18" cy="22" r="7" fill="#e8704a"/><circle cx="60" cy="8" r="8" fill="#f2b134"/><circle cx="102" cy="22" r="7" fill="#2f8f68"/>');
-  const btns='<div class="row" style="justify-content:center;margin-top:.6em"><button class="btn" type="button" id="again">كمّل ← دعاء الختام 🤲</button><button class="btn ghost" type="button" id="reset">حلقة جديدة (امسح كل حاجة)</button></div>';
-  const bindB=()=>{x.querySelector('#again').onclick=()=>go(ST.i+1);x.querySelector('#reset').onclick=()=>{panel('<h3>تمسح كل حاجة؟</h3><p class="p">هتتمسح النقط والإجابات والطلاب من الجهاز ده.</p><div class="row"><button class="btn" type="button" id="y">أيوه، امسح</button><button class="btn ghost" type="button" id="n">لأ</button></div>','reset');
-    $('#y').onclick=()=>{const m=ST.mute;ST=fresh();ST.mute=m;save();closeP();renderTop();go(0);};$('#n').onclick=closeP;};};
-  if(list.length&&list[0].p>0){const top=list.slice(0,3),hs=[12,9,7],cl=['#f4b942','#c9d6df','#e8a87c'];const ties=list.filter(s=>s.p===list[0].p);
-   x.innerHTML='<div class="win"><div class="suspense">🥁 والفائز هو…</div></div>';SFX.drum(28);lamp(.5);
-   setTimeout(()=>{if(!x.isConnected)return;lamp(0);SFX.fanfare();fireworks(6);confetti(120);
-    x.innerHTML=`<div class="win"><div class="crown">${crown}</div><div class="nm">${ties.map(s=>esc(s.n)).join(' و ')}</div><div class="p">بطل${ties.length>1?'ين':''} حلقة وصايا لقمان 💎 بـ ${list[0].p} نقطة</div></div>
-     <div class="podium">${[1,0,2].map(k=>{const s=top[k];if(!s)return '';return `<div class="pod"><span>${esc(s.n)}</span><div class="blk2" style="height:${hs[k]}em;background:${cl[k]}">${k+1}<small style="font-size:.55em">${s.p} 💎</small></div></div>`;}).join('')}</div>
-     ${list.length>3?'<div class="row" style="justify-content:center">'+list.slice(3).map(s=>`<span class="st">${esc(s.n)} <b>${s.p}</b></span>`).join('')+'</div>':''}${btns}`;bindB();},3200);}
-  else{x.innerHTML=`<div class="win"><div class="crown">${crown}</div><div class="p">لسه محدش أخد نقط… اضغط على اسم أو رقم الطالب اللي يجاوب صح في الشريط اللي تحت عشان نعرف الفائز 🏆</div></div>${btns}`;bindB();}}});
-
-/* 30 dua */
-scene({tip:'<ol><li>اقرا الحديث، والطلاب يرددوا الدعاء.</li><li>قول: «كده خلّصنا وصايا لقمان كلها 💎… افتكروا: وشّك ومشيتك وصوتك رسالة لكل اللي حواليك».</li></ol>',
- html:()=>wrap('<span class="tag">دعاء ختام المجلس 🤲</span><p class="p">قال رسول الله ﷺ: «مَن جلس في مجلسٍ فكثُر فيه لَغَطُه، فقال قبل أن يقوم من مجلسه ذلك:</p><div class="ayah">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div><div class="ask">إلا غُفر له ما كان في مجلسه ذلك»</div><div class="src" style="text-align:center">الترمذي (3433)</div><div class="reveal">خلّصنا <mark>وصايا لقمان</mark> كلها 💎… ربنا يجعلنا من المتواضعين اللي وشهم بشوش ومشيتهم هادية وصوتهم طيب.</div><div class="row"><button class="btn ghost" type="button" id="so">↺ ابدأ الحلقة من الأول</button></div>',
-  STAGE(BG.masjid(),PZ('gp_pray',{x:6,h:84})+PZ('ys_dua',{x:44,h:74})+PZ('my_calm',{x:68,h:72}))),
- bind:r=>{r.querySelector('#so').onclick=()=>{panel('<h3>تبدأ الحلقة من الأول؟</h3><p class="p">هتتمسح كل الإجابات والنقط والطلاب، وكل الصفحات هترجع زي البداية.</p><div class="row"><button class="btn" type="button" id="y">أيوه، ابدأ من الأول</button><button class="btn ghost" type="button" id="n">لأ</button></div>','reset');$('#y').onclick=()=>{const m=ST.mute;ST=fresh();ST.mute=m;save();closeP();renderTop();go(0);SFX.whoosh();};$('#n').onclick=closeP;};}});
+/* 17 private plan + dua + winner */
+scene({sec:'الختام',tip:'<ol><li>كل واحد يختار خطة <b>لنفسه</b> (مش لازم يقولها). مفيش نقاط هنا.</li><li>الدعاء… وبعدين «🏆 أبطال الفهم» لو عايز.</li></ol>',
+ chk:{i:'خطة: إشارة ← فعل ← بديل + الدعاء + أبطال الفهم (اختياري)',a:'الكارت بيتملي بالاختيارات، والدعاء في الآخر',s:'نية التطبيق (Implementation intention)',t:'تخطيطي + تأملي'},
+ html:()=>wrap('<span class="tag g">وماذا بعد؟ 🤍</span><h2>خطتي <mark>الأسبوع ده</mark></h2><div id="pl"></div><div class="plan" id="pc"></div><div class="ayah" style="font-size:1em;margin-top:.5em">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div><div class="src" style="text-align:center">دعاء كفارة المجلس — الترمذي (3433)</div><div class="row"><button class="btn ghost" type="button" id="wn">🏆 أبطال الفهم</button><button class="btn ghost" type="button" id="so">↺ من الأول</button></div><div id="wnx"></div>',
+  PH('cast',{cap:'خلّصنا وصايا لقمان 💎'})),
+ bind:(r,id)=>{const P=[['لما…',['أكسب أو أنجح في حاجة','حد يصحّح لي غلطة','أتضايق من أخويا أو أختي']],['هعمل…',['أبص للي قدامي وأبتسم','أقول «عندك حق» من غير عِند','أوطّي صوتي وأتكلم بهدوء']],['ولو نسيت…',['أرجع أعتذر','أسلّم عليه تاني الصبح','أفتكر ﴿وَاغْضُضْ مِن صَوْتِكَ﴾']]];ST.writes[id]=ST.writes[id]||{};const W=ST.writes[id];
+  const draw=()=>{r.querySelector('#pl').innerHTML=P.map((p,k)=>`<div class="brow"><b>${p[0]}</b>${p[1].map((o,i)=>`<button type="button" class="pk${W['k'+k]===i?' on':''}" data-k="${k}" data-i="${i}">${o}</button>`).join('')}</div>`).join('');
+   r.querySelector('#pc').innerHTML=P.map((p,k)=>`<p><b>${p[0]}</b> ${W['k'+k]!=null?p[1][W['k'+k]]:'…'}</p>`).join('');
+   $$('[data-k]',r).forEach(b=>b.onclick=()=>{W['k'+b.dataset.k]=+b.dataset.i;save();SFX.soft();draw();});};draw();
+  r.querySelector('#wn').onclick=()=>{const list=students().slice().sort((a,b)=>b.p-a.p).filter(s=>s.p>0).slice(0,3);r.querySelector('#wnx').innerHTML=list.length?`<div class="reveal">🏆 أبطال الفهم: ${list.map(s=>`<b>${esc(s.n)}</b> (${s.p})`).join(' · ')}</div>`:'<div class="fb info">مفيش نقاط متسجلة… كلكم أبطال 💚</div>';if(list.length){SFX.fanfare();confetti(60);}};
+  r.querySelector('#so').onclick=()=>{panel('<h3>تبدأ الحلقة من الأول؟</h3><p class="p">هتتمسح الإجابات والنقط من الجهاز ده.</p><div class="row"><button class="btn" type="button" id="y">أيوه</button><button class="btn ghost" type="button" id="n">لأ</button></div>','reset');$('#y').onclick=()=>{const m=ST.mute;ST=fresh();ST.mute=m;save();closeP();renderTop();go(0);};$('#n').onclick=closeP;};}});
 
 
 
 /* ============ navigation ============ */
-const GEMS=[{at:SC.findIndex(s=>s.sec&&s.sec.includes('وشّك')),c:'#1f8a70',l:'وشّك'},{at:SC.findIndex(s=>s.sec&&s.sec.includes('مشيتك')),c:'#e8704a',l:'مشيتك'},{at:SC.findIndex(s=>s.sec&&s.sec.includes('صوتك')),c:'#f2b134',l:'صوتك'}];
+const GEMS=[{at:SC.findIndex(s=>s.sec&&s.sec.includes('وشّك')),c:'#1f8a70',l:'وشّك'},{at:SC.findIndex(s=>s.sec&&s.sec==='الوصية: مشيتك'),c:'#e8704a',l:'مشيتك'},{at:SC.findIndex(s=>s.sec&&s.sec.includes('وصوتك')),c:'#f2b134',l:'صوتك'}];
 $('#gems').innerHTML=GEMS.map((g,k)=>`<div class="gem" id="gm${k}" style="--c:${g.c};right:${g.at/(SC.length-1)*100}%"><i>${k+1}</i><span class="gl">${g.l}</span></div>`).join('');
 let cleanup=null,fitRaf=0;
 const mobile=matchMedia('(max-width:820px)');
