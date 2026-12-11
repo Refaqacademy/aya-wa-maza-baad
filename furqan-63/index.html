@@ -699,6 +699,8 @@ input[type=range]{width:100%;accent-color:var(--teal-d);height:1.6em}
 .recdot{position:absolute;top:.6em;inset-inline-start:.7em;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:.85rem;padding:.15em .6em;border-radius:999px;animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.45}}
 
+.btn.wa{background:#25D366;color:#fff;box-shadow:0 6px 16px rgba(37,211,102,.35)}
+
 </style>
 </head>
 <body>
@@ -1308,7 +1310,13 @@ scene({sec:'التطبيق العملي',tip:'<ol><li>المهمة العملي�
    chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
    rec.onstop=()=>{stopAll();const blob=new Blob(chunks,{type:rec.mimeType||(kind==='v'?'video/webm':'audio/webm')});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);const ext=(blob.type.includes('mp4')?'mp4':'webm');
     box.innerHTML=kind==='v'?`<video src="${url}" controls playsinline></video>`:`<div class="recph">🎙<audio src="${url}" controls></audio></div>`;
-    st.innerHTML=`<div class="reveal">برافو 👏 ده تطبيق عملي لـ﴿هَوْنًا… سَلَامًا﴾.<div class="row" style="margin:.4em 0"><a class="btn" download="tatbiq-hawnan-salaman.${ext}" href="${url}">⬇ حمّل التسجيل</a></div><div class="src">ابعته لمعلمك مع ولي أمرك. التسجيل على جهازك بس.</div></div>`;bv.disabled=ba.disabled=false;bv.textContent='🎥 سجّل فيديو تاني';win(id);SFX.fanfare();};
+    st.innerHTML=`<div class="reveal">برافو 👏 ده تطبيق عملي لـ﴿هَوْنًا… سَلَامًا﴾.<div class="row" style="margin:.4em 0"><button class="btn wa" type="button" id="sh">📤 ابعته على الواتساب</button><a class="btn ghost" download="tatbiq-hawnan-salaman.${ext}" href="${url}">⬇ حمّل</a></div><div class="src">ابعته لمعلمك مع ولي أمرك. التسجيل على جهازك بس… محدش بيشوفه غير اللي إنت تبعتهوله.</div><div id="shx"></div></div>`;
+    const file=new File([blob],'tatbiq-hawnan-salaman.'+ext,{type:blob.type});
+    st.querySelector('#sh').onclick=async()=>{const msg='التطبيق العملي لحلقة «هونًا… وسلامًا» 🎬';
+     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:msg});}catch(e){}return;}
+     const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+     window.open('https://wa.me/?text='+encodeURIComponent(msg+' — الفيديو اتحمّل على الجهاز، هبعته هنا 👇'),'_blank');
+     st.querySelector('#shx').innerHTML='<div class="fb info">على الكمبيوتر: الفيديو اتحمّل في «التنزيلات»، وفتحنالك واتساب… اسحب الملف للمحادثة أو دوس 📎 وارفعه.</div>';};bv.disabled=ba.disabled=false;bv.textContent='🎥 سجّل فيديو تاني';win(id);SFX.fanfare();};
    if(kind==='v'){box.innerHTML='<video id="lv" autoplay muted playsinline></video><span class="recdot">● REC <b id="tt">0</b>s</span>';box.querySelector('#lv').srcObject=stream;}else box.innerHTML='<div class="recph">🎙<span class="recdot">● REC <b id="tt">0</b>s</span></div>';
    rec.start();t0=Date.now();bv.disabled=ba.disabled=true;st.innerHTML='<div class="row"><button class="btn" type="button" id="sp">⏹ وقّف التسجيل</button></div>';st.querySelector('#sp').onclick=()=>rec&&rec.state==='recording'&&rec.stop();
    T=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);const tt=box.querySelector('#tt');if(tt)tt.textContent=s;if(s>=90&&rec.state==='recording')rec.stop();},500);};
