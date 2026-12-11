@@ -679,6 +679,25 @@ input[type=range]{width:100%;accent-color:var(--teal-d);height:1.6em}
 .pan{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.1em;padding:.5em .3em;border-radius:14px 14px 40px 40px;border:3px solid var(--c);background:#fff;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
 .pan b{font-weight:900}.pan small{color:var(--muted);font-size:.8em}.pan .cnt{color:var(--c);letter-spacing:.1em;min-height:1em}
 @media (max-width:600px){.tmap{grid-template-columns:repeat(2,1fr)}}
+.tcard{position:relative;padding-top:1.3em}
+.tcard .badge{position:absolute;top:.3em;inset-inline-start:.4em;font-size:.68em;font-weight:900;padding:.05em .5em;border-radius:999px;background:#fff3d6;color:#8a5a00}
+.tcard.soon{border-style:dashed;border-color:#9fc9d4}
+.tcard.soon .badge{background:#e8f6fa;color:var(--teal-d)}
+.tcard.today{border-width:3px}
+.tcard.soon.open{background:linear-gradient(135deg,#f4fbfd,#fff)}
+.tcard .q{font-family:var(--font-quran);font-size:.92em!important;color:var(--teal-d)!important}
+.tcard .m{font-size:.78em;color:var(--ink)!important;font-weight:700}
+.recsteps{display:flex;flex-direction:column;gap:.3em;margin:.3em 0 .5em}
+.recsteps span{background:#fff;border:2px solid var(--line);border-radius:12px;padding:.3em .6em;font-weight:700}
+.recsteps b{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:50%;background:var(--teal-d);color:#fff;margin-inline-end:.4em;font-size:.85em}
+.btn.rec-v{font-size:1.12em;padding:.55em 1.6em;box-shadow:0 8px 20px rgba(243,112,69,.35)}
+.recbox{position:relative;width:100%;aspect-ratio:4/3;max-height:58vh;border-radius:22px;overflow:hidden;background:#17364a;display:grid;place-items:center;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+.recbox video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.recbox video[controls]{transform:none;object-fit:contain;background:#000}
+.recph{display:flex;flex-direction:column;align-items:center;gap:.4em;color:#cfe9f0;font-size:3em}
+.recph small{font-size:.32em;font-weight:800}.recph audio{width:16em;max-width:80vw}
+.recdot{position:absolute;top:.6em;inset-inline-start:.7em;background:rgba(0,0,0,.55);color:#fff;font-weight:900;font-size:.85rem;padding:.15em .6em;border-radius:999px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.45}}
 
 </style>
 </head>
@@ -1022,13 +1041,13 @@ scene({sec:'الحكاية',q:1,tip:'<ol><li>احكي: «آدم شايل مشر�
   $$('[data-p]',r).forEach(b=>b.onclick=()=>{a.c[+b.dataset.p]++;save();SFX.pop();draw();});draw();}});
 
 /* n_who */
-scene({sec:'عباد الرحمن',tip:'<ol><li>«عباد الرحمن» لقب ربنا اداه لناس ليهم 12 صفة تقريبًا في آخر سورة الفرقان (الآيات 63–77).</li><li>افتح أول كارتين بس… دول حلقة النهارده. الباقي مقفول لحلقات جاية.</li><li>اسأل: «تفتكر ليه ربنا بدأ بالمشية والرد؟»</li></ol>',
- chk:{i:'خريطة صفات عباد الرحمن: كارتين بيتفتحوا والباقي مقفول',a:'الكروت بتنقلب، والمقفول بيتهز بقفل 🔒',s:'منظّم متقدم (Advance organizer) + تشويق للسلسلة',t:'تنظيمي + فضول'},
- html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag g">لقب من ربنا 👑</span><h2>مين هما <mark>«عباد الرحمن»</mark>؟</h2><p class="p">في آخر سورة الفرقان ربنا وصف ناس اختارهم ونسبهم لاسمه «الرحمن». دي صفاتهم:</p><div class="tmap" id="tm"></div><div id="tmx"></div></div></section>`,
- bind:(r,id)=>{const T=[['🚶','مشيتهم','﴿يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا﴾',1],['🕊','ردّهم على السفيه','﴿قَالُوا سَلَامًا﴾',1],['🌙','قيام الليل','﴿يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا﴾',0],['⚖','الاعتدال في الصرف','﴿لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا﴾',0],['🗣','البعد عن الكلام الباطل','﴿وَإِذَا مَرُّوا بِاللَّغْوِ مَرُّوا كِرَامًا﴾',0],['🤲','دعاؤهم لأهلهم','﴿هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾',0]];const a=sv(id);a.o=a.o||[];
-  const draw=()=>{r.querySelector('#tm').innerHTML=T.map((t,i)=>`<button type="button" class="tcard${a.o.includes(i)?' open':''}${t[3]?'':' lock'}" data-t="${i}"><b>${t[0]}</b><span>${t[1]}</span>${a.o.includes(i)?`<small>${t[2]}</small>`:(t[3]?'<small>اضغط</small>':'<small>🔒 حلقة جاية</small>')}</button>`).join('');
-   r.querySelector('#tmx').innerHTML=a.o.length>=2?`<div class="reveal">${LBL('t')} أول صفتين مش عبادة في المسجد… دول <mark>أخلاق في الشارع والطرقة</mark>! يعني تدينك بيبان في مشيتك وفي ردّك 🤔<div class="src">الفرقان 63–77</div></div>`:'';
-   $$('[data-t]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.t;if(!T[i][3]){SFX.no();shake(b);toast('دي هنكتشفها في حلقة جاية 🔒');return;}if(!a.o.includes(i)){a.o.push(i);save();SFX.gem();}if(a.o.length>=2)win(id);draw();});};draw();}});
+scene({sec:'عباد الرحمن',tip:'<ol><li>«عباد الرحمن» لقب ربنا اداه لناس ليهم صفات كتير في آخر سورة الفرقان (الآيات 63–77).</li><li>اضغط على أي صفة… كل واحدة ليها معنى قصير. أول اتنين ⭐ هما حلقة النهارده، والباقي 🔜 حلقات جاية.</li><li>اسأل: «أنهي صفة نفسك تبقى فيك أكتر؟ وليه ربنا بدأ بالمشية والرد؟»</li></ol>',
+ chk:{i:'6 كروت صفات: الضغط بيكشف الآية ومعناها القصير، وأول اتنين عليهم ⭐ حلقة النهارده',a:'الكارت بيتقلب ويظهر المعنى، وكارت «النهارده» بينوّر',s:'منظّم متقدم (Advance organizer) + تشويق للسلسلة',t:'تنظيمي + تأملي'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag g">لقب من ربنا 👑</span><h2>مين هما <mark>«عباد الرحمن»</mark>؟</h2><p class="p">في آخر سورة الفرقان ربنا وصف ناس اختارهم ونسبهم لاسمه «الرحمن». اضغط على كل صفة:</p><div class="tmap" id="tm"></div><div id="tmx"></div></div></section>`,
+ bind:(r,id)=>{const T=[['🚶','مشيتهم','﴿يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا﴾','ماشيين بهدوء وتواضع… من غير تكبر',1],['🕊','ردّهم على السفيه','﴿قَالُوا سَلَامًا﴾','بيردّوا بكلام سليم… مش بجهل',1],['🌙','قيام الليل','﴿يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا﴾','ليهم وقت مع ربنا بالليل… ولو ركعتين',0],['⚖','الاعتدال في الصرف','﴿لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا﴾','مش مبذّرين ولا بخلاء… في المصروف كمان!',0],['🗣','البعد عن الكلام الباطل','﴿وَإِذَا مَرُّوا بِاللَّغْوِ مَرُّوا كِرَامًا﴾','لو سمعوا كلام فارغ… بيعدّوا بكرامة',0],['🤲','دعاؤهم لأهلهم','﴿هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾','بيدعوا لأهلهم يكونوا فرحة لعينهم',0]];const a=sv(id);a.o=a.o||[];
+  const draw=()=>{r.querySelector('#tm').innerHTML=T.map((t,i)=>{const o=a.o.includes(i);return `<button type="button" class="tcard${o?' open':''}${t[4]?' today':' soon'}" data-t="${i}"><span class="badge">${t[4]?'⭐ النهارده':'🔜 حلقة جاية'}</span><b>${t[0]}</b><span>${t[1]}</span>${o?`<small class="q">${t[2]}</small><small class="m">${t[3]}</small>`:'<small>اضغط واكتشف</small>'}</button>`;}).join('');
+   const today=[0,1].every(i=>a.o.includes(i));r.querySelector('#tmx').innerHTML=today?`<div class="reveal">${LBL('t')} أول صفتين مش عبادة في المسجد… دول <mark>أخلاق في الشارع والطرقة</mark>! يعني تدينك بيبان في مشيتك وفي ردّك 🤔 والباقي هنعيش معاه في حلقات جاية إن شاء الله.<div class="src">الفرقان 63–77</div></div>`:(a.o.length?'<div class="fb info">كمّل… افتح صفتين «⭐ النهارده».</div>':'');
+   $$('[data-t]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.t;if(!a.o.includes(i)){a.o.push(i);save();}T[i][4]?SFX.gem():(SFX.pop(),toast('صفة جميلة… هنتعمق فيها في حلقة جاية 🔜'));if([0,1].every(k=>a.o.includes(k)))win(id);draw();});};draw();}});
 
 /* 3 quiet verse */
 scene({sec:'الآية',tip:'<ol><li>اقرا الآية بهدوء (أو شغّل تلاوة من عندك) — <b>من غير مؤثرات صوت</b>.</li><li>قول: «ربنا بيوصف ناس سمّاهم <b>عباد الرحمن</b>… وأول صفتين فيهم: مشيتهم، وردّهم».</li><li>افتح التلات طبقات بالترتيب.</li></ol>',
@@ -1277,6 +1296,24 @@ scene({sec:'وماذا بعد؟',tip:'<ol><li>كل واحد يختار خطة <b
   const draw=()=>{r.querySelector('#pl').innerHTML=P.map((p,k)=>`<div class="brow"><b>${p[0]}</b>${p[1].map((o,i)=>`<button type="button" class="pk${W['k'+k]===i?' on':''}" data-k="${k}" data-i="${i}">${o}</button>`).join('')}</div>`).join('');
    r.querySelector('#pc').innerHTML=P.map((p,k)=>`<p><b>${p[0]}</b> ${W['k'+k]!=null?p[1][W['k'+k]]:'…'}</p>`).join('');
    $$('[data-k]',r).forEach(b=>b.onclick=()=>{W['k'+b.dataset.k]=+b.dataset.i;save();SFX.soft();if([0,1,2].every(k=>W['k'+k]!=null))win(id);draw();});};draw();}});
+
+/* n_rec */
+scene({sec:'التطبيق العملي',tip:'<ol><li>المهمة العملية: كل طالب يسجّل <b>فيديو قصير (دقيقة)</b> — أو صوت لو مش عايز يظهر — يحكي فيه موقف حد استفزّه أو ضايقه، وعمل إيه، وهيعمل إيه المرة الجاية.</li><li>ممكن تجرّبوها دلوقتي على جهاز المعلم كمثال، والباقي في البيت <b>مع ولي الأمر</b>.</li><li>⚠️ التسجيل بيفضل على الجهاز ده بس. محدش يذكر اسم حد في الفيديو.</li></ol>',
+ chk:{i:'تسجيل فيديو (أساسي) أو صوت بالكاميرا/المايك + معاينة + تحميل',a:'نقطة تسجيل حمراء بتنبض وعداد ثواني، والفيديو بيظهر للمعاينة',s:'التعلّم بالأداء (Performance task) + انعكاس شفهي',t:'تطبيقي + تأملي + تعبيري'},
+ html:()=>wrap('<span class="tag">التطبيق العملي 🎬</span><h2>صوّر <mark>موقفك</mark> في دقيقة</h2><div class="recsteps"><span><b>1</b> حصل إيه؟ (من غير أسماء)</span><span><b>2</b> اتصرفت إزاي؟</span><span><b>3</b> «هونًا وسلامًا»… هتعمل إيه المرة الجاية؟ ولو ليك حق: هتاخده إزاي صح؟</span></div><div class="row"><button class="btn rec-v" type="button" id="rv">🎥 سجّل فيديو</button><button class="btn ghost" type="button" id="ra">🎙 تسجيل صوتي</button></div><div id="rs"></div>','<div class="recbox" id="rb"><div class="recph">🎥<small>الفيديو هيظهر هنا</small></div></div>'),
+ bind:(r,id)=>{let rec=null,stream=null,chunks=[],T=null,t0=0,url=null;const box=r.querySelector('#rb'),st=r.querySelector('#rs'),bv=r.querySelector('#rv'),ba=r.querySelector('#ra');
+  const stopAll=()=>{clearInterval(T);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;};
+  const start=async kind=>{if(!navigator.mediaDevices||!window.MediaRecorder){st.innerHTML='<div class="fb no">الجهاز ده مش بيدعم التسجيل من المتصفح… سجّل بكاميرا الجهاز العادية وابعته لمعلمك 📱</div>';return;}
+   try{stream=await navigator.mediaDevices.getUserMedia(kind==='v'?{video:{facingMode:'user'},audio:true}:{audio:true});}catch(e){st.innerHTML='<div class="fb no">محتاجين إذن الكاميرا/المايك من المتصفح 🙏 أو سجّل بتطبيق الكاميرا.</div>';return;}
+   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+   rec.onstop=()=>{stopAll();const blob=new Blob(chunks,{type:rec.mimeType||(kind==='v'?'video/webm':'audio/webm')});if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);const ext=(blob.type.includes('mp4')?'mp4':'webm');
+    box.innerHTML=kind==='v'?`<video src="${url}" controls playsinline></video>`:`<div class="recph">🎙<audio src="${url}" controls></audio></div>`;
+    st.innerHTML=`<div class="reveal">برافو 👏 ده تطبيق عملي لـ﴿هَوْنًا… سَلَامًا﴾.<div class="row" style="margin:.4em 0"><a class="btn" download="tatbiq-hawnan-salaman.${ext}" href="${url}">⬇ حمّل التسجيل</a></div><div class="src">ابعته لمعلمك مع ولي أمرك. التسجيل على جهازك بس.</div></div>`;bv.disabled=ba.disabled=false;bv.textContent='🎥 سجّل فيديو تاني';win(id);SFX.fanfare();};
+   if(kind==='v'){box.innerHTML='<video id="lv" autoplay muted playsinline></video><span class="recdot">● REC <b id="tt">0</b>s</span>';box.querySelector('#lv').srcObject=stream;}else box.innerHTML='<div class="recph">🎙<span class="recdot">● REC <b id="tt">0</b>s</span></div>';
+   rec.start();t0=Date.now();bv.disabled=ba.disabled=true;st.innerHTML='<div class="row"><button class="btn" type="button" id="sp">⏹ وقّف التسجيل</button></div>';st.querySelector('#sp').onclick=()=>rec&&rec.state==='recording'&&rec.stop();
+   T=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);const tt=box.querySelector('#tt');if(tt)tt.textContent=s;if(s>=90&&rec.state==='recording')rec.stop();},500);};
+  bv.onclick=()=>start('v');ba.onclick=()=>start('a');
+  return ()=>{try{if(rec&&rec.state==='recording')rec.stop();}catch(e){}stopAll();};}});
 
 /* n_dua */
 scene({sec:'الختام',tip:'<ol><li>اختم بدعاء كفارة المجلس… والطلاب يرددوا.</li><li>«🏆 أبطال الفهم» اختياري.</li></ol>',
