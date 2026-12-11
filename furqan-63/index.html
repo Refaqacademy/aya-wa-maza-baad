@@ -663,6 +663,22 @@ input[type=range]{width:100%;accent-color:var(--teal-d);height:1.6em}
 .pk.bad{background:#fde3dc;border-color:#F37045;color:#8a2f14}
 .covercard .p{font-weight:800;color:var(--teal-d)}
 @media (prefers-reduced-motion:reduce){.lamp:not(:disabled):not(.on){animation:none}}
+.sit .slot{display:flex;flex-direction:column;gap:.2em;min-height:2.2em}
+.sit .pl{display:block;font-size:.78em;background:#e8f6fa;border-radius:10px;padding:.15em .45em;animation:pop .3s both}
+.sit[data-z]{cursor:pointer}
+.sit.ok,.door.ok{border-color:var(--teal);background:#e8f6fa}
+.door{cursor:pointer;font:inherit;text-align:center;align-items:center;justify-content:center;min-height:5em;transition:transform .2s}
+.door:hover{transform:translateY(-3px)}.door small{color:var(--muted)}
+.tmap{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin:.4em 0}
+.tcard{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.15em;padding:.55em .4em;border-radius:16px;border:2px solid var(--teal);background:#fff;cursor:pointer;transition:all .3s;text-align:center}
+.tcard b{font-size:1.5em}.tcard span{font-weight:900}.tcard small{font-size:.78em;color:var(--muted)}
+.tcard.open{background:linear-gradient(135deg,#e3f5fa,#fff);box-shadow:0 6px 16px rgba(34,172,196,.25)}
+.tcard.open small{font-family:var(--font-quran);font-size:.95em;color:var(--teal-d)}
+.tcard.lock{border-style:dashed;border-color:#c9d6dc;opacity:.7}
+.pans{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin:.5em 0 .8em}
+.pan{font:inherit;display:flex;flex-direction:column;align-items:center;gap:.1em;padding:.5em .3em;border-radius:14px 14px 40px 40px;border:3px solid var(--c);background:#fff;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.pan b{font-weight:900}.pan small{color:var(--muted);font-size:.8em}.pan .cnt{color:var(--c);letter-spacing:.1em;min-height:1em}
+@media (max-width:600px){.tmap{grid-template-columns:repeat(2,1fr)}}
 
 </style>
 </head>
@@ -975,7 +991,7 @@ const A14='وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَي�
    ====================================================================== */
 
 const A63='وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا ﴿٦٣﴾';
-const ALT={hero:'آدم ماشي بهدوء في طرقة المدرسة شايل مشروع البركان',bump:'حازم بيخبط آدم بكتفه وبيتريق على مشروعه',r_shout:'آدم بيزعق في وش حازم والولاد متجمعين',r_boil:'آدم ساكت بس قابض إيده ووشه متضايق',r_salam:'آدم بيقول كلمة هادية وبيكمل طريقه وحازم مستغرب',class_fix:'المدرس بيصحح لآدم غلطة في الكراسة بهدوء',adult:'آدم بيحكي للأستاذ على انفراد',home_tense:'مريم متعصبة على مكتب المذاكرة وآدم واقف جنبها',home_ok:'آدم بيساعد مريم في المذاكرة وهي هادية',salma:'سلمى في حلقة القرآن وبنت جنبها بتتريق',salma_ok:'سلمى بتبتسم وبترد بهدوء',fair:'آدم بيشرح مشروع البركان في معرض العلوم ويوسف جنبه',mosque:'آدم ويوسف ماشيين للمسجد وقت المغرب بهدوء',walk_strut:'ولد ماشي متنفخ',walk_drag:'ولد ماشي بيجرّ رجله',walk_run:'ولد بيجري في الطرقة',walk_calm:'ولد ماشي بهدوء',grandpa:'جدو بيكلم آدم بالليل'};
+const ALT={hero:'آدم ماشي بهدوء في طرقة المدرسة شايل مشروع البركان',bump:'حازم بيخبط آدم بكتفه وبيتريق على مشروعه',r_shout:'آدم بيزعق في وش حازم والولاد متجمعين',r_boil:'آدم ساكت بس قابض إيده ووشه متضايق',r_salam:'آدم بيقول كلمة هادية وبيكمل طريقه وحازم مستغرب',class_fix:'المدرس بيصحح لآدم غلطة في الكراسة بهدوء',adult:'آدم بيحكي للأستاذ على انفراد',home_tense:'مريم متعصبة على مكتب المذاكرة وآدم واقف جنبها',home_ok:'آدم بيساعد مريم في المذاكرة وهي هادية',salma:'سلمى في حلقة القرآن وبنت جنبها بتتريق',salma_ok:'سلمى بتبتسم وبترد بهدوء',fair:'آدم بيشرح مشروع البركان في معرض العلوم ويوسف جنبه',mosque:'آدم ويوسف ماشيين للمسجد وقت المغرب بهدوء',walk_strut:'ولد ماشي متنفخ',walk_drag:'ولد ماشي بيجرّ رجله',walk_run:'ولد بيجري في الطرقة',walk_calm:'ولد ماشي بهدوء',grandpa:'جدو بيكلم آدم بالليل',broken:'حازم وقّع البركان من على الدكة واتشرخ',claim:'آدم واقف قدام حازم بيطالب بحقه بهدوء وحزم',mediate:'الأستاذ بيسمع آدم وحازم وحازم بيعتذر',fix:'آدم وحازم ويوسف بيصلّحوا البركان سوا',nasr:'يوسف بيتدخل بهدوء عشان ولد صغير حازم خد كورته',match:'ماتش في حوش المدرسة بعد فاول'};
 const PH=(n,o)=>{o=o||{};return `<div class="ph${o.kb===false?'':' kb'}${o.cls?' '+o.cls:''}"${o.st?` style="${o.st}"`:''}><img${o.id?` id="${o.id}"`:''} src="img/r/${n}.webp" alt="${ALT[n]||''}" loading="eager">${o.cap?`<div class="cap">${o.cap}</div>`:''}</div>`;};
 function phSwap(img,n,cap){if(!img)return;img.style.opacity=0;setTimeout(()=>{img.src='img/r/'+n+'.webp';img.alt=ALT[n]||'';img.style.opacity=1;},260);const c=img.parentElement.querySelector('.cap');if(c&&cap!=null)c.innerHTML=cap;}
 const LBL=(k)=>({m:'<span class="lbl m">معنى الآية</span>',t:'<span class="lbl t">نتأمل</span>',a:'<span class="lbl a">في حياتنا</span>'})[k];
@@ -1005,6 +1021,15 @@ scene({sec:'الحكاية',q:1,tip:'<ol><li>احكي: «آدم شايل مشر�
   const draw=()=>{$$('[data-p]',r).forEach(b=>b.querySelector('.vc').textContent=a.c[+b.dataset.p]);if(a.c.some(x=>x>0)){ST.pred=a.c.slice();save();r.querySelector('#pf').innerHTML='<div class="fb info">🔒 التوقعات اتحفظت… هنرجع لها في آخر الحلقة.</div>';}};
   $$('[data-p]',r).forEach(b=>b.onclick=()=>{a.c[+b.dataset.p]++;save();SFX.pop();draw();});draw();}});
 
+/* n_who */
+scene({sec:'عباد الرحمن',tip:'<ol><li>«عباد الرحمن» لقب ربنا اداه لناس ليهم 12 صفة تقريبًا في آخر سورة الفرقان (الآيات 63–77).</li><li>افتح أول كارتين بس… دول حلقة النهارده. الباقي مقفول لحلقات جاية.</li><li>اسأل: «تفتكر ليه ربنا بدأ بالمشية والرد؟»</li></ol>',
+ chk:{i:'خريطة صفات عباد الرحمن: كارتين بيتفتحوا والباقي مقفول',a:'الكروت بتنقلب، والمقفول بيتهز بقفل 🔒',s:'منظّم متقدم (Advance organizer) + تشويق للسلسلة',t:'تنظيمي + فضول'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%"><span class="tag g">لقب من ربنا 👑</span><h2>مين هما <mark>«عباد الرحمن»</mark>؟</h2><p class="p">في آخر سورة الفرقان ربنا وصف ناس اختارهم ونسبهم لاسمه «الرحمن». دي صفاتهم:</p><div class="tmap" id="tm"></div><div id="tmx"></div></div></section>`,
+ bind:(r,id)=>{const T=[['🚶','مشيتهم','﴿يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا﴾',1],['🕊','ردّهم على السفيه','﴿قَالُوا سَلَامًا﴾',1],['🌙','قيام الليل','﴿يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا﴾',0],['⚖','الاعتدال في الصرف','﴿لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا﴾',0],['🗣','البعد عن الكلام الباطل','﴿وَإِذَا مَرُّوا بِاللَّغْوِ مَرُّوا كِرَامًا﴾',0],['🤲','دعاؤهم لأهلهم','﴿هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ﴾',0]];const a=sv(id);a.o=a.o||[];
+  const draw=()=>{r.querySelector('#tm').innerHTML=T.map((t,i)=>`<button type="button" class="tcard${a.o.includes(i)?' open':''}${t[3]?'':' lock'}" data-t="${i}"><b>${t[0]}</b><span>${t[1]}</span>${a.o.includes(i)?`<small>${t[2]}</small>`:(t[3]?'<small>اضغط</small>':'<small>🔒 حلقة جاية</small>')}</button>`).join('');
+   r.querySelector('#tmx').innerHTML=a.o.length>=2?`<div class="reveal">${LBL('t')} أول صفتين مش عبادة في المسجد… دول <mark>أخلاق في الشارع والطرقة</mark>! يعني تدينك بيبان في مشيتك وفي ردّك 🤔<div class="src">الفرقان 63–77</div></div>`:'';
+   $$('[data-t]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.t;if(!T[i][3]){SFX.no();shake(b);toast('دي هنكتشفها في حلقة جاية 🔒');return;}if(!a.o.includes(i)){a.o.push(i);save();SFX.gem();}if(a.o.length>=2)win(id);draw();});};draw();}});
+
 /* 3 quiet verse */
 scene({sec:'الآية',tip:'<ol><li>اقرا الآية بهدوء (أو شغّل تلاوة من عندك) — <b>من غير مؤثرات صوت</b>.</li><li>قول: «ربنا بيوصف ناس سمّاهم <b>عباد الرحمن</b>… وأول صفتين فيهم: مشيتهم، وردّهم».</li><li>افتح التلات طبقات بالترتيب.</li></ol>',
  chk:{i:'3 تبويبات: معنى الآية / نتأمل / في حياتنا',a:'الكلمات المفتاحية بتنوّر لما يتفتح معناها',s:'الشرح المجزّأ + فصل التفسير عن التطبيق',t:'فهم + تأمل'},
@@ -1026,6 +1051,15 @@ scene({sec:'هَوْنًا',q:1,tip:'<ol><li>فاكرين ﴿وَاقْصِدْ 
    r.querySelector('#hr').innerHTML=ST.done[id]?`<div class="reveal">${LBL('m')} «هونًا» = <mark>سكينة ووقار</mark>… مش بطء ولا ضعف. قال ابن كثير: <b>وليس المراد أنهم يمشون كالمرضى تصنّعًا</b>.<div class="src">تفسير ابن كثير (الفرقان 63)</div>${LBL('a')} حتى وإنت رايح الصلاة: «وعليكم بالسكينة والوقار ولا تُسرعوا» — البخاري (636) ومسلم (602).</div>`:'';};
   sp.oninput=hd.oninput=()=>{SFX.tick();up();};up();}});
 
+/* n_walk */
+scene({q:1,tip:'<ol><li>«طب النبي ﷺ كان بيمشي إزاي؟ ببطء؟» اسمع توقعاتهم.</li><li>اضغط على كل كارت… واقرا الحديث، وبعدين «يعني إيه؟».</li></ol>',
+ chk:{i:'كارتين أدلة: الحديث ← «يعني إيه؟» ← استنتاج',a:'الكارت بيتقلب ويكشف المعنى، والصورة بتتبدل',s:'أسئلة التوسّع (Elaborative interrogation) + الدليل قبل الاستنتاج',t:'استدلال + تفسير'},
+ html:()=>wrap('<span class="tag g">قدوتنا ﷺ</span><h2>النبي ﷺ كان بيمشي <mark>إزاي؟</mark></h2><div id="wv"></div><div id="wvx"></div>',PH('walk_calm',{id:'wi2',cap:'مشية فيها سكينة… وهدف'})),
+ bind:(r,id)=>{const E=[['قال أنس رضي الله عنه: «كان رسول الله ﷺ… إذا مشى تكفّأ»','<b>تكفّأ:</b> يميل للأمام زي اللي نازل من مكان عالي… يعني بقوة ونشاط، <mark>مش ببطء ولا تماوت</mark>.','مسلم (2330)'],['«إذا سمعتم الإقامة فامشوا إلى الصلاة وعليكم بالسكينة والوقار، ولا تُسرعوا»','حتى وإنت رايح الصلاة: <mark>هدوء ووقار</mark>… من غير جري ولا خبط في الناس.','البخاري (636) ومسلم (602)']];const a=sv(id);a.o=a.o||[];
+  const draw=()=>{r.querySelector('#wv').innerHTML=E.map((e,i)=>`<div class="line"><span>${e[0]}</span><div class="src">${e[2]}</div>${a.o.includes(i)?`<div class="fb ok" style="margin-top:.3em">${e[1]}</div>`:`<button class="btn ghost" type="button" data-w="${i}" style="margin-top:.3em">يعني إيه؟ 🤔</button>`}</div>`).join('');
+   r.querySelector('#wvx').innerHTML=a.o.length===2?`<div class="reveal">يعني «هونًا» = <mark>قوة + هدوء</mark>: ماشي بثقة ولهدف… من غير تكبّر ولا تماوت ولا تهوّر.</div>`:'';
+   $$('[data-w]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.w;a.o.push(i);save();SFX.pop();if(i===1)phSwap(r.querySelector('#wi2'),'mosque','رايحين الصلاة… بسكينة 🕌');if(a.o.length===2)win(id);draw();});};draw();}});
+
 /* 5 jahil sort */
 scene({sec:'الجاهلون',q:1,tip:'<ol><li>«الجاهلون» هنا <b>مش</b> اللي مابيعرفش يقرا… ده اللي <b>بيتصرف بسفاهة</b>: يشتم، يتريق، يستفز.</li><li>كل كارت: ده «خطاب جهل» ولا لأ؟ الطلاب يقولوا ليه.</li><li>⚠️ أهم كارت: المدرس اللي بيصحح… مش جاهل!</li></ol>',
  chk:{i:'تصنيف 6 مواقف: خطاب جهل / مش جهل',a:'الكارت بيطير للسلة المناسبة، والغلط بيتهز مع تلميح',s:'التصنيف بأمثلة ولا-أمثلة (Examples/Non-examples)',t:'تمييز + نقدي'},
@@ -1033,6 +1067,17 @@ scene({sec:'الجاهلون',q:1,tip:'<ol><li>«الجاهلون» هنا <b>م
   PH('class_fix',{cap:'المدرس بيصحح… ده جهل؟'})),
  bind:(r,id)=>{const I=[['حازم بيخبطك ويتريق على مشروعك قدام الناس',0,'سخرية وأذى = *خطاب جهل*.'],['المدرس بيقولك: «المسألة دي غلط، راجعها»',1,'ده *تعليم ونصيحة*… مش جهل خالص!'],['زميل بيناديك بلقب بتكرهه',0,'﴿وَلَا تَنَابَزُوا بِالْأَلْقَابِ﴾ = *خطاب جهل*.'],['صاحبك بيقولك: «بلاش تغش… حرام»',1,'ده *أمر بالمعروف*… يستاهل شكرك.'],['حد في الماتش بيشتمك عشان خسر',0,'شتيمة = *خطاب جهل*.'],['ماما بتقولك بحزم: «اقفل التليفزيون وذاكر»',1,'ده *حرص ومحبة*… مش جهل.']];
   sortGame(r,id,I,['خطاب جهل','مش جهل'],'«الجاهلون» = اللي <mark>بيكلّمك بسفاهة</mark> (شتيمة، تريقة، استفزاز). أما اللي <b>بيصحح لك أو بينصحك</b>… ده ربنا بيبعتهولك خير.<div class="src">السعدي: «خطاب جهل»</div>');}});
+
+/* n_why */
+scene({q:1,tip:'<ol><li>«حازم كان عايز إيه لما خبط آدم واتريق؟» احتمالات، مش قراءة أفكار.</li><li>الطلاب يوزّعوا الكروت: <b>اللي حازم مستنيه</b> ↔ <b>اللي آدم عايزه</b>.</li><li>الاستنتاج: لو رديت بجهل… <b>اديته اللي عايزه</b>!</li></ol>',
+ chk:{i:'توزيع 6 كروت على عمودين (اللي حازم مستنيه / اللي آدم عايزه)',a:'الكارت بيتنقل للعمود والعمود بيتلوّن',s:'تحليل الدوافع (Perspective taking) + استنتاج سببي',t:'تعاطف + تحليلي'},
+ html:()=>wrap('<span class="tag t">ورا الاستفزاز 🔍</span><h2>حازم كان <mark>مستني إيه؟</mark></h2><div class="chips" id="wc"></div><div class="two"><div class="sit" data-z="0"><b>😏 اللي حازم مستنيه</b><div class="slot" id="z0"></div></div><div class="sit" data-z="1"><b>🎯 اللي آدم عايزه</b><div class="slot" id="z1"></div></div></div><div id="wx"></div>',PH('bump',{cap:'لحظة الخبطة…'})),
+ bind:(r,id)=>{const C=[['الولاد يضحكوا ويتفرجوا',0],['آدم يتعصب ويزعق',0],['يبان إنه «الأقوى» قدام الناس',0],['يوصّل مشروعه سليم للمعرض',1],['يحافظ على أخلاقه وأجره',1],['يخلّص الموقف بسرعة',1]];const a=sv(id);a.p=a.p||{};let sel=null;
+  const draw=()=>{r.querySelector('#wc').innerHTML=C.map((c,i)=>a.p[i]!=null?'':`<button type="button" class="pk${sel===i?' on':''}" data-c="${i}">${c[0]}</button>`).join('')||'<span class="hint">✓</span>';
+   [0,1].forEach(z=>r.querySelector('#z'+z).innerHTML=Object.keys(a.p).filter(i=>a.p[i]===z).map(i=>`<span class="pl">${C[i][0]}</span>`).join(''));
+   r.querySelector('#wx').innerHTML=Object.keys(a.p).length===C.length?'<div class="reveal">لاحظ: لو آدم زعّق… <mark>إداله بالظبط اللي هو عايزه</mark> (فُرجة + عصبية). «سلامًا» بتحرم المستفز من غرضه، وبتحقق هدفك إنت 🎯</div>':'';
+   $$('[data-c]',r).forEach(b=>b.onclick=()=>{sel=+b.dataset.c;SFX.pop();draw();});};
+  $$('.sit[data-z]',r).forEach(z=>z.onclick=()=>{if(sel==null){toast('اختار كارت الأول ☝️');return;}const k=+z.dataset.z;if(C[sel][1]===k){a.p[sel]=k;save();SFX.ok();sel=null;if(Object.keys(a.p).length===C.length)win(id);}else{SFX.no();shake(z);}draw();});draw();}});
 
 /* 6 salam spectrum */
 scene({sec:'سلامًا',q:1,tip:'<ol><li>«سلامًا» مش معناها بس «السلام عليكم»! معناها: <b>كلام سليم</b>.</li><li>اختار رد… وحطّه على الشريط: من «جهل بجهل» لـ«سلامًا».</li><li>⚠️ لاحظوا: الرد الحازم المؤدب <b>سلامًا</b> برضه.</li></ol>',
@@ -1092,6 +1137,64 @@ scene({q:1,tip:'<ol><li>اقرا «الادعاء»… الفصل موافق و�
    $$('[data-e]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.e;if(!a.e.includes(i)){a.e.push(i);save();E[i][1]?SFX.ok():SFX.no();}draw();});
    $$('[data-r]',r).forEach(b=>b.onclick=()=>{a.r=+b.dataset.r;save();if(a.r===0){SFX.ok();win(id);}else SFX.no();draw();});};draw();}});
 
+/* n_broken */
+scene({sec:'حقّي فين؟',q:1,tip:'<ol><li>احكي: «في الفسحة… حازم وقّع البركان بإيده عن قصد واتكسر!»</li><li>سؤال كبير: «هو "سلامًا" يعني آدم يسكت ويسيب حقه؟» صوّتوا.</li><li>ما تكشفش الإجابة… هنكتشفها في الصفحات الجاية.</li></ol>',
+ chk:{i:'تصويت على سؤال «سلامًا = أسيب حقي؟»',a:'صورة البركان المكسور بتتحرك ببطء',s:'تعارض معرفي (Cognitive conflict) + توقّع',t:'نقدي + أخلاقي'},
+ html:()=>wrap(`<span class="tag">الفسحة 💥</span><h2>البركان <mark>اتكسر!</mark></h2><div class="line">في الفسحة… حازم وقّع مشروع آدم من على الدكة <b>عن قصد</b>، والبركان اتشرخ. المعرض بكرة!</div><div class="ask">سؤال كبير: هو «سلامًا» معناها إن آدم <b>يسكت ويسيب حقه</b>؟</div><div class="opts one" id="vt">${['أيوه… يسامح ويسكت وخلاص','لأ… ياخد حقه، بس بالطريقة الصح','لأ… يكسر حاجة لحازم زيها'].map((t,i)=>`<button type="button" class="opt" data-v="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${t}</span><b class="vc">0</b></button>`).join('')}</div><div id="vx"></div>`,PH('broken',{cap:'المعرض بكرة… 💔'})),
+ bind:(r,id)=>{const a=sv(id);a.c=a.c||[0,0,0];const draw=()=>{$$('[data-v]',r).forEach(b=>b.querySelector('.vc').textContent=a.c[+b.dataset.v]);if(a.c.some(x=>x))r.querySelector('#vx').innerHTML='<div class="fb info">🤔 خلّوا إجاباتكم في بالكم… الصفحات الجاية هتحسم.</div>';};
+  $$('[data-v]',r).forEach(b=>b.onclick=()=>{a.c[+b.dataset.v]++;save();SFX.pop();win(id);draw();});draw();}});
+
+/* n_scale */
+scene({q:1,tip:'<ol><li>اقرا آيات الشورى… واشرح: فيه <b>3 مستويات</b>: الظلم (تاخد أكتر من حقك)، العدل (تاخد حقك بالحق)، الفضل (تعفو بعد ما تقدر).</li><li>كل تصرف: الطلاب يحطوه في الكفة المناسبة.</li><li>⚠️ أكّد: العدل <b>مسموح</b> ومش عيب. والعفو أفضل لما يكون فيه إصلاح.</li></ol>',
+ chk:{i:'ميزان 3 كفات (ظلم / عدل / فضل) وتصنيف 6 تصرفات',a:'الكارت بيقع في الكفة وهي بتتحرك لتحت',s:'إطار مفاهيمي من القرآن + تصنيف',t:'تمييز + أخلاقي + نقدي'},
+ html:()=>`<section class="scene solo enter"><div class="txt sheet" style="max-width:100%">`+('<span class="tag g">قال الله تعالى</span><div class="ayah" style="font-size:.95em">وَجَزَاءُ سَيِّئَةٍ سَيِّئَةٌ مِّثْلُهَا ۖ فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ ۚ إِنَّهُ لَا يُحِبُّ الظَّالِمِينَ ﴿٤٠﴾ وَلَمَنِ انتَصَرَ بَعْدَ ظُلْمِهِ فَأُولَٰئِكَ مَا عَلَيْهِم مِّن سَبِيلٍ ﴿٤١﴾</div><div class="src" style="text-align:center">سورة الشورى</div><div class="chips" id="sc2"></div><div class="pans" id="pn"></div><div id="px"></div>')+`</div></section>`,
+ bind:(r,id)=>{const Z=[['🔥 ظلم','زيادة عن حقك','#F37045'],['⚖ عدل','حقك بالحق','#22ACC4'],['🌟 فضل','عفو وإصلاح','#f2b134']];const S=[['يطلب من حازم يصلّح المشروع أو يعوّضه',1],['يكسر شنطة حازم ومشروعه كمان',0],['يحكي للأستاذ عشان ياخد حقه',1],['يفضح حازم وأهله قدام المدرسة كلها',0],['ياخد حقه… وبعدين يسامحه ويصاحبه',2],['يسامحه من قلبه عشان ربنا… وحازم يتعلم',2]];const a=sv(id);a.p=a.p||{};let sel=null;
+  const draw=()=>{r.querySelector('#sc2').innerHTML=S.map((s,i)=>a.p[i]!=null?'':`<button type="button" class="pk${sel===i?' on':''}" data-s="${i}">${s[0]}</button>`).join('')||'<span class="hint">خلصت ✓</span>';
+   r.querySelector('#pn').innerHTML=Z.map((z,k)=>{const n=Object.keys(a.p).filter(i=>a.p[i]===k).length;return `<button type="button" class="pan" data-z="${k}" style="--c:${z[2]};transform:translateY(${n*6}px)"><b>${z[0]}</b><small>${z[1]}</small><span class="cnt">${'●'.repeat(n)}</span></button>`;}).join('');
+   r.querySelector('#px').innerHTML=Object.keys(a.p).length===S.length?`<div class="reveal">${LBL('m')} ربنا <mark>أباح</mark> للمظلوم ياخد حقه بالعدل من غير زيادة ﴿فَأُولَٰئِكَ مَا عَلَيْهِم مِّن سَبِيلٍ﴾، و<mark>مدح</mark> اللي يعفو ويصلح ﴿فَأَجْرُهُ عَلَى اللَّهِ﴾، و<mark>حرّم</mark> الزيادة ﴿إِنَّهُ لَا يُحِبُّ الظَّالِمِينَ﴾.<div class="src">تفسير السعدي (الشورى 40–41): مراتب العقوبة: عدل وفضل وظلم</div>${LBL('a')} «سلامًا» مع السفاهة… و<b>العدل</b> في الحقوق. الاتنين مع بعض.</div>`:'';
+   $$('[data-s]',r).forEach(b=>b.onclick=()=>{sel=+b.dataset.s;SFX.pop();draw();});
+   $$('[data-z]',r).forEach(z=>z.onclick=()=>{if(sel==null){toast('اختار تصرف الأول ☝️');return;}const k=+z.dataset.z;if(S[sel][1]===k){a.p[sel]=k;save();SFX.ok();sel=null;if(Object.keys(a.p).length===S.length)win(id);}else{SFX.no();shake(z);toast(S[sel][1]===0?'فيه زيادة… ده ظلم':'ده مش ظلم 🙂 فكّر تاني');}draw();});};draw();}});
+
+/* n_maqal */
+scene({q:1,tip:'<ol><li>قصة صحيحة: اقرا كل مشهد، والطلاب يتوقعوا قبل الأخير.</li><li>اسأل: «النبي ﷺ زعل من الراجل اللي اتكلم بشدة؟»</li></ol>',
+ chk:{i:'قصة 3 مشاهد + سؤال توقّع قبل النهاية',a:'المشاهد بتتقلب، والنهاية بتنوّر',s:'السرد القصصي من السنة + التوقّع',t:'قصصي + استنتاجي'},
+ html:()=>wrap('<span class="tag g">قصة صحيحة 📜</span><h2>«إنّ لصاحبِ الحقِّ <mark>مقالًا</mark>»</h2><div class="dots" id="md"></div><div id="ms"></div><div class="row"><button class="btn ghost" type="button" id="mp">→ السابق</button><button class="btn" type="button" id="mn">التالي ←</button></div>',PH('claim',{cap:'المطالبة بالحق… بأدب وحزم'})),
+ bind:(r,id)=>{const P=['<div class="line">راجل كان له <b>دَين</b> عند النبي ﷺ (يعني فلوس أو حاجة سلّفها له). جه يطالب بحقه… <b>واتكلم بشدة</b>.</div>','<div class="line">الصحابة اتضايقوا جدًا وكانوا عايزين يردّوا عليه…</div><div class="ask">🤔 تفتكروا النبي ﷺ قال إيه؟</div>','<div class="line">قال ﷺ: «<b>دعوه، فإنّ لصاحبِ الحقِّ مقالًا</b>»، وأمر إنهم يدّوه حقه… <b>وأحسن منه</b>!<div class="src">البخاري (2306) ومسلم (1601)</div></div><div class="reveal">النبي ﷺ اعترف إن <mark>صاحب الحق ليه يتكلم ويطالب</mark>. المطالبة بالحق مش قلة أدب… وكمان ادّاه أكتر من حقه 💙</div>'];const a=sv(id);a.k=a.k||0;
+  const draw=()=>{r.querySelector('#md').innerHTML=P.map((_,i)=>`<i class="${i<a.k?'ok':i===a.k?'cur':''}"></i>`).join('');r.querySelector('#ms').innerHTML=P[a.k];r.querySelector('#mp').disabled=a.k===0;r.querySelector('#mn').style.display=a.k===2?'none':'';if(a.k===2)win(id);};
+  r.querySelector('#mn').onclick=()=>{if(a.k<2){a.k++;save();SFX.pop();draw();}};r.querySelector('#mp').onclick=()=>{if(a.k>0){a.k--;save();draw();}};draw();}});
+
+/* n_ways */
+scene({sec:'إزاي آخد حقي؟',q:1,tip:'<ol><li>«خلاص عرفنا إن ليك حق… طب إزاي تاخده صح؟»</li><li>كل كارت: طريقة صح ولا غلط؟ الطلاب يقولوا ليه.</li></ol>',
+ chk:{i:'تصنيف 8 طرق: صح ✓ / غلط ✗',a:'الكارت بيطير للسلة، والغلط بيتهز مع السبب',s:'التصنيف + أمثلة ولا-أمثلة',t:'نقدي + تطبيقي'},
+ html:()=>wrap('<span class="tag t">طرق أخذ الحق 🛠</span><h2>آخد حقي <mark>إزاي؟</mark></h2><div class="dots" id="sdt"></div><div id="sz" style="min-height:4em"></div><div class="row bks"><button type="button" class="bk" style="--c:#22ACC4">✓ طريقة صح</button><button type="button" class="bk" style="--c:#F37045">✗ طريقة غلط</button></div>',PH('claim',{cap:'آدم بيطالب بحقه'})),
+ bind:(r,id)=>{const I=[['أكلّمه وش لوش بهدوء وحزم: «إنت وقّعت مشروعي، ولازم تصلّحه»',0,'*مواجهة محترمة* = صح.'],['أكسر حاجته زي ما كسر حاجتي',1,'ده *انتقام* بيزوّد المشكلة… وممكن يبقى ظلم.'],['أحكي للأستاذ أو المسؤول عشان يحكم بينّا',0,'*الرجوع لصاحب السلطة* = صح.'],['أجمّع صحابي نستناه بعد المدرسة',1,'ده *اعتداء* وخطر.'],['أجيب شهود شافوا اللي حصل',0,'*الدليل والشهود* = صح.'],['أنشر عنه كلام وحش وأفضحه',1,'*غيبة وفضيحة*… مش أخذ حق.'],['أطلب تعويض أو إنه يساعدني أصلّح',0,'*التعويض العادل* = صح.'],['أشتم أهله زي ما ضايقني',1,'شتم الأهل *حرام* وظلم لناس ملهمش ذنب.']];
+  sortGame(r,id,I,['صح','غلط'],'الطرق الصح: <mark>أواجه باحترام</mark> ← <mark>أطلب الإصلاح/التعويض</mark> ← <mark>أرجع لكبير مسؤول</mark> ← <mark>أجيب دليل</mark>. وعمري ما آخد حقي <b>بظلم</b>.');}});
+
+/* n_say */
+scene({q:1,tip:'<ol><li>«جملة المطالبة» ليها 3 أجزاء: <b>اللي حصل</b> + <b>الأثر</b> + <b>اللي محتاجه</b>.</li><li>الطلاب يبنوا جملة آدم… وبعدين طالبين يمثلوها (بصوت هادي وحازم).</li></ol>',
+ chk:{i:'بناء جملة من 3 أجزاء + 3 معايير بتتحقق',a:'الجملة بتتكتب في كارت الكلام، والمعايير بتنوّر',s:'السقالات اللغوية (Sentence frames) + لعب أدوار',t:'لغوي + تطبيقي + اجتماعي'},
+ html:()=>wrap('<span class="tag">جملة المطالبة 🗣</span><h2>ابنِ جملة آدم <mark>لحازم</mark></h2><div id="sb"></div><div class="said" id="ss">…</div><ul class="crit" id="sk"></ul>',PH('claim',{id:'ci',cap:'آدم قدام حازم… هادي وحازم'})),
+ bind:(r,id)=>{const P=[['اللي حصل',['«يا حازم، إنت وقّعت مشروعي عن قصد…»','«يا حرامي يا …»']],['الأثر',['«…والمعرض بكرة وأنا تعبت فيه أسبوع.»','«…وأنا هوريك!»']],['اللي محتاجه',['«محتاجك تساعدني أصلّحه النهارده.»','«هتدفع التمن غالي.»']]];const a=sv(id);a.s=a.s||[null,null,null];
+  const draw=()=>{r.querySelector('#sb').innerHTML=P.map((p,k)=>`<div class="brow"><b>${p[0]}:</b>${p[1].map((o,i)=>`<button type="button" class="pk${a.s[k]===i?' on':''}" data-k="${k}" data-i="${i}">${o}</button>`).join('')}</div>`).join('');
+   r.querySelector('#ss').textContent=a.s.some(x=>x!=null)?a.s.map((x,k)=>x==null?'…':P[k][1][x].replace(/[«»]/g,'')).join(' '):'…';
+   const c=a.s.map(x=>x===0);r.querySelector('#sk').innerHTML=['وصف اللي حصل من غير شتيمة','قال أثره عليه بصدق','طلب حاجة واضحة وعادلة'].map((l,i)=>`<li class="${c[i]?'ok':''}">${l}</li>`).join('');
+   if(c.every(Boolean)&&!ST.done[id]){win(id);SFX.fanfare();}
+   $$('[data-k]',r).forEach(b=>b.onclick=()=>{const k=+b.dataset.k,i=+b.dataset.i;a.s[k]=i;save();i===0?SFX.pop():(SFX.no(),toast('دي تهديد/شتيمة… مش مطالبة بحق'));draw();});};draw();}});
+
+/* n_mediate */
+scene({q:1,tip:'<ol><li>«حازم ما رضيش… قال: "مالكش دعوة!" آدم يعمل إيه؟»</li><li>اختاروا… وشوفوا النتيجة.</li></ol>',
+ chk:{i:'اختيار الخطوة التالية بعد الرفض + صورة النتيجة',a:'الصورة بتتغير: الأستاذ بيسمع الطرفين وحازم بيعتذر',s:'حل المشكلات بخطوات (Escalation ladder)',t:'حل مشكلات + حكمة'},
+ html:()=>wrap(`<span class="tag">الخطوة الجاية 🪜</span><h2>حازم قال: «<mark>مالكش دعوة!</mark>»</h2>${mcqHTML({q:'آدم يعمل إيه دلوقتي؟',opts:['يزقّه ويقوله: «يبقى هاخده بإيدي»','يروح للأستاذ ومعاه يوسف كشاهد، ويحكي اللي حصل بهدوء','ينسى الموضوع ويقعد يعيط']})}<div id="mdx"></div>`,PH('claim',{id:'mi',cap:'حازم رافض…'})),
+ bind:(r,id)=>{bindMCQ(r,id,{c:1,ok:'بالظبط: لما الكلام المباشر ما ينفعش… <b>ارجع لصاحب السلطة</b> ومعاك الدليل. الأستاذ سمع الاتنين، وحازم <b>اعتذر</b> ووافق يساعد في التصليح 💙',no:['الزق = اعتداء… والموضوع هيكبر ويبقى آدم غلطان هو كمان.',null,'زعلك طبيعي… بس حقك ما يضيعش. فيه طريق صح.']},()=>phSwap(r.querySelector('#mi'),'mediate','الأستاذ سمع الطرفين… وحازم اعتذر'));}});
+
+/* n_nasr */
+scene({q:1,tip:'<ol><li>موقف تاني: يوسف شاف حازم واخد كورة ولد صغير وبيضحك عليه.</li><li>اقرا الحديث، واسأل: «إزاي تنصر الظالم؟!» خلّيهم يفكروا قبل الكشف.</li></ol>',
+ chk:{i:'سؤال الحديث ← كشف المعنى ← اختيار تصرف يوسف',a:'صورة يوسف بيتدخل بهدوء ومعاه صاحبه',s:'لغز مفاهيمي (Puzzle) + تطبيق للمتفرج الإيجابي',t:'استنتاج + أخلاقي + اجتماعي'},
+ html:()=>wrap('<span class="tag g">قال رسول الله ﷺ</span><div class="line">«انصُرْ أخاك ظالمًا أو مظلومًا».<div class="src">البخاري (2444)</div></div><div class="ask">🤔 أنصر الظالم إزاي؟!</div><button class="btn ghost" type="button" id="nr">اكشف</button><div id="nx2"></div>',PH('nasr',{cap:'يوسف شاف اللي بيحصل…'})),
+ bind:(r,id)=>{const a=sv(id);const show=()=>{r.querySelector('#nr').style.display='none';const q=r.querySelector('.txt .ask');if(q)q.style.display='none';r.querySelector('#nx2').innerHTML=`<div class="line">الصحابة سألوا: «هذا ننصره مظلومًا، فكيف ننصره ظالمًا؟» قال ﷺ: «<b>تأخذ فوق يديه</b>» — يعني <mark>تمنعه من الظلم</mark>… وده نصر ليه.<div class="src">البخاري (2444)</div></div><div class="ask">يوسف يعمل إيه؟</div><div class="opts one">${[['يتفرج ويصوّر ويضحك',0],['يقف جنب الولد الصغير مع صاحبه ويقول لحازم بهدوء: «رجّع الكورة يا حازم»… ولو ما رجّعهاش يبلّغ المشرف',1],['يمشي… مش شغله',0]].map((o,i)=>`<button type="button" class="opt${a.p===i?(o[1]?' right':' wrong'):''}" data-n="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${o[0]}</span></button>`).join('')}</div>${a.p===1?'<div class="reveal">كده يوسف <mark>نصر الاتنين</mark>: رجّع حق المظلوم، ومنع الظالم من الغلط. من غير ضرب ولا فضيحة 💙</div>':''}`;
+   $$('[data-n]',r).forEach(b=>b.onclick=()=>{a.p=+b.dataset.n;save();a.p===1?(SFX.ok(),win(id)):SFX.no();show();});};
+  r.querySelector('#nr').onclick=()=>{a.o=1;save();SFX.pop();show();};if(a.o)show();}});
+
 /* 10 boundaries */
 scene({sec:'سلامًا… مش سكوت على الأذى',q:1,tip:'<ol><li>مهم جدًا: «سلامًا» مع <b>كلمة سفيهة</b> عابرة. أما الأذى <b>المتكرر</b> أو الضرب أو أخذ الحاجات: <b>احكي لكبير تثق فيه</b>.</li><li>كل موقف: الطلاب يقولوا التصرف الأنسب.</li><li>⚠️ لو طالب حكى عن أذى حقيقي: ما تفتحش الموضوع قدام الفصل… كلّمه بعدين وبلّغ حسب سياسة المؤسسة.</li></ol>',
  chk:{i:'3 مواقف × 3 تصرفات + صورة آدم بيحكي للأستاذ',a:'اختيار التصرف بيكشف السبب، وصورة الحكي للأستاذ بتظهر',s:'تمييز السياق + حدود آمنة (Safe boundaries)',t:'حكمة + تطبيقي'},
@@ -1099,6 +1202,14 @@ scene({sec:'سلامًا… مش سكوت على الأذى',q:1,tip:'<ol><li>م
  bind:(r,id)=>{const A=['🕊 سلامًا وأمشي','🗣 سلامًا + أحكي لكبير','🏃 أبعد فورًا وأحكي'];const S=[['حد قال كلمة سخيفة مرة وعدّى',0],['نفس الولد بيتريق عليك كل يوم وبيقلّد مشيتك',1],['حد بيزقّك ويحاول ياخد شنطتك',2]];const W=['ده موقف عابر… كلمة سليمة وكمّل.','الأذى المتكرر = تنمّر. احكي لمدرس أو أخصائي أو بابا وماما… ده مش «فتنة»، ده حماية.','أمانك أولًا: ابعد واحكي فورًا.'];const a=sv(id);a.c=a.c||{};
   const draw=()=>{r.querySelector('#bd').innerHTML=S.map((s,i)=>`<div class="brow"><b>${s[0]}</b><div class="chips">${A.map((x,j)=>`<button type="button" class="pk${a.c[i]===j?(j===s[1]?' on':' bad'):''}" data-i="${i}" data-j="${j}">${x}</button>`).join('')}</div>${a.c[i]===s[1]&&a.last===i?`<div class="fb ok">${W[i]}</div>`:''}</div>`).join('')+(S.every((s,i)=>a.c[i]===s[1])?'<div class="reveal">«سلامًا» = <mark>رد سليم</mark>… مش إنك تستحمل الظلم لوحدك. الحكي لكبير تثق فيه <b>قوة</b> مش ضعف.</div>':'');
    $$('[data-j]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=+b.dataset.j;a.c[i]=j;a.last=i;save();j===S[i][1]?SFX.ok():SFX.no();if(S.every((s,k)=>a.c[k]===s[1]))win(id);draw();});};draw();}});
+
+/* n_afw */
+scene({q:1,tip:'<ol><li>آدم <b>خد حقه</b>: حازم اعتذر وجه يساعده يصلّح البركان.</li><li>دلوقتي قرار آدم: يعمل إيه؟ مفيش إجابة «إجبارية» — بس فيه إجابة <b>أفضل</b>.</li></ol>',
+ chk:{i:'بابين: «آخد حقي وبس» / «آخد حقي وأعفو» + حديث',a:'الصورة: حازم وآدم ويوسف بيصلّحوا البركان سوا',s:'الاختيار الأخلاقي الحر + حديث يحفّز الفضل',t:'أخلاقي + تأملي'},
+ html:()=>wrap('<span class="tag g">بعد ما خدت حقك… 🌟</span><h2>العفو… <mark>ضعف ولا عِزّ؟</mark></h2><div class="two"><button type="button" class="sit door" data-d="0"><b>⚖ خدت حقي… وخلاص</b><small>وده عدل ومسموح</small></button><button type="button" class="sit door" data-d="1"><b>🌟 خدت حقي… وسامحته</b><small>وصاحبته كمان</small></button></div><div id="ax"></div>',PH('fix',{cap:'بيصلّحوا البركان سوا 🌋'})),
+ bind:(r,id)=>{const a=sv(id);const draw=()=>{$$('[data-d]',r).forEach(b=>b.classList.toggle('ok',a.d===+b.dataset.d));
+   r.querySelector('#ax').innerHTML=a.d==null?'':(a.d===0?'<div class="fb info">ده <b>عدل</b> ومفيهوش حاجة ✓… بس تعالى شوف الباب التاني 👀</div>':'')+(a.d===1||a.s?`<div class="reveal">قال ﷺ: «<b>وما زاد اللهُ عبدًا بعفوٍ إلا عِزًّا</b>».<div class="src">مسلم (2588)</div>العفو <mark>بعد ما تقدر</mark> مش ضعف… ده رفعة. ﴿فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ﴾ 💙</div>`:'');};
+  $$('[data-d]',r).forEach(b=>b.onclick=()=>{a.d=+b.dataset.d;if(a.d===1)a.s=1;save();SFX.ok();win(id);draw();});draw();}});
 
 /* 11 home: Maryam */
 scene({sec:'في البيت',q:1,tip:'<ol><li>نفس اليوم بالليل: مريم متوترة من امتحان بكرة… وآدم جه يساعدها، فقالت: «<b>إنت مش فاهم حاجة! سيبني!</b>»</li><li>اسأل: «مريم دي جاهلة؟» (لأ! متضايقة). بس ردّنا برضه يبقى سلامًا.</li><li>الفصل يختار رد آدم.</li></ol>',
@@ -1124,6 +1235,12 @@ scene({sec:'موقف جديد',q:1,tip:'<ol><li>موقف جديد خالص: سل
    if(a.s.every(x=>x!=null)){if(c.every(Boolean)){if(!ST.done[id]){win(id);SFX.fanfare();}phSwap(img,'salma_ok','سلمى هادية… والموقف عدّى 💙');}else phSwap(img,'salma','لسه فيه حاجة محتاجة تتعدّل…');}
    $$('[data-k]',r).forEach(b=>b.onclick=()=>{a.s[+b.dataset.k]=+b.dataset.i;save();SFX.pop();draw();});};draw();}});
 
+/* n_match */
+scene({sec:'مواقف تانية',q:1,tip:'<ol><li>نقل لموقف جديد: ماشت في الحوش. لاعب عمل فاول عنيف على آدم وقاله: «قوم يا تمثيل!»</li><li>اختاروا… وفيه مشتّتات شبه الصح.</li></ol>',
+ chk:{i:'اختيار من 3 + تغذية راجعة لكل مشتت',a:'صورة الماتش بتتحرك ببطء',s:'النقل لسياق جديد (Transfer) + مشتتات = مفاهيم خاطئة',t:'تطبيق + تمييز'},
+ html:()=>wrap(`<span class="tag">في الماتش ⚽</span><h2>فاول… و«قوم <mark>يا تمثيل!</mark>»</h2>${mcqHTML({q:'آدم يعمل إيه عشان «سلامًا» + «حقه»؟',opts:['يقوم يرد له الفاول أعنف','يقول له «ماشي» ويكمّل… ويطلب من الحكم/مدرس الألعاب ياخد حقه في الفاول','يسكت ويخرج من الماتش زعلان وما يلعبش تاني']})}`,PH('match',{cap:'ماتش الحوش ⚽'})),
+ bind:(r,id)=>{bindMCQ(r,id,{c:1,ok:'تمام: كلمة سليمة للسفاهة (*سلامًا*)، وحق الفاول عند *الحكم* (العدل) 💙',no:['ده انتقام… والرد بعنف أكتر ظلم.',null,'من حقك تكمّل وتلعب… والحق ليه طريق: الحكم.']});}});
+
 /* 13 retrieval */
 scene({sec:'نراجع',q:1,tip:'<ol><li>كل كلمة: طالب يقول معناها <b>بكلامه</b> قبل ما تقلب الكارت.</li><li>بعدين رتّبوا أجزاء الآية (تمرين حفظ؛ بعدها اقروها كاملة متصلة).</li></ol>',
  chk:{i:'4 كروت معاني بتتقلب + ترتيب 4 أجزاء من الآية',a:'الكروت بتتقلب، والأجزاء بتطير لمكانها',s:'تحدّي الاسترجاع + التجزئة للحفظ',t:'تذكّر + تسلسل'},
@@ -1134,24 +1251,38 @@ scene({sec:'نراجع',q:1,tip:'<ol><li>كل كلمة: طالب يقول معن
    r.querySelector('#vfx').innerHTML=a.n===V.length?`<div class="ayah" style="font-size:.95em;margin-top:.4em">${A63}</div>`:'';
    $$('[data-v]',r).forEach(b=>b.onclick=()=>{if(+b.dataset.v===a.n){a.n++;save();SFX.ok();if(a.n===V.length){win(id);SFX.fanfare();}draw();}else{SFX.no();shake(b);}});};draw();}});
 
+/* n_quiz */
+scene({sec:'تحدّي الفهم',q:1,tip:'<ol><li>5 أسئلة متلخبطة من كل الحلقة. كل طالب يجاوب في الشات <b>قبل</b> ما تدوس.</li><li>بعد كل سؤال: «ليه؟» من طالب.</li></ol>',
+ chk:{i:'5 أسئلة اختيار من متعدد بالتتابع + نتيجة',a:'كل إجابة بتلوّن، والنتيجة بتظهر في الآخر',s:'الممارسة المتداخلة (Interleaving) + استرجاع',t:'تذكّر + فهم + تطبيق'},
+ html:()=>wrap('<span class="tag">تحدّي الفهم 🧠</span><div class="dots" id="qd"></div><div id="qz"></div>',PH('fair',{cap:'قرّبنا من المعرض… 🌋'})),
+ bind:(r,id)=>{const Q=[['«هونًا» يعني:',['ببطء وضعف','بسكينة ووقار من غير تكبر','بسرعة عشان نلحق'],1],['أنهي ده «خطاب جهل»؟',['المدرس بيصحح غلطتك','زميل بيناديك بلقب وحش','صاحبك بيقولك ما تغشش'],1],['«سلامًا» معناها:',['أسكت على أي ظلم','كلام سليم ما أردش فيه الجهل بجهل','أقول السلام عليكم وأمشي بس'],1],['لو حد كسر حاجتك عن قصد:',['أكسر حاجته','أطالبه بهدوء، ولو رفض أرجع لكبير مسؤول','أفضحه'],1],['«ما زاد الله عبدًا بعفو إلا…»',['عزًّا','تعبًا','فلوسًا'],0]];const a=sv(id);a.k=a.k||0;a.sc=a.sc||0;
+  const draw=()=>{r.querySelector('#qd').innerHTML=Q.map((_,i)=>`<i class="${i<a.k?'ok':i===a.k?'cur':''}"></i>`).join('');
+   if(a.k>=Q.length){r.querySelector('#qz').innerHTML=`<div class="reveal">خلّصت! ${a.sc}/${Q.length} من أول محاولة 🌟 الأهم: اتعلمنا <mark>ليه</mark> كل إجابة صح.</div>`;return;}
+   const q=Q[a.k];r.querySelector('#qz').innerHTML=`<div class="ask">${a.k+1}) ${q[0]}</div><div class="opts one">${q[1].map((o,i)=>`<button type="button" class="opt" data-q="${i}" style="animation:none"><span class="k">${LET[i]}</span><span>${o}</span></button>`).join('')}</div>`;let first=true;
+   $$('[data-q]',r).forEach(b=>b.onclick=()=>{const i=+b.dataset.q;if(i===q[2]){b.classList.add('right');SFX.ok();if(first)a.sc++;a.k++;save();if(a.k>=Q.length)win(id);setTimeout(()=>r.isConnected&&draw(),700);}else{first=false;b.classList.add('wrong');SFX.no();shake(b);}});};draw();}});
+
 /* 14 back to prediction + exit ticket */
 scene({sec:'وماذا بعد؟',q:1,tip:'<ol><li>ارجعوا لتوقعاتكم في أول الحلقة… كانت إيه؟</li><li>سؤال الخروج: موقف جديد. كل طالب يختار <b>لوحده</b> (رقم في الشات) قبل ما تكشف.</li></ol>',
  chk:{i:'عرض توقعات الفصل + سؤال خروج تشخيصي',a:'صورة آدم بيشرح مشروعه في معرض العلوم',s:'الرجوع للتوقع + تذكرة الخروج (Exit ticket) بمشتتات = مفاهيم خاطئة',t:'تقييم + نقل'},
  html:()=>wrap(`<span class="tag">رجعنا للتوقعات 🔓</span><div id="pv"></div>${mcqHTML({q:'سؤال الخروج: في الماتش، لاعب من الفريق التاني قالك «فريقكم فاشل وإنت أفشل واحد». أنهي رد «سلامًا»؟',opts:['تسكت قدامه… وبعد الماتش تفضحه قدام الكل','«ماشي… خلّينا نكمّل الماتش» وترجع تلعب','تشتمه بس بصوت واطي عشان محدش يسمع']})}`,
   PH('fair',{cap:'معرض العلوم… البركان اشتغل 🌋'})),
- bind:(r,id)=>{const p=ST.pred;const L=['يرد بنفس الطريقة','يسكت ويغلي','يرد رد هادي'];r.querySelector('#pv').innerHTML=`<div class="line">${p?`توقعاتكم: ${p.map((c,i)=>`<b>${L[i]}</b> (${c})`).join(' · ')}<br>`:''}والحكاية قالت: <b>الموقف ما بيختارش ردّك… إنت اللي بتختار</b>. وآدم وصّل مشروعه سليم 🌋</div>`;
+ bind:(r,id)=>{const p=ST.pred;const L=['يرد بنفس الطريقة','يسكت ويغلي','يرد رد هادي'];r.querySelector('#pv').innerHTML=`<div class="line">${p?`توقعاتكم: ${p.map((c,i)=>`<b>${L[i]}</b> (${c})`).join(' · ')}<br>`:''}والحكاية قالت: <b>الموقف ما بيختارش ردّك… إنت اللي بتختار</b>. وآدم ردّ سلامًا، وخد حقه بالعدل، وسامح… والبركان اتصلّح ووصل المعرض 🌋</div>`;
   bindMCQ(r,id,{c:1,ok:'بالظبط: كلمة سليمة وكمّلت = *سلامًا* 💙',no:['السكوت قدامه والفضيحة بعدين = رد بجهل متأخر… مش سلامًا.',null,'الشتيمة بصوت واطي برضه شتيمة!']});}});
 
-/* 15 plan + dua */
-scene({sec:'الختام',tip:'<ol><li>كل واحد يختار خطة <b>لنفسه</b> (مش لازم يقولها). مفيش نقاط هنا.</li><li>الدعاء… وبعدين «🏆 أبطال الفهم» لو عايز.</li></ol>',
- chk:{i:'خطة: لما ← هعمل ← ولو نسيت + الدعاء + أبطال الفهم (اختياري)',a:'الكارت بيتملي بالاختيارات، وصورة آدم ويوسف رايحين المسجد بهدوء',s:'نية التطبيق (Implementation intention)',t:'تخطيطي + تأملي'},
- html:()=>wrap('<span class="tag g">وماذا بعد؟ 🤍</span><h2>خطتي <mark>الأسبوع ده</mark></h2><div id="pl"></div><div class="ayah" style="font-size:1em;margin-top:.5em">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div><div class="src" style="text-align:center">دعاء كفارة المجلس — الترمذي (3433)</div><div class="row"><button class="btn ghost" type="button" id="wn">🏆 أبطال الفهم</button><button class="btn ghost" type="button" id="so">↺ امسح كل حاجة وابدأ من الأول</button></div><div id="wnx"></div>',
-  PH('mosque',{cap:'هَوْنًا… للمسجد 🕌'})),
- bind:(r,id)=>{const P=[['لما…',['حد يتريق عليّ','أخويا أو أختي يزعّقوا','أتغلب في ماتش']],['هعمل…',['🔴 أوقف ثانيتين','🟡 آخد نفس وأستعيذ','🟢 أقول كلمة سليمة وأمشي']],['ولو اتكرر الأذى…',['أحكي لكبير بثق فيه','أبعد عن المكان','أدعي له بالهداية']]];ST.writes[id]=ST.writes[id]||{};const W=ST.writes[id];
+/* 15 plan */
+scene({sec:'وماذا بعد؟',tip:'<ol><li>كل واحد يختار خطة <b>لنفسه</b> (مش لازم يقولها). مفيش نقاط هنا.</li></ol>',
+ chk:{i:'خطة: لما ← هعمل ← ولو اتظلمت',a:'الاختيارات بتنوّر وصورة آدم ويوسف في المعرض',s:'نية التطبيق (Implementation intention)',t:'تخطيطي + تأملي'},
+ html:()=>wrap('<span class="tag g">وماذا بعد؟ 🤍</span><h2>خطتي <mark>الأسبوع ده</mark></h2><div id="pl"></div><div class="plan" id="pc"></div>',PH('fair',{cap:'البركان اشتغل… 🌋'})),
+ bind:(r,id)=>{const P=[['لما…',['حد يتريق عليّ','أخويا أو أختي يزعّقوا','أتغلب في ماتش']],['هعمل…',['🔴 أوقف ثانيتين','🟡 آخد نفس وأستعيذ','🟢 أقول كلمة سليمة وأمشي']],['ولو حد ظلمني…',['أطالب بحقي بهدوء وحزم','أرجع لكبير مسؤول','آخد حقي… وأفكر أعفو']]];ST.writes[id]=ST.writes[id]||{};const W=ST.writes[id];
   const draw=()=>{r.querySelector('#pl').innerHTML=P.map((p,k)=>`<div class="brow"><b>${p[0]}</b>${p[1].map((o,i)=>`<button type="button" class="pk${W['k'+k]===i?' on':''}" data-k="${k}" data-i="${i}">${o}</button>`).join('')}</div>`).join('');
-   
-   $$('[data-k]',r).forEach(b=>b.onclick=()=>{W['k'+b.dataset.k]=+b.dataset.i;save();SFX.soft();draw();});};draw();
-  r.querySelector('#wn').onclick=()=>{const list=students().slice().sort((a,b)=>b.p-a.p).filter(s=>s.p>0).slice(0,3);r.querySelector('#wnx').innerHTML=list.length?`<div class="reveal">🏆 أبطال الفهم: ${list.map(s=>`<b>${esc(s.n)}</b> (${s.p})`).join(' · ')}</div>`:'<div class="fb info">مفيش نقاط متسجلة… كلكم أبطال 💙</div>';if(list.length){SFX.fanfare();confetti(60);}};
+   r.querySelector('#pc').innerHTML=P.map((p,k)=>`<p><b>${p[0]}</b> ${W['k'+k]!=null?p[1][W['k'+k]]:'…'}</p>`).join('');
+   $$('[data-k]',r).forEach(b=>b.onclick=()=>{W['k'+b.dataset.k]=+b.dataset.i;save();SFX.soft();if([0,1,2].every(k=>W['k'+k]!=null))win(id);draw();});};draw();}});
+
+/* n_dua */
+scene({sec:'الختام',tip:'<ol><li>اختم بدعاء كفارة المجلس… والطلاب يرددوا.</li><li>«🏆 أبطال الفهم» اختياري.</li></ol>',
+ chk:{i:'الدعاء + أبطال الفهم (اختياري) + ابدأ من الأول',a:'صورة آدم ويوسف رايحين المسجد بهدوء',s:'ختام هادئ + ربط بالعبادة',t:'تأملي'},
+ html:()=>wrap('<span class="tag g">نختم 🤍</span><h2>دعاء <mark>كفارة المجلس</mark></h2><div class="ayah" style="font-size:1.05em">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</div><div class="src" style="text-align:center">الترمذي (3433)</div><p class="p" style="text-align:center">الحلقة الجاية: صفة تانية من صفات <b>عباد الرحمن</b> 🌙</p><div class="row"><button class="btn ghost" type="button" id="wn">🏆 أبطال الفهم</button><button class="btn ghost" type="button" id="so">↺ امسح كل حاجة وابدأ من الأول</button></div><div id="wnx"></div>',PH('mosque',{cap:'هَوْنًا… للمسجد 🕌'})),
+ bind:(r,id)=>{win(id);r.querySelector('#wn').onclick=()=>{const list=students().slice().sort((a,b)=>b.p-a.p).filter(s=>s.p>0).slice(0,3);r.querySelector('#wnx').innerHTML=list.length?`<div class="reveal">🏆 أبطال الفهم: ${list.map(s=>`<b>${esc(s.n)}</b> (${s.p})`).join(' · ')}</div>`:'<div class="fb info">مفيش نقاط متسجلة… كلكم أبطال 💙</div>';if(list.length){SFX.fanfare();confetti(60);}};
   r.querySelector('#so').onclick=()=>{panel('<h3>تبدأ الحلقة من الأول؟</h3><p class="p">هتتمسح الإجابات والنقط من الجهاز ده.</p><div class="row"><button class="btn" type="button" id="y">أيوه</button><button class="btn ghost" type="button" id="n">لأ</button></div>','reset');$('#y').onclick=()=>{const m=ST.mute;ST=fresh();ST.mute=m;save();closeP();renderTop();go(0);};$('#n').onclick=closeP;};}});
 
 /* ============ navigation ============ */
