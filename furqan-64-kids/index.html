@@ -750,6 +750,12 @@ input[type=range]{width:100%;accent-color:var(--teal-d);height:1.6em}
 .slotk{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.3em .8em;font-weight:800;min-width:6em;text-align:center}
 .duaw .w{opacity:.25;transition:opacity .3s}.duaw .w.lit{opacity:1}
 .rtop{margin-bottom:.2em}
+.duaw{display:flex;flex-wrap:wrap;gap:.25em .4em;justify-content:center;min-height:2.6em}
+.duaw .dw{display:inline-flex;align-items:center;justify-content:center;min-width:2.4em;transition:all .3s}
+.duaw .dw i{display:block;width:2.6em;height:.5em;border-radius:.4em;background:rgba(255,255,255,.35)}
+.duaw .dw.on{color:#fff;opacity:1}
+.duaw .dw.nw{animation:dwpop .55s both;color:#FBC2A7;text-shadow:0 0 14px rgba(251,194,167,.9)}
+@keyframes dwpop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1)}}
 
 </style>
 </head>
@@ -1173,9 +1179,9 @@ scene({sec:'دعاء النوم',tip:'<ol><li>دوس على الكلمات وا�
  chk:{i:'كلمات الدعاء بتنوّر بالضغط واحدة واحدة',a:'الكلمة بتنوّر والأطفال بيرددوا',s:'الحفظ بالتكرار الموزّع',t:'تذكّر'},
  html:()=>wrap('<span class="tag g">نحفظ 🤲</span><h2>دعاء <mark>النوم</mark></h2><div class="ayah duaw" id="dw"></div><div class="row"><button class="btn" type="button" id="dn">🤲 الكلمة اللي بعدها</button></div><div id="dr"></div>',PH('k_sleep',{cap:'قبل النوم…'})),
  bind:(r,id)=>{const W=['بِاسْمِكَ','اللَّهُمَّ','أَمُوتُ','وَأَحْيَا'];const a=sv(id);a.k=a.k||0;a.n=a.n||0;
-  const draw=()=>{r.querySelector('#dw').innerHTML=W.map((w,i)=>`<span class="w${i<a.k?' lit':''}">${w}</span>`).join(' ');r.querySelector('#dn').textContent=a.k<W.length?'🤲 الكلمة اللي بعدها':'↺ تاني ('+a.n+'/3)';
+  const draw=(nw)=>{r.querySelector('#dw').innerHTML=W.map((w,i)=>`<span class="dw${i<a.k?' on':''}${i===nw?' nw':''}">${i<a.k?w:'<i></i>'}</span>`).join(' ');r.querySelector('#dn').textContent=a.k<W.length?'🤲 الكلمة اللي بعدها':'↺ تاني ('+a.n+'/3)';
    if(a.n>=1)r.querySelector('#dr').innerHTML='<div class="reveal">كان ﷺ إذا أخذ مضجعه قال: «<b>باسمك اللهم أموت وأحيا</b>» 🤍<div class="src">البخاري (6324)</div></div>';};
-  r.querySelector('#dn').onclick=()=>{if(a.k<W.length){a.k++;SFX.pop();if(a.k===W.length){a.n++;if(a.n===1)win(id);}}else a.k=0;save();draw();};draw();}});
+  r.querySelector('#dn').onclick=()=>{let nw=-1;if(a.k<W.length){nw=a.k;a.k++;SFX.pop();if(a.k===W.length){a.n++;SFX.ok();if(a.n===1)win(id);}}else a.k=0;save();draw(nw);};draw();}});
 
 /* 12 sort habits */
 scene({sec:'عادات الليل',q:1,tip:'<ol><li>كل كارت: يساعدني أصحى للفجر ولا لأ؟</li><li>الأطفال يقولوا «👍» أو «👎».</li></ol>',
