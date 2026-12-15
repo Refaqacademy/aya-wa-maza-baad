@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيون عباد الرحمن • نسخة البنات • الفرقان ٧٢–٧٧ (١٠–١٥ سنة)</title>
+<meta name="claude:search" content="درس تفاعلي للمعلم يعرضه على الشاشة: شرايح بحجم 1920×1080 لآيات سورة الفرقان ٧٢–٧٧ مع تفاعلات وألعاب ونقاط للطلاب. فيه سحب وفرز وتوصيل ومسابقات فرق وعجلة مواقف وكارت تحدي ودعاء ختام. يشبه عرض بوربوينت تفاعلي لحصة دين للأطفال.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@400;600;700;800;900&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>/* ===== Rafaq lesson engine (shared) ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg0)}
+body{font-family:var(--font-body);color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
+input,textarea{font:inherit;color:inherit;user-select:text;-webkit-user-select:text}
+:focus-visible{outline:4px solid var(--accent);outline-offset:3px}
+mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 .08em;border-radius:4px}
+
+/* fixed 1920x1080 stage that scales to fit */
+#viewport{position:fixed;inset:0;overflow:hidden;background:var(--bg0)}
+#app{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+#bgfx{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+
+/* top bar */
+.topbar{position:relative;z-index:20;height:92px;display:flex;align-items:center;gap:14px;padding:0 34px;flex:none}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{width:58px;height:58px;border-radius:18px;background:var(--brand);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:24px;font-weight:700;box-shadow:inset 0 -5px 0 rgba(0,0,0,.16),0 8px 20px rgba(34,172,196,.3)}
+.logo .t1{font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1.1}
+.logo .t2{font-size:17px;font-weight:700;color:var(--muted)}
+.topbar .sp{flex:1}
+.tb{height:54px;min-width:54px;padding:0 18px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:19px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 12px rgba(20,50,70,.06);transition:transform .15s,background .2s,color .2s}
+.tb:hover{transform:translateY(-2px);background:var(--brand);color:#fff;border-color:var(--brand)}
+.tb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.leader{display:none;align-items:center;gap:8px;height:54px;padding:0 18px;border-radius:16px;background:linear-gradient(135deg,#ffd76a,#f6a33d);color:#4a2500;font-weight:900;font-size:19px;box-shadow:0 6px 16px rgba(246,163,61,.35)}
+.leader.show{display:inline-flex;animation:pop .5s}
+.badges{display:flex;gap:8px;align-items:center;margin-inline-start:10px}
+.badge{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--soft);border:2px dashed var(--line);filter:grayscale(1);opacity:.55;transition:.5s}
+.badge.got{filter:none;opacity:1;border:2px solid var(--accent);background:#fff;box-shadow:0 0 0 6px rgba(243,112,69,.12);animation:badgeIn .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes badgeIn{0%{transform:scale(.2) rotate(-60deg)}100%{transform:none}}
+
+/* slide area */
+.stagewrap{position:relative;z-index:5;flex:1;min-height:0;padding:0 40px}
+.slide{position:absolute;inset:0 40px 0;display:flex;flex-direction:column}
+.slide .head{display:flex;align-items:center;gap:18px;height:86px;flex:none}
+.phase{height:44px;padding:0 20px;border-radius:999px;font-weight:900;font-size:19px;display:inline-flex;align-items:center;gap:8px;background:var(--phase,var(--brand));color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.08)}
+.slide h2{font-family:var(--font-display);font-size:52px;font-weight:700;line-height:1.15;letter-spacing:0}
+.slide .body{flex:1;min-height:0;position:relative}
+.enter .head{animation:headIn .6s cubic-bezier(.2,.8,.2,1) both}
+.enter .body{animation:bodyIn .8s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes headIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes bodyIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media (pointer:coarse){.ayah .w{filter:none!important}}
+
+/* bottom: students + nav */
+.bottom{position:relative;z-index:20;height:150px;flex:none;display:flex;flex-direction:column;gap:8px;padding:6px 34px 16px}
+.students{display:flex;gap:10px;align-items:center;height:62px;overflow:hidden}
+.students .lbl{font-weight:900;color:var(--muted);font-size:18px;white-space:nowrap}
+.stu{height:54px;padding:0 10px 0 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;white-space:nowrap;transition:transform .15s}
+.stu b{min-width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:19px}
+.stu:hover{transform:translateY(-3px)}
+.stu.bump{animation:bump .45s}
+.stu.lead{border-color:#f6a33d;background:#fff8e6}
+@keyframes bump{40%{transform:scale(1.15)}}
+.students .empty{color:var(--muted);font-weight:700;font-size:18px}
+.navrow{display:flex;align-items:center;gap:14px;height:64px}
+.navbtn{height:60px;min-width:150px;padding:0 26px;border-radius:18px;font-weight:900;font-size:23px;background:var(--card);border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:.2s}
+.navbtn.next{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(34,172,196,.32)}
+.navbtn.next.pulse{animation:pulse 1.4s infinite}
+.navbtn:disabled{opacity:.35;cursor:default}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(243,112,69,.55)}70%{box-shadow:0 0 0 18px rgba(243,112,69,0)}100%{box-shadow:0 0 0 0 rgba(243,112,69,0)}}
+.ticks{flex:1;display:flex;gap:5px;align-items:center;height:60px}
+.tick{flex:1;height:12px;border-radius:6px;background:var(--line);transition:.3s;position:relative}
+.tick.done{background:var(--brand)}
+.tick.cur{background:var(--accent);height:20px}
+.tick:hover{transform:scaleY(1.5)}
+.counter{height:60px;padding:0 20px;border-radius:18px;font-weight:900;font-size:22px;background:var(--soft);border:2px solid var(--line)}
+.hint{position:absolute;bottom:158px;left:50%;transform:translateX(-50%);z-index:15;background:rgba(23,54,74,.82);color:#fff;padding:8px 22px;border-radius:999px;font-weight:800;font-size:18px;opacity:0;pointer-events:none;transition:opacity .4s}
+.hint.show{opacity:1;animation:floaty 2.4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translate(-50%,-6px)}}
+
+/* panels / modals */
+.modal{position:absolute;inset:0;z-index:60;background:rgba(15,35,48,.42);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.panel{width:min(1240px,90%);max-height:860px;overflow:auto;background:#fff;border-radius:34px;padding:40px 48px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .4s cubic-bezier(.2,1.4,.4,1)}
+.panel h3{font-family:var(--font-display);font-size:42px;margin-bottom:16px}
+.panel p,.panel li{font-size:24px;line-height:1.7}
+.panel .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.idx button{text-align:start;padding:14px 18px;border-radius:16px;background:var(--soft);font-weight:800;font-size:20px;border:2px solid transparent}
+.idx button.cur{border-color:var(--accent);background:#fff3ee}
+.idx button span{color:var(--muted);margin-inline-end:8px}
+.tnote dt{font-weight:900;color:var(--brand-d);font-size:22px;margin-top:10px}
+.tnote dd{font-size:23px;line-height:1.65}
+.btn{height:64px;padding:0 30px;border-radius:20px;font-weight:900;font-size:24px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 18px rgba(34,172,196,.3);transition:.2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.o{background:var(--accent);box-shadow:0 8px 18px rgba(243,112,69,.3)}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+textarea.big{width:100%;min-height:200px;border-radius:20px;border:2px solid var(--line);padding:18px;font-size:24px;resize:none}
+.timerbox{position:absolute;top:104px;left:56px;z-index:30;background:#fff;border-radius:26px;padding:12px 22px;display:none;align-items:center;gap:16px;box-shadow:0 12px 30px rgba(0,0,0,.14);border:3px solid var(--brand)}
+.timerbox.show{display:flex}
+.timerbox .tv{font-family:var(--font-display);font-size:46px;min-width:120px;text-align:center}
+.timerbox.warn{border-color:var(--accent);animation:shake .5s infinite}
+.timerbox button{height:46px;padding:0 14px;border-radius:12px;background:var(--soft);font-weight:800;font-size:18px}
+@keyframes shake{25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
+
+/* confetti */
+.cf{position:absolute;z-index:80;pointer-events:none;width:14px;height:20px;border-radius:3px;top:-30px}
+
+/* ===== reusable components ===== */
+.card{background:var(--card);border-radius:30px;border:2px solid var(--line);box-shadow:0 18px 40px rgba(20,50,70,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px;height:100%;align-items:center}
+.grid2.wide{grid-template-columns:1.1fr .9fr}
+.photo{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 24px 50px rgba(20,50,70,.18);aspect-ratio:16/9;background:#eee}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 18s ease-in-out infinite alternate}
+.photo.still img{animation:none}
+@keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.photo .cap{position:absolute;inset:auto 0 0 0;padding:22px 28px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-weight:800;font-size:26px}
+.photo .swap{position:absolute;inset:0;opacity:0;transition:opacity .9s}
+.photo .swap.on{opacity:1}
+.say{position:relative;background:#fff;border-radius:26px;padding:20px 26px;font-size:28px;font-weight:700;line-height:1.6;box-shadow:0 10px 24px rgba(0,0,0,.08);border:2px solid var(--line)}
+.lead-txt{font-size:32px;font-weight:700;line-height:1.65}
+.small{font-size:22px;color:var(--muted);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:16px}
+.opt{position:relative;text-align:start;padding:20px 26px;border-radius:24px;background:#fff;border:3px solid var(--line);font-size:27px;font-weight:800;line-height:1.45;display:flex;align-items:center;gap:16px;transition:transform .2s,border-color .2s,background .2s;box-shadow:0 6px 14px rgba(0,0,0,.05)}
+.opt .ic{font-size:36px;flex:none}
+.opt:hover{transform:translateX(-8px);border-color:var(--brand)}
+.opt.ok{border-color:var(--good);background:var(--good-bg);animation:okp .5s}
+.opt.no{border-color:var(--bad);background:var(--bad-bg);animation:nop .45s}
+.opt.dim{opacity:.45}
+@keyframes okp{40%{transform:scale(1.04)}}
+@keyframes nop{20%,60%{transform:translateX(10px)}40%,80%{transform:translateX(-10px)}}
+.why{margin-top:18px;padding:20px 26px;border-radius:24px;background:var(--soft);font-size:26px;font-weight:700;line-height:1.6;display:none;border-inline-start:8px solid var(--brand)}
+.why.show{display:block;animation:bodyIn .5s}
+.why.bad{border-color:var(--bad)}
+.why.good{border-color:var(--good)}
+.chipz{display:flex;flex-wrap:wrap;gap:14px}
+.chipx{padding:14px 22px;border-radius:18px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:25px;cursor:grab;box-shadow:0 6px 14px rgba(0,0,0,.06);transition:transform .15s,opacity .3s;touch-action:none}
+.chipx:active{cursor:grabbing}
+.chipx.dragging{transform:scale(1.08) rotate(-2deg);box-shadow:0 20px 40px rgba(0,0,0,.2);z-index:90}
+.chipx.sel{border-color:var(--accent);background:#fff3ee;transform:translateY(-4px)}
+.bin{border-radius:30px;border:4px dashed var(--line);padding:22px;display:flex;flex-direction:column;gap:12px;min-height:300px;transition:.2s;background:rgba(255,255,255,.6)}
+.bin h4{font-family:var(--font-display);font-size:34px;display:flex;align-items:center;gap:10px}
+.bin.over{border-color:var(--accent);background:#fff6f1;transform:scale(1.02)}
+.bin .chipx{cursor:default}
+.ayah{font-family:var(--font-quran);font-size:56px;line-height:2.15;text-align:center;color:var(--ink);direction:rtl}
+.ayah .w{display:inline-block;opacity:0;transform:translateY(18px);filter:blur(6px);transition:all .6s cubic-bezier(.2,.8,.2,1);padding:0 .08em;border-radius:12px}
+.ayah .w.in{opacity:1;transform:none;filter:none}
+.ayah .w.key{color:var(--accent-d);cursor:pointer}
+.ayah .w.key:hover,.ayah .w.key.lit{background:var(--hl)}
+.ayah .num{font-size:.75em;color:var(--brand-d)}
+.ayahbox{background:linear-gradient(180deg,#fff,#fbfaf6);border-radius:36px;padding:34px 46px;border:2px solid var(--line);box-shadow:0 22px 50px rgba(20,50,70,.1);position:relative}
+.ayahbox::before{content:'';position:absolute;inset:12px;border:2px solid var(--hl);border-radius:28px;pointer-events:none}
+.ref{display:block;text-align:center;font-weight:800;color:var(--muted);font-size:21px;margin-top:6px;font-family:var(--font-body)}
+.flip{perspective:1400px;cursor:pointer}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;gap:12px}
+.flip .f{background:#fff;border:3px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+.flip .b{background:var(--brand);color:#fff;transform:rotateY(180deg);box-shadow:0 14px 30px rgba(34,172,196,.3)}
+.qbar{display:flex;align-items:center;gap:20px}
+.qnum{font-family:var(--font-display);font-size:30px;color:var(--brand-d)}
+.qtimer{height:16px;flex:1;background:var(--line);border-radius:8px;overflow:hidden}
+.qtimer i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));width:100%;transition:width 1s linear}
+.teams{display:flex;gap:20px}
+.team{flex:1;border-radius:24px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:26px;color:#fff}
+.team button{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.25);font-size:30px;font-weight:900;color:#fff}
+.team .sc{font-family:var(--font-display);font-size:44px}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:24px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:var(--soft);font-weight:800;font-size:20px}
+.tapme{animation:tapme 1.6s ease-in-out infinite}
+@keyframes tapme{50%{transform:scale(1.06)}}
+
+/* ===== kit components ===== */
+.hidden{display:none!important}
+.center-t{text-align:center}
+.center-r{justify-content:center}
+.row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn.big{height:auto;font-size:34px;padding:20px 46px;border-radius:24px}
+.shake{animation:nop .45s}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;height:100%;align-items:center}
+.cv-art{position:relative;height:100%;display:grid;place-items:center}
+.aperture{width:760px;aspect-ratio:16/10;border-radius:46px;overflow:hidden;box-shadow:0 30px 70px rgba(20,50,70,.22);clip-path:circle(0% at 50% 50%);animation:apOpen 1.8s cubic-bezier(.7,0,.2,1) .2s forwards}
+.aperture img{width:100%;height:100%;object-fit:cover;animation:kenburns 20s ease-in-out infinite alternate}
+@keyframes apOpen{to{clip-path:circle(75% at 50% 50%)}}
+.cv-txt h1{font-family:var(--font-display);font-size:96px;line-height:1.1;margin:14px 0 10px;color:var(--ink)}
+.cv-txt h1 em{font-style:normal;color:var(--accent)}
+.cv-txt p{font-size:32px;font-weight:700;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.cv-ayat{font-family:var(--font-quran);font-size:34px;color:var(--brand-d);margin-bottom:30px;line-height:1.9}
+.cv-txt>*{opacity:0;animation:bodyIn .8s forwards}
+.cv-txt>*:nth-child(2){animation-delay:.5s}.cv-txt>*:nth-child(3){animation-delay:.8s}.cv-txt>*:nth-child(4){animation-delay:1.1s}.cv-txt>*:nth-child(5){animation-delay:1.4s}
+
+/* ayah */
+.ay-wrap{height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;align-items:center}
+.ayahbox{width:100%;max-width:1640px}
+.ayahbox .ayah{font-size:62px}
+.ref{text-align:center;color:var(--muted);font-weight:800;font-size:22px;margin-top:4px}
+.kmean{min-height:74px;font-size:32px;font-weight:800;padding:14px 30px;border-radius:22px;background:var(--hl);opacity:0;transform:translateY(10px);transition:.4s}
+.kmean.show{opacity:1;transform:none}
+.kmean b{color:var(--accent-d);font-family:var(--font-quran);font-size:40px}
+.pred{padding:34px 40px;max-width:1500px;width:100%;text-align:center;transition:.5s}
+.pred.gone{display:none}
+.pq{font-size:40px;font-weight:900;margin-bottom:24px}
+.pchips{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.pchip{padding:16px 28px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:28px;font-weight:800}
+.pchip.on{border-color:var(--accent);background:#fff3ee;transform:scale(1.06)}
+.small-hint{font-size:24px;font-weight:800;color:var(--muted)}
+
+/* lens */
+.lens-grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:30px;height:calc(100% - 70px);align-items:stretch;padding-top:10px}
+.lens{position:relative;border-radius:36px;background:#fff;border:3px solid var(--line);box-shadow:0 18px 40px rgba(20,50,70,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;overflow:hidden;text-align:center}
+.lens .lw{font-family:var(--font-quran);font-size:84px;color:var(--brand-d);filter:blur(14px);transition:filter 1s cubic-bezier(.2,.8,.2,1)}
+.lens .lm{font-size:32px;font-weight:900;line-height:1.5;opacity:0;transform:translateY(16px);transition:.7s .5s}
+.lens .lx{font-size:24px;font-weight:700;color:var(--muted);line-height:1.55;opacity:0;transition:.7s .9s}
+.lens .ring{position:absolute;width:220px;height:220px;border-radius:50%;border:10px solid var(--brand);opacity:.18;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.8);transition:1s}
+.lens.on .lw{filter:none}
+.lens.on .lm,.lens.on .lx{opacity:1;transform:none}
+.lens.on .ring{transform:translate(-50%,-50%) scale(5);opacity:0}
+.lens:not(.on){animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.02)}}
+.lens-foot{text-align:center;font-weight:800;font-size:24px;color:var(--muted);margin-top:16px}
+
+/* flips */
+.flips{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:24px;height:calc(100% - 90px);margin-top:16px}
+.flips .flip{min-height:0}
+.flip .fi{font-size:64px}
+.flip .ft{font-size:30px;font-weight:900;line-height:1.45}
+.flip .b{font-size:27px;font-weight:800;line-height:1.6}
+.flip.seen .f{border-color:var(--brand)}
+
+/* sort */
+.sort{display:flex;flex-direction:column;gap:18px;height:100%}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:70px}
+.bins{display:grid;grid-template-columns:repeat(var(--b),1fr);gap:24px;flex:1;min-height:0}
+.bin{border-color:color-mix(in srgb,var(--bc) 45%,transparent)}
+.bin h4{color:var(--bc);margin:0}
+.bin .got{display:flex;flex-wrap:wrap;gap:10px}
+.chipx.placed{border-color:var(--good);background:var(--good-bg);animation:okp .5s}
+.sort .why{margin-top:0}
+
+/* scenario */
+.scen{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;height:100%}
+.sc-photo{aspect-ratio:auto;height:100%}
+.sc-photo img{position:absolute;inset:0}
+.sc-side{display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.story{font-size:26px}
+.sc-q{font-size:30px;font-weight:900;color:var(--accent-d)}
+.sc-opts .opt{padding:14px 22px;font-size:25px}
+.sc-side .why{margin-top:0;font-size:24px;padding:14px 22px}
+.flipbtn{align-self:flex-start;font-size:22px;padding:10px 20px}
+.other{font-size:24px;background:var(--soft)}
+.meter{position:absolute;top:20px;inset-inline-start:20px;background:rgba(255,255,255,.92);border-radius:18px;padding:10px 16px;font-weight:900;font-size:20px;width:300px}
+.meter i{display:block;height:14px;border-radius:9px;background:#eee;margin-top:6px;position:relative;overflow:hidden}
+.meter i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--v);background:linear-gradient(90deg,var(--bad),var(--gold),var(--good));transition:width 1s}
+
+/* true / false */
+.tf{display:flex;flex-direction:column;align-items:center;gap:22px;height:100%;justify-content:center}
+.tf-count{display:flex;gap:10px}.tf-count i{width:46px;height:10px;border-radius:6px;background:var(--line)}.tf-count i.d{background:var(--brand)}.tf-count i.c{background:var(--accent)}
+.tf-card{width:1300px;min-height:200px;display:grid;place-items:center;padding:30px 50px;font-size:40px;font-weight:900;text-align:center;line-height:1.5}
+.tf-card.in{animation:cardIn .55s cubic-bezier(.2,.8,.2,1)}
+.tf-card.good{border-color:var(--good);background:var(--good-bg)}.tf-card.bad{border-color:var(--bad);background:var(--bad-bg)}
+@keyframes cardIn{from{transform:translateX(-120px) rotate(-4deg);opacity:0}}
+.tf-btns{display:flex;gap:30px}
+.tfb{font-size:36px;font-weight:900;padding:18px 60px;border-radius:24px;color:#fff}
+.tfb.yes{background:var(--good)}.tfb.no{background:var(--bad)}
+.tfb:disabled{opacity:.45}
+.tf .why{width:1300px;margin:0}
+
+/* match */
+.match{display:grid;grid-template-columns:1fr 260px 1fr;height:calc(100% - 110px);align-items:center}
+.mcol{display:flex;flex-direction:column;gap:16px}
+.mi{padding:18px 24px;border-radius:22px;background:#fff;border:3px solid var(--line);font-size:26px;font-weight:800;text-align:start;line-height:1.45}
+.mi.sel{border-color:var(--accent);background:#fff3ee}
+.mi.ok{border-color:var(--good);background:var(--good-bg)}
+.mlines{width:100%;height:100%;overflow:visible}
+.mlines path{fill:none;stroke-width:6;stroke-linecap:round;stroke:var(--good);stroke-dasharray:600;stroke-dashoffset:600;animation:draw .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* order */
+.order{display:flex;flex-direction:column;gap:30px;height:calc(100% - 100px);justify-content:center}
+.oslots{display:grid;grid-template-columns:repeat(var(--oc,1),1fr);grid-auto-flow:column;grid-template-rows:repeat(var(--or,6),auto);gap:10px}
+.oslot{display:flex;align-items:center;gap:16px;height:var(--oh,62px);border-radius:18px;border:3px dashed var(--line);padding:0 18px;font-size:26px;font-weight:800;background:rgba(255,255,255,.6)}
+.oslot span{width:42px;height:42px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:900;color:#fff}
+.oslot.f{border-style:solid;border-color:var(--good);background:var(--good-bg);animation:okp .5s}
+.oslot.f span{background:var(--good)}
+.opool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ochip{padding:14px 22px;border-radius:18px;background:#fff;border:3px solid var(--line);font-size:25px;font-weight:800}
+.ochip.used{visibility:hidden}
+
+/* poll */
+.poll{display:flex;flex-direction:column;gap:24px;height:100%;justify-content:center;max-width:1500px;margin:auto}
+.pbars{display:flex;flex-direction:column;gap:16px}
+.pbar{position:relative;display:flex;align-items:center;height:84px;border-radius:22px;background:#fff;border:3px solid var(--line);overflow:hidden;font-size:30px;font-weight:900;padding:0 26px}
+.pbar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--hl);transition:width .5s}
+.pbar .pl,.pbar b{position:relative}.pbar b{margin-inline-start:auto;font-family:var(--font-display);font-size:40px}
+.pbar.ans{border-color:var(--good)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--muted);font-size:22px}
+.poll .why{margin:0}
+
+/* think pair share */
+.tps{display:flex;flex-direction:column;gap:18px;height:100%}
+.tps-q{padding:26px 36px;font-size:36px;font-weight:900;line-height:1.5;text-align:center}
+.tps-ph{display:flex;gap:16px;justify-content:center}
+.ph{padding:14px 30px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:26px;font-weight:900}
+.ph small{font-size:18px;color:var(--muted)}
+.ph.on{background:var(--brand);color:#fff;border-color:var(--brand)}.ph.on small{color:#e7fbff}
+.bubbles{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:16px;justify-content:center;padding:10px;overflow:hidden}
+.bub{padding:16px 28px;border-radius:40px 40px 40px 8px;background:#fff;border:3px solid var(--line);font-size:27px;font-weight:800;transform:rotate(var(--r));animation:bubIn .5s cubic-bezier(.2,1.4,.4,1)}
+.bub.star{border-color:var(--gold);background:#fff8e6}
+.bub.pop{transform:scale(1.4);opacity:0;transition:.3s}
+.bub.popped{border-color:var(--good);background:var(--good-bg)}
+@keyframes bubIn{from{transform:scale(.2) rotate(var(--r));opacity:0}}
+.tps-in{display:flex;gap:12px;justify-content:center}
+.tps-in input{width:720px;font:inherit;font-size:24px;padding:14px 20px;border-radius:18px;border:3px solid var(--line);background:#fff}
+
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:16px;height:100%}
+.qtop{display:flex;align-items:center;gap:20px}
+.qn{font-weight:900;font-size:24px;white-space:nowrap}
+.qtime{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.qtime i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--brand))}
+.quiz .teams{flex:none;gap:12px}
+.quiz .team{padding:8px 14px;font-size:20px;gap:10px}
+.quiz .team .sc{font-size:32px}
+.quiz .team button{width:44px;height:44px;font-size:26px}
+.team.t1{background:var(--brand)}.team.t2{background:var(--accent)}
+.qq{padding:24px 34px;font-size:36px;font-weight:900;line-height:1.5;text-align:center}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qo{display:flex;align-items:center;gap:16px;padding:18px 24px;border-radius:22px;background:#fff;border:3px solid var(--line);font-size:27px;font-weight:800;text-align:start;line-height:1.4}
+.qo span{width:48px;height:48px;flex:none;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-weight:900}
+.qo.ok{border-color:var(--good);background:var(--good-bg);animation:okp .5s}.qo.no{border-color:var(--bad);background:var(--bad-bg);animation:nop .45s}
+.quiz .why{margin:0;font-size:24px;padding:14px 22px}
+
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:18px;height:calc(100% - 100px)}
+.mc{perspective:1000px;padding:0;background:none}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.mc.on .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:grid;place-items:center;padding:14px;text-align:center;font-weight:900}
+.mc .f{background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;font-size:54px}
+.mc .b{background:#fff;border:3px solid var(--line);transform:rotateY(180deg);font-size:25px;line-height:1.45}
+.mc.ok .b{border-color:var(--good);background:var(--good-bg)}
+.mem+.why{margin-top:14px}
+
+/* wheel */
+.wheelw{display:grid;grid-template-columns:auto 1fr;gap:50px;height:100%;align-items:center}
+.wheel-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px}
+.wsvg{width:560px;height:560px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.15))}
+.pin{position:absolute;top:-14px;font-size:54px;color:var(--ink);z-index:2}
+.wres{padding:34px 40px;display:flex;flex-direction:column;gap:18px}
+.wt{font-size:36px;font-weight:900;line-height:1.5}
+.wq{font-size:28px;font-weight:800;color:var(--accent-d)}
+.wa{font-size:28px;font-weight:800;background:var(--good-bg);border-radius:20px;padding:18px 24px;line-height:1.6;animation:bodyIn .5s}
+
+/* challenge */
+.chal{display:grid;grid-template-columns:1fr 680px;gap:40px;height:100%}
+.ch-pick{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.chg h4{margin:0 0 8px;font-size:28px;font-family:var(--font-display)}
+.chz{display:flex;flex-wrap:wrap;gap:10px}
+.cho{padding:12px 20px;border-radius:16px;background:#fff;border:3px solid var(--line);font-size:23px;font-weight:800}
+.cho.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.ch-card{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.chc{background:linear-gradient(160deg,#fff,var(--soft));border:4px solid var(--brand);border-radius:34px;padding:30px 34px;box-shadow:0 26px 60px rgba(20,50,70,.16);display:flex;flex-direction:column;gap:14px}
+.chl{font-family:var(--font-display);font-size:34px;display:flex;align-items:center;gap:12px}
+.chl .mark{background:var(--brand);color:#fff;border-radius:12px;padding:2px 14px;font-size:24px}
+.chname{width:100%;font:inherit;font-size:26px;font-weight:800;padding:10px 16px;border-radius:14px;border:2px dashed var(--line);background:#fff}
+.chr{display:flex;gap:12px;font-size:25px;font-weight:800;line-height:1.5}.chr b{color:var(--accent-d);white-space:nowrap}
+.chr span.pop{animation:okp .5s}
+.chs{font-size:20px;color:var(--muted);font-weight:700}
+.cpok{font-weight:800;color:var(--good);min-height:30px}
+
+/* podium */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:30px;height:calc(100% - 110px)}
+.pod{width:340px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:podUp 1s cubic-bezier(.2,1.3,.4,1) backwards}
+.pod .pn{font-family:var(--font-display);font-size:44px}.pod .pp{font-size:28px;font-weight:900;color:var(--muted)}
+.pod .blk{width:100%;border-radius:26px 26px 0 0;display:grid;place-items:start center;padding-top:20px;font-size:90px;color:#fff}
+.p1 .blk{height:380px;background:linear-gradient(var(--gold),#e39b12)}.p2 .blk{height:280px;background:linear-gradient(#c9d4da,#9aa9b2)}.p3 .blk{height:200px;background:linear-gradient(#f0b48a,#d0844f)}
+.p1{animation-delay:.6s}.p3{animation-delay:.3s}
+@keyframes podUp{from{transform:translateY(300px);opacity:0}}
+.trophy{font-size:160px;animation:breathe 2s infinite}
+
+/* dua */
+.dua{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center}
+.dua-art{font-size:110px;animation:breathe 3s infinite}
+.dua-t{font-family:var(--font-quran);font-size:50px;line-height:2;max-width:1500px;color:var(--ink)}
+.dua-k{font-size:26px;font-weight:800;color:var(--muted)}
+
+/* balance */
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:40px;height:100%;align-items:center}
+.scale{position:relative;height:520px;display:flex;justify-content:center}
+.post{position:absolute;bottom:0;width:26px;height:430px;background:linear-gradient(var(--brand-d),var(--brand));border-radius:13px}
+.post::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:240px;height:34px;border-radius:17px;background:var(--brand-d)}
+.beam{position:absolute;top:80px;width:720px;height:20px;border-radius:10px;background:var(--ink);transform:rotate(var(--a,0deg));transition:transform 1s cubic-bezier(.3,1.4,.4,1);z-index:2}
+.pan{position:absolute;top:10px;width:250px;display:flex;flex-direction:column;align-items:center;transform:rotate(calc(-1*var(--a,0deg)));transition:transform 1s cubic-bezier(.3,1.4,.4,1);transform-origin:top center}
+.pan.L{left:-50px}.pan.R{right:-50px}
+.pan::before{content:'';width:4px;height:120px;background:var(--muted)}
+.pan .pl{width:250px;min-height:90px;border-radius:0 0 120px 120px;background:#fff;border:4px solid var(--ink);display:grid;place-items:center;font-weight:900;font-size:24px;padding:10px;text-align:center}
+.stack{display:flex;flex-wrap:wrap;justify-content:center;font-size:42px;max-width:250px}
+.stack span{animation:dropIn .5s cubic-bezier(.3,1.4,.4,1)}
+@keyframes dropIn{from{transform:translateY(-120px);opacity:0}}
+.bal-side{display:flex;flex-direction:column;gap:18px}
+.bal-items{display:flex;flex-wrap:wrap;gap:12px}
+.bi{padding:14px 20px;border-radius:18px;background:#fff;border:3px solid var(--line);font-size:24px;font-weight:800}
+.bi.ok{border-color:var(--good);background:var(--good-bg)}.bi.no{border-color:var(--bad);background:var(--bad-bg);opacity:.6}
+
+/* hold */
+.hold{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.hold .say{max-width:1400px;text-align:center}
+.holdb{position:relative;width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.14);display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.holdb svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.holdb .trk{fill:none;stroke:var(--line);stroke-width:18}
+.holdb .prg{fill:none;stroke:var(--good);stroke-width:18;stroke-linecap:round;transition:stroke-dashoffset .1s}
+.holdb .hl{font-size:30px;font-weight:900;max-width:200px;text-align:center}
+.holdb.press{transform:scale(.95)}
+.holdb.full{background:var(--good-bg);animation:okp .6s}
+.hmsg{font-size:30px;font-weight:900;color:var(--brand-d);min-height:50px;text-align:center}
+
+/* lock */
+.lock{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.lk-door{background:#fff;border:4px solid var(--line);border-radius:40px;padding:30px 60px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 22px 50px rgba(0,0,0,.08);transition:.8s}
+.lk-ic{font-size:80px}
+.lk-slots{display:flex;gap:16px;direction:rtl}
+.lk-slots span{width:110px;height:120px;border-radius:24px;border:4px dashed var(--line);display:grid;place-items:center;font-family:var(--font-quran);font-size:70px;color:var(--brand-d)}
+.lk-slots span.f{border-style:solid;border-color:var(--good);background:var(--good-bg);animation:okp .5s}
+.lk-clue{font-size:28px;font-weight:800;color:var(--muted)}
+.lk-keys{display:flex;gap:14px}
+.lk{width:100px;height:100px;border-radius:24px;background:#fff;border:3px solid var(--line);font-family:var(--font-quran);font-size:54px;box-shadow:0 8px 0 var(--line)}
+.lk.used{visibility:hidden}
+.lock.opened .lk-door{border-color:var(--gold);box-shadow:0 0 0 14px rgba(242,177,52,.18),0 30px 80px rgba(242,177,52,.35)}
+.lk-open{font-size:30px;font-weight:800;max-width:1400px;text-align:center;line-height:1.7;background:#fffaf0;border-radius:24px;padding:20px 30px;animation:bodyIn .8s}
+
+/* meter story */
+.mtr{display:grid;grid-template-columns:360px 1fr;gap:40px;height:100%;align-items:center}
+.mtr-face{display:flex;flex-direction:column;align-items:center;gap:16px;background:#fff;border-radius:36px;padding:34px;border:3px solid var(--line)}
+.face{font-size:160px;line-height:1;transition:transform .3s}.face.bump{transform:scale(1.25)}
+.mbar{width:100%;height:22px;border-radius:12px;background:var(--line);overflow:hidden}
+.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--bad),var(--gold),var(--good));transition:width .8s}
+.mlbl{font-weight:900;font-size:24px;text-align:center}
+.mtr-main{display:flex;flex-direction:column;gap:16px}
+.mtime{align-self:flex-start;font-size:24px}
+.mopts{display:flex;flex-direction:column;gap:12px}
+.mtr .why{margin:0}
+
+/* mirror */
+.mir{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;height:100%;align-items:center}
+.mir-ph .photo img{position:absolute;inset:0}
+.mir-ph .photo img:first-child{position:relative}
+.mir-side{display:flex;flex-direction:column;gap:18px}
+.mir-acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ma{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:20px;background:#fff;border:3px solid var(--line);font-size:23px;font-weight:800;text-align:start}
+.ma span{font-size:32px}.ma.on{border-color:var(--accent);background:#fff3ee}
+.mir-copy.good{border-color:var(--good);background:var(--good-bg)}.mir-copy.bad{border-color:var(--bad);background:var(--bad-bg)}
+
+/* jar */
+.jarw{display:grid;grid-template-columns:460px 1fr;gap:50px;height:100%;align-items:center}
+.jar{display:flex;flex-direction:column;align-items:center}
+.jlid{width:240px;height:40px;border-radius:14px;background:var(--accent);margin-bottom:-6px;z-index:2}
+.jbody{position:relative;width:340px;height:430px;border-radius:40px 40px 70px 70px;border:6px solid rgba(34,172,196,.5);background:rgba(255,255,255,.6);overflow:hidden}
+.jfill{position:absolute;inset:auto 0 0 0;height:0;background:linear-gradient(transparent,rgba(242,177,52,.35));transition:height .8s}
+.jitems{position:absolute;inset:0;display:flex;flex-direction:column-reverse;padding:14px;gap:6px}
+.jit{align-self:center;background:#fff;border-radius:14px;padding:6px 12px;font-size:18px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.08);animation:dropIn .6s cubic-bezier(.3,1.4,.4,1);max-width:300px;text-align:center}
+.jlbl{margin-top:12px;font-family:var(--font-display);font-size:34px}
+.jside{display:flex;flex-direction:column;gap:18px}
+.jchips{display:flex;flex-wrap:wrap;gap:12px}
+.jc{padding:14px 22px;border-radius:999px;background:#fff;border:3px solid var(--line);font-size:24px;font-weight:800}
+.jc.used{background:var(--good-bg);border-color:var(--good)}
+.jside .tps-in{justify-content:flex-start}.jside .tps-in input{width:560px}
+
+/* tug */
+.tug{display:flex;flex-direction:column;gap:20px;height:100%;justify-content:center}
+.tug-field{position:relative;height:150px;display:flex;align-items:center;gap:20px}
+.tug-t{font-size:30px;font-weight:900;padding:16px 24px;border-radius:20px;color:#fff;white-space:nowrap}
+.tug-t.L{background:var(--brand)}.tug-t.R{background:var(--accent)}
+.rope{flex:1;height:16px;border-radius:8px;background:repeating-linear-gradient(45deg,#c79a5b 0 14px,#a97b3f 14px 28px);position:relative;display:grid;place-items:center}
+.knot{position:absolute;top:50%;left:50%;margin:-40px 0 0 -32px;font-size:60px;transition:transform .8s cubic-bezier(.3,1.4,.4,1)}
+.tug-field .mid{position:absolute;left:50%;top:10px;bottom:10px;width:4px;background:var(--line)}
+.tq{padding:26px 34px;font-size:34px;font-weight:900;text-align:center;line-height:1.5}
+.tq small{color:var(--muted);font-size:22px}
+.tug-ctrl{display:flex;justify-content:space-between;gap:16px}
+.tug-ctrl .tl{background:var(--brand)}.tug-ctrl .tr{background:var(--accent)}
+.tug .why{margin:0}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.aperture{clip-path:none}.ayah .w{opacity:1;filter:none;transform:none}.cv-txt>*{opacity:1}}
+
+/* ===== Kit v2 styles ===== */
+.noTap,.noTap *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.fb{display:grid;place-items:end center;font-size:150px;line-height:1}
+@keyframes floatUp{to{transform:translateY(-260px) rotate(25deg);opacity:0}}
+@keyframes wob{50%{transform:rotate(-3deg) translateY(-4px)}}
+@keyframes glowp{50%{filter:drop-shadow(0 0 26px rgba(242,177,52,.9))}}
+
+/* hold v2 */
+.hold{height:100%;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:50px;-webkit-touch-callout:none}
+.hold-c{display:flex;flex-direction:column;align-items:center;gap:22px}
+.hold .say{max-width:1100px}
+.holdb{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;cursor:pointer;background:radial-gradient(circle at 50% 40%,#fff,#eaf6f9);border:none}
+.holdb .hpct{position:absolute;bottom:58px;font-size:26px;font-weight:900;color:var(--good)}
+.holdb .hl{pointer-events:none}.holdb svg{pointer-events:none}
+.hmsg{font-size:30px;font-weight:800;color:var(--muted);min-height:44px;text-align:center}
+.hold-me{position:relative;width:360px;height:560px;display:flex;align-items:flex-end;justify-content:center}
+.hm-img{max-height:540px;max-width:360px;object-fit:contain;filter:saturate(calc(.6 + var(--p,0)*.5));transform:scale(calc(.96 + var(--p,0)*.06));transition:filter .3s,transform .3s;animation:wob 4s ease-in-out infinite}
+.hold.won .hm-img{animation:glowp 1.6s infinite}
+.hm-say{position:absolute;top:0;right:-40px;max-width:330px;background:#fff;border:3px solid var(--line);border-radius:26px 26px 26px 6px;padding:14px 20px;font-size:24px;font-weight:800;box-shadow:0 12px 26px rgba(0,0,0,.1)}
+
+/* memory v2 */
+.mem2-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:14px}
+.mem2-top .lead-txt{font-size:28px}
+.mpeek{flex:none;background:var(--hl);color:var(--accent-d);border-radius:20px;padding:10px 22px;font-size:26px;font-weight:900}
+.mem2{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:18px;height:calc(100% - 170px)}
+.mc2{perspective:1200px;padding:0;background:none;border:none}
+.mc2 .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.mc2.on .in{transform:rotateY(180deg)}
+.mc2 .f,.mc2 .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;overflow:hidden}
+.mc2 .f{background:linear-gradient(135deg,var(--pc),color-mix(in srgb,var(--pc) 60%,#163049));color:#fff;display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.12)}
+.mc2 .f .mq{font-size:70px}.mc2 .f .mn{position:absolute;top:12px;right:16px;font-size:30px;font-weight:900;background:rgba(255,255,255,.25);border-radius:50%;width:52px;height:52px;display:grid;place-items:center}
+.mc2 .b{transform:rotateY(180deg);background:#fff;border:5px solid var(--pc);display:flex;flex-direction:column}
+.mc2 .mpic{flex:1;background-size:cover;background-position:center}
+.mc2 .mic{flex:1;display:grid;place-items:center;font-size:90px;background:color-mix(in srgb,var(--pc) 12%,#fff)}
+.mc2 .mtx{padding:10px 12px;font-size:24px;font-weight:900;line-height:1.35;text-align:center;background:color-mix(in srgb,var(--pc) 14%,#fff);min-height:78px;display:grid;place-items:center}
+.mc2.ok .b{box-shadow:0 0 0 6px var(--good);animation:okp .5s}
+.mem2+.why{margin-top:12px}
+
+/* order v2 */
+.order.pics .oslots{grid-template-columns:repeat(var(--n),1fr);grid-auto-flow:row;grid-template-rows:auto}
+.order.pics .oslot{height:200px;flex-direction:column;justify-content:flex-start;padding:10px;gap:6px}
+.order.pics .oslot div{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
+.order.pics .opool{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin-top:16px}
+.order.pics .ochip{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px}
+.opic{display:block;width:100%;aspect-ratio:16/10;border-radius:14px;background-size:cover;background-position:center}
+.order.pics .oslot .opic{width:100%;height:100px;aspect-ratio:auto}
+.order.pics .otx{font-size:22px;line-height:1.3}
+.order.quran .ochip,.order.quran .oslot div{font-family:var(--font-quran);font-size:28px;line-height:1.7}
+.order.quran .ochip{padding:10px 22px}
+.order.quran .oslot{height:66px}
+.opool{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+/* dua v2 */
+.dua2{height:100%;display:grid;grid-template-columns:860px 1fr;gap:50px;align-items:center}
+.d2-pic{position:relative;height:100%;max-height:700px;border-radius:40px;overflow:hidden;box-shadow:0 30px 70px rgba(20,50,70,.25)}
+.d2-pic img{width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
+.d2-glow{position:absolute;inset:0;background:radial-gradient(circle at 70% 30%,rgba(255,214,140,.35),transparent 60%);animation:breathe 5s infinite}
+.d2-pic i{position:absolute;bottom:-10px;left:var(--x);width:8px;height:8px;border-radius:50%;background:#ffe7a8;box-shadow:0 0 12px #ffd36b;animation:floatUp var(--d) linear var(--dl) infinite}
+.d2-txt{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.d2-k1{font-family:var(--font-display);font-size:34px;color:var(--brand-d)}
+.dua2 .dua-t{font-size:46px;max-width:none;background:linear-gradient(160deg,#fff,#fff7ef);border-radius:30px;padding:24px 34px;box-shadow:0 14px 34px rgba(0,0,0,.07);border:3px solid #fbc2a7}
+
+/* challenge v2 (Rafaq certificate) */
+.chal2{display:grid;grid-template-columns:1fr 820px;gap:36px;height:100%}
+.chal2 .ch-pick{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.chg{background:#fff;border-radius:24px;padding:16px 20px;border-inline-start:10px solid var(--gc);box-shadow:0 10px 22px rgba(0,0,0,.06)}
+.chg h4{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:27px;font-family:var(--font-display)}
+.chg h4 i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--gc);color:#fff;display:grid;place-items:center;font-size:22px}
+.chz{display:flex;flex-wrap:wrap;gap:10px}
+.cho{padding:10px 18px;border-radius:16px;background:#fff;border:3px solid var(--line);font-size:22px;font-weight:800}
+.cho.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chg .cho.on{background:var(--gc);border-color:var(--gc)}
+.chal2 .ch-card{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.cert{position:relative;border-radius:34px;overflow:hidden;background:#fffaf5;box-shadow:0 30px 70px rgba(20,50,70,.22);border:5px solid transparent;background-image:linear-gradient(#fffaf5,#fffaf5),linear-gradient(135deg,#22acc4,#8bc7d7,#fbc2a7,#f37045);background-origin:border-box;background-clip:padding-box,border-box;transition:transform .5s}
+.cert.ready{animation:okp .7s}
+.cert-band{position:relative;display:flex;align-items:center;gap:16px;padding:18px 26px;background:linear-gradient(110deg,#22acc4,#14879c 45%,#f37045);color:#fff}
+.cmark{font-family:var(--font-display);font-size:40px;background:#fff;color:#22acc4;border-radius:16px;padding:0 18px;line-height:1.4}
+.cser{font-size:20px;font-weight:800;opacity:.95;flex:1}
+.cseal{position:relative;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,#ffd36b,#f2b134);color:#7a4b00;display:grid;place-items:center;text-align:center;font-size:30px;box-shadow:0 0 0 5px rgba(255,255,255,.6),0 8px 18px rgba(0,0,0,.2);margin-bottom:-46px;align-self:flex-start;animation:breathe 3s infinite}
+.cseal b{display:block;font-size:15px;line-height:1.15;margin-top:-30px;padding-top:34px}
+.cert-body{position:relative;z-index:1;padding:20px 30px 22px;display:flex;flex-direction:column;gap:12px}
+.ctitle{font-family:var(--font-display);font-size:34px;color:var(--ink)}
+.chname{width:100%;font:inherit;font-size:26px;font-weight:800;padding:8px 16px;border-radius:14px;border:2px dashed #fbc2a7;background:#fff}
+.crows{display:flex;flex-direction:column;gap:8px}
+.chr{display:flex;gap:12px;align-items:baseline;font-size:24px;font-weight:800;line-height:1.45;background:color-mix(in srgb,var(--gc) 10%,#fff);border-radius:14px;padding:6px 14px;border-inline-start:6px solid var(--gc)}
+.chr b{color:var(--gc);white-space:nowrap}
+.chr span.pop{animation:okp .5s}
+.cdays{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cday{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:16px;font-weight:800}
+.cday i{font-style:normal;font-size:26px;color:#f2b134}
+.cday.on{background:#fff4d6;border-color:#f2b134;animation:okp .4s}
+.csign{display:grid;grid-template-columns:1fr 1fr;gap:30px;font-size:18px;font-weight:800;color:var(--muted);text-align:center}
+.csign span{display:block;height:34px;border-bottom:2px dashed var(--muted);margin-bottom:4px}
+.cdots{position:absolute;inset:0;pointer-events:none;z-index:0}
+.cdots i{position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;border-radius:50%;background:var(--c);opacity:.18}
+.ch-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cpok{font-weight:800;color:var(--good);font-size:22px}
+
+/* record */
+.rec{display:grid;grid-template-columns:1fr 760px;gap:36px;height:100%}
+.rec-m{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.rmc{display:grid;grid-template-columns:90px 1fr;grid-template-rows:auto auto;column-gap:16px;text-align:start;padding:16px 22px;border-radius:26px;background:#fff;border:4px solid var(--line);box-shadow:0 10px 22px rgba(0,0,0,.06);transition:.25s}
+.rmi{grid-row:1/3;font-size:64px;display:grid;place-items:center;background:color-mix(in srgb,var(--mc) 14%,#fff);border-radius:20px}
+.rmt{font-family:var(--font-display);font-size:30px;color:var(--mc)}
+.rmd{font-size:22px;font-weight:700;color:var(--muted);line-height:1.5}
+.rmc.on{border-color:var(--mc);transform:scale(1.02);box-shadow:0 16px 30px color-mix(in srgb,var(--mc) 30%,transparent)}
+.rec-s{display:flex;gap:26px;align-items:center}
+.phone{--mc:#22acc4;width:380px;height:640px;border-radius:52px;background:#163049;padding:16px;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.ph-top{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:6px 16px;font-size:22px;font-weight:900}
+.rdot{width:18px;height:18px;border-radius:50%;background:#5d7385}
+.phone.live .rdot{background:#ff3b3b;animation:breathe 1s infinite}
+.ph-scr{flex:1;border-radius:34px;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--mc) 14%,#fff));padding:22px;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.ph-hint{font-size:24px;font-weight:800;color:var(--muted);text-align:center}
+.ph-hint b{color:var(--mc);font-family:var(--font-display);font-size:28px}
+.ph-lines p{margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.55;color:#7d8c99;transition:.3s;border-radius:12px;padding:4px 10px}
+.ph-lines p.cur{color:var(--ink);background:#fff;box-shadow:0 6px 14px rgba(0,0,0,.08);transform:scale(1.03)}
+.ph-bot{display:grid;place-items:center;padding-top:12px}
+.rbtn{width:86px;height:86px;border-radius:50%;background:#fff;border:6px solid #ff3b3b;color:#ff3b3b;font-size:40px;display:grid;place-items:center}
+.phone.live .rbtn{background:#ff3b3b;color:#fff}
+.rec-steps{display:flex;flex-direction:column;gap:14px}
+.rst2{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:800;background:#fff;border-radius:18px;padding:10px 16px;border:2px solid var(--line)}
+.rst2 i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--line);color:#fff;display:grid;place-items:center}
+.rst2.ok{border-color:var(--good);background:var(--good-bg)}.rst2.ok i{background:var(--good)}
+.rec+.why,.rec .why{margin-top:10px}
+
+/* catch */
+.catch{height:100%;display:flex;flex-direction:column;gap:12px}
+.ct-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ct-top .lead-txt{font-size:28px}
+.ct-score{display:flex;gap:12px;flex:none}
+.ct-score span{padding:8px 18px;border-radius:16px;font-size:24px;font-weight:900}
+.ct-score .g{background:var(--good-bg);color:var(--good)}.ct-score .x{background:var(--bad-bg);color:var(--bad)}
+.ct-arena{position:relative;flex:1;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#e9f7fb,#fff7ef);border:3px solid var(--line);touch-action:none;cursor:grab}
+.ct-sky{position:absolute;inset:auto 0 0 0;height:80px;background:linear-gradient(0deg,#d7ecd9,transparent)}
+.ct-me{position:absolute;left:0;bottom:0;width:220px;height:290px;display:flex;align-items:flex-end;justify-content:center;transition:filter .3s;will-change:transform}
+.ct-img{max-height:290px;max-width:220px;object-fit:contain}
+.ct-heart{position:absolute;top:-6px;font-size:46px}
+.ct-me.glow{filter:drop-shadow(0 0 22px rgba(47,158,110,.9))}
+.ct-me.hurt{filter:grayscale(.7) drop-shadow(0 0 16px rgba(217,79,79,.9));animation:nop .45s}
+.ct-me.win{filter:drop-shadow(0 0 26px rgba(242,177,52,.95))}
+.ct-it{position:absolute;left:0;top:0;padding:12px 22px;border-radius:999px;font-size:27px;font-weight:900;white-space:nowrap;box-shadow:0 10px 22px rgba(0,0,0,.12);will-change:transform}
+.ct-it.ok{background:#fff;border:4px solid var(--good);color:var(--good)}
+.ct-it.no{background:#fff;border:4px solid var(--bad);color:var(--bad)}
+.ct-it.got{transition:opacity .4s;opacity:0}
+.ct-it.hit{transition:opacity .4s;opacity:0}
+.ct-start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(255,255,255,.7);z-index:3}
+.ct-how{font-size:28px;font-weight:800;max-width:1100px;text-align:center;line-height:1.6}
+.ct-msg,.wk-msg{position:absolute;top:20px;left:50%;transform:translate(-50%,-30px);opacity:0;transition:.35s;padding:14px 26px;border-radius:20px;font-size:27px;font-weight:900;background:#fff;box-shadow:0 12px 26px rgba(0,0,0,.12);z-index:4;max-width:1300px;text-align:center}
+.ct-msg.show,.wk-msg.show{opacity:1;transform:translate(-50%,0)}
+.ct-msg.good,.wk-msg.good{border:3px solid var(--good);color:var(--good)}.ct-msg.bad,.wk-msg.bad{border:3px solid var(--bad);color:var(--bad)}
+.ct-msg.win{font-size:34px}
+
+/* walk */
+.walk{height:100%;display:flex;flex-direction:column;gap:12px}
+.wk-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.wk-top .lead-txt{font-size:28px}
+.wk-meter{flex:none;display:flex;gap:10px;align-items:center;padding:8px 18px;border-radius:16px;background:var(--good-bg);color:var(--good);font-size:23px;font-weight:900}
+.wk-meter b{font-size:32px}.wk-meter.bad{background:var(--bad-bg);color:var(--bad)}
+.wk-arena{position:relative;flex:1;border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#eaf6f9 0,#fff 60%,#f4e9dc 60%,#efe1cf 100%);border:3px solid var(--line);touch-action:none}
+.wk-street{position:absolute;left:0;right:0;bottom:60px;height:8px;background:repeating-linear-gradient(90deg,#d8c3a5 0 60px,transparent 60px 100px)}
+.wk-end{position:absolute;left:20px;bottom:110px;font-size:28px;font-weight:900;background:#fff;border-radius:16px;padding:8px 16px;border:3px solid var(--good)}
+.wk-zone{position:absolute;left:600px;top:30px;width:600px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.wk-ring{position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(ellipse,rgba(217,79,79,.14),transparent 70%);transition:.4s}
+.wk-zone.near .wk-ring{background:radial-gradient(ellipse,rgba(217,79,79,.28),transparent 70%)}
+.wk-zone.calm .wk-ring{background:radial-gradient(ellipse,rgba(47,158,110,.22),transparent 70%)}
+.wk-group{max-height:290px;max-width:560px;object-fit:contain;position:relative}
+.wk-gl{position:relative;font-size:22px;font-weight:900;color:var(--bad);background:#fff;border-radius:12px;padding:2px 12px}
+.wk-zone.calm .wk-gl{color:var(--good)}
+.wk-me{position:absolute;left:0;bottom:20px;width:220px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:grab;touch-action:none;will-change:transform;z-index:2}
+.wk-img{max-height:290px;max-width:220px;object-fit:contain;pointer-events:none}
+.wk-me.moving .wk-img{animation:wob .5s infinite}
+.wk-me.win .wk-img{filter:drop-shadow(0 0 24px rgba(242,177,52,.95))}
+.wk-hand{position:absolute;top:-34px;font-size:22px;font-weight:900;background:var(--accent);color:#fff;border-radius:14px;padding:4px 12px;animation:floaty 1.4s infinite;left:50%}
+.wk-stuck{position:absolute;top:30px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:300px}
+.wk-chip{background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:2px 10px;font-size:19px;font-weight:900;animation:pop .3s;cursor:pointer}
+.wk-chip.fly{animation:floatUp .6s forwards}
+.wk-fly{position:absolute;left:0;top:0;background:#fff;border:3px solid var(--bad);color:var(--bad);border-radius:16px;padding:4px 14px;font-size:22px;font-weight:900;white-space:nowrap;z-index:3}
+.wk-acts{position:absolute;right:20px;bottom:100px;z-index:3}
+
+/* cups */
+.cups{height:100%;display:flex;flex-direction:column;gap:6px;-webkit-touch-callout:none}
+.cu-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.cu-top .lead-txt{font-size:28px}
+.cu-cloud{align-self:center;font-size:70px;display:flex;align-items:center;gap:14px;line-height:1}
+.cu-cloud span{font-family:var(--font-quran);font-size:34px;background:#fff;border-radius:20px;padding:6px 20px;box-shadow:0 8px 18px rgba(0,0,0,.07)}
+.cu-row{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;align-items:end;padding:0 60px}
+.cu{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;touch-action:none;cursor:grab}
+.cu-plant{font-size:40px;opacity:0;transition:.6s;transform:scale(.3)}
+.cu.full .cu-plant{opacity:1;transform:scale(1.6)}
+.cu-v{width:240px;height:218px;transform:rotate(var(--r));transition:transform .35s cubic-bezier(.3,1.5,.4,1)}
+.cu-v svg{width:100%;height:100%;overflow:visible}
+.cu-g{fill:rgba(255,255,255,.55);stroke:var(--brand-d);stroke-width:7;stroke-linejoin:round}
+.cu-w{fill:#7fd0e0;transition:y 1.2s ease-out}
+.cu-l{font-size:28px;font-weight:900}
+.cu-s{font-size:22px;font-weight:800;color:var(--bad);text-align:center;min-height:62px;max-width:360px}
+.cu.open .cu-s{color:var(--good)}
+.cu.full .cu-s{color:var(--brand-d)}
+.cu-h{position:absolute;bottom:120px;font-size:22px;font-weight:900;background:var(--accent);color:#fff;border-radius:14px;padding:4px 12px;animation:floaty 1.4s infinite;left:50%;transition:opacity .3s}
+.cu-drop{position:absolute;top:-60px;font-style:normal;font-size:30px;animation:drip 1s ease-in forwards}
+.cu-drop.off{animation:dripOff 1.1s ease-in forwards}
+@keyframes drip{from{transform:translateY(-40px);opacity:0}20%{opacity:1}to{transform:translateY(200px);opacity:0}}
+@keyframes dripOff{from{transform:translateY(-40px);opacity:0}20%{opacity:1}60%{transform:translateY(130px) translateX(0)}to{transform:translateY(160px) translateX(90px);opacity:0}}
+
+/* follow */
+.follow{height:100%;display:flex;flex-direction:column;gap:12px}
+.fo-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.fo-top .lead-txt{font-size:28px}
+.fo-count{flex:none;background:var(--good-bg);color:var(--good);border-radius:16px;padding:8px 18px;font-size:24px;font-weight:900}
+.fo-arena{position:relative;flex:1;border-radius:34px;overflow:hidden;background:radial-gradient(circle at 20% 20%,#fff,#eef8fa 60%,#fdf1e8);border:3px solid var(--line);touch-action:none}
+.fo-st{position:absolute;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border-radius:22px;padding:10px 16px;border:3px dashed var(--line);box-shadow:0 8px 18px rgba(0,0,0,.06);transition:.3s;max-width:250px;text-align:center}
+.fo-ic{font-size:46px}.fo-t{font-size:21px;font-weight:900;line-height:1.3}
+.fo-st.good{border:3px solid var(--good);background:var(--good-bg)}.fo-st.bad{border:3px solid var(--bad);background:var(--bad-bg)}
+.fo-l,.fo-f{position:absolute;left:0;top:0;display:flex;align-items:flex-end;justify-content:center;will-change:transform;z-index:2}
+.fo-l{width:180px;height:300px;cursor:grab;touch-action:none}
+.fo-f{width:130px;height:210px;pointer-events:none}
+.fo-img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.fo-l.flip .fo-img,.fo-f.flip .fo-img{transform:scaleX(-1)}
+.fo-l .fb{font-size:130px}.fo-f .fb{font-size:90px}
+.fo-hand{position:absolute;top:-36px;font-size:22px;font-weight:900;background:var(--accent);color:#fff;border-radius:14px;padding:4px 12px;animation:floaty 1.4s infinite;left:50%;white-space:nowrap}
+.fo-say{position:absolute;top:-70px;left:50%;transform:translateX(-50%) scale(.6);opacity:0;transition:.3s;background:#fff;border-radius:18px;padding:8px 16px;font-size:21px;font-weight:900;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.12)}
+.fo-say.show{opacity:1;transform:translateX(-50%) scale(1)}
+.fo-say.good{border:3px solid var(--good);color:var(--good)}.fo-say.bad{border:3px solid var(--bad);color:var(--bad)}
+.fo-pr{position:absolute;font-style:normal;font-size:24px;opacity:.55;animation:fadeP 2.6s forwards;pointer-events:none;transform:translateX(-50%)}
+@keyframes fadeP{to{opacity:0}}
+.fo-pic{position:absolute;right:20px;bottom:20px;width:380px;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 16px 34px rgba(0,0,0,.18);opacity:0;transform:translateY(20px);transition:.4s;z-index:1;pointer-events:none}
+.fo-pic.show{opacity:1;transform:none}
+.fo-pic img{width:100%;height:210px;object-fit:cover;display:block}
+.fo-cap{padding:8px 14px;font-size:20px;font-weight:900}
+.fo-pic.good{border:4px solid var(--good)}.fo-pic.bad{border:4px solid var(--bad)}
+
+/* balance drag */
+.bal .bi{touch-action:none;cursor:grab;position:relative;z-index:1}
+.bi.dragging{z-index:20;box-shadow:0 18px 34px rgba(0,0,0,.2);transition:none}
+.scale.over .pan.L .pl{box-shadow:0 0 0 8px rgba(242,177,52,.5)}
+.bal-drop{position:absolute;top:-10px;left:0;font-size:22px;font-weight:900;color:var(--accent-d);background:var(--hl);border-radius:14px;padding:4px 12px}
+.feather{position:absolute;left:12%;top:120px;font-size:26px;font-weight:900;color:var(--muted);background:#fff;border-radius:16px;padding:6px 14px;border:2px dashed var(--muted);animation:featherUp 2.6s ease-in forwards;z-index:5;white-space:nowrap}
+@keyframes featherUp{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(40px,-60px) rotate(-12deg)}60%{transform:translate(-30px,-140px) rotate(10deg)}100%{transform:translate(60px,-260px) rotate(-14deg);opacity:0}}
+.order.pics{gap:18px}
+.order.pics .opool .opic{height:120px;aspect-ratio:auto}
+.order.pics .ochip{border-radius:22px}
+.bal-drop{top:-46px}
+.order.quran .oslots{gap:8px}
+.order.quran .oslot{height:56px}
+.order.quran .ochip,.order.quran .oslot div{font-size:26px;line-height:1.5}
+.order.quran .opool{margin-top:10px;gap:10px}
+
+:root{--bg0:#e9f5f8;--bg:#f6fbfc;--ink:#163049;--muted:#5d7385;--brand:#22acc4;--brand-d:#14879c;--accent:#f37045;--accent-d:#d9552a;--hl:#fde3d6;--card:#ffffff;--line:#d7e7ec;--soft:#eaf6f9;--good:#2f9e6e;--good-bg:#e6f6ee;--bad:#d94f4f;--bad-bg:#fdeceb;--gold:#f2b134;
+--font-body:'Cairo',sans-serif;--font-display:'Reem Kufi',sans-serif;--font-quran:'Amiri Quran','Amiri',serif}
+#bgfx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#bgfx i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%);animation:bok var(--d) ease-in-out infinite alternate}
+@keyframes bok{to{transform:translate(60px,-40px) scale(1.3)}}
+.glow{position:absolute;inset:auto 0 -120px 0;height:340px;background:radial-gradient(ellipse at center,rgba(242,177,52,.28),transparent 70%);pointer-events:none;animation:breathe 4s ease-in-out infinite}
+.home{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;height:100%;align-items:center}
+.hm-card{padding:44px 50px;display:flex;flex-direction:column;gap:18px}
+.hm-ic{font-size:80px}.hm-card h3{font-family:var(--font-display);font-size:44px;margin:0}
+.hm-q{font-size:46px;font-weight:900;color:var(--accent-d);line-height:1.5;background:var(--hl);border-radius:24px;padding:20px 28px}
+.hm-card p{font-size:28px;font-weight:700;line-height:1.7;color:var(--muted);margin:0}
+.hm-steps{display:flex;flex-direction:column;gap:20px}
+.hs{background:#fff;border-radius:24px;padding:26px 30px;font-size:32px;font-weight:900;border:3px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.06);opacity:0;animation:bodyIn .7s forwards}
+</style></head><body><div id="viewport"><div id="app"></div></div>
+<script>/* ===== Rafaq lesson engine (shared) ===== */
+(function(){
+const CFG=new Proxy({},{get:(t,k)=>(window.LESSON||{})[k]});
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const store={get(k,d){try{const v=localStorage.getItem(CFG.key+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(CFG.key+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- fit 1920x1080 ---------- */
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);app.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+/* Android Chrome can keep a stale paint of the scaled stage (text invisible until touched): nudge a repaint */
+let rpT=0;function repaint(){const t=app.style.transform;app.style.transform=t.replace(/scale\(([\d.e-]+)\)/,(m,v)=>`scale(${(+v)*0.9995})`);requestAnimationFrame(()=>requestAnimationFrame(()=>{app.style.transform=t}))}
+function soonRepaint(){clearTimeout(rpT);rpT=setTimeout(repaint,60)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(repaint);
+if(document.fonts)document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',soonRepaint);
+addEventListener('load',repaint);
+app.addEventListener('animationend',soonRepaint);app.addEventListener('transitionend',soonRepaint);
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+function tone(f,d,type,vol,when=0,slide){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const SFX={
+ tap:()=>tone(660,.07,'sine',.025),
+ flip:()=>tone(420,.12,'triangle',.03,0,700),
+ page:()=>tone(300,.18,'sine',.025,0,520),
+ drop:()=>tone(500,.09,'triangle',.03),
+ no:()=>{tone(220,.22,'sine',.05);tone(185,.25,'sine',.04,.1)},
+ ok:()=>{tone(784,.14,'triangle',.11);tone(1047,.22,'triangle',.11,.09)},
+ star:()=>{[880,1175,1568].forEach((f,i)=>tone(f,.18,'triangle',.11,i*.07))},
+ win:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.26,'triangle',.14,i*.12))},
+ tick:()=>tone(1200,.04,'square',.018),
+ send:()=>tone(520,.12,'sine',.03,0,900)
+};
+
+/* ---------- confetti ---------- */
+function confetti(n=90){const cols=['#22ACC4','#F37045','#FBC2A7','#8BC7D7','#f2b134','#2f9e6e'];for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*1920+'px';c.style.background=cols[i%cols.length];app.appendChild(c);const dx=(Math.random()-.5)*400,rot=Math.random()*900,dur=1800+Math.random()*1600;c.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${dx}px,1150px) rotate(${rot}deg)`}],{duration:dur,easing:'cubic-bezier(.25,.6,.4,1)'}).onfinish=()=>c.remove()}}
+
+/* ---------- students ---------- */
+let students=[];
+function saveStu(){store.set('students',students);renderStu()}
+function renderStu(){const box=$('#stuList');box.innerHTML='';if(!students.length){box.innerHTML='<span class="empty">اضغط «👥 الطلاب» لو حابب تضيف أسماء… أو كمّل من غيرها</span>';$('#leader').classList.remove('show');return}
+ const max=Math.max(...students.map(s=>s.p));
+ students.forEach((s,i)=>{const b=document.createElement('button');b.className='stu'+(max>0&&s.p===max?' lead':'');b.innerHTML=`${s.n}<b>${s.p}</b>`;b.title='ضغطة = نقطة • ضغطة طويلة أو كليك يمين = نقص نقطة';
+  let lp=null;b.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{lp='x';s.p=Math.max(0,s.p-1);saveStu()},650)});
+  b.addEventListener('pointerup',()=>{if(lp==='x'){lp=null;return}clearTimeout(lp);lp=null;s.p++;SFX.star();saveStu();setTimeout(()=>{const el=$$('.stu')[i];el&&el.classList.add('bump')},10)});
+  b.addEventListener('contextmenu',e=>{e.preventDefault()});box.appendChild(b)});
+ const L=$('#leader');if(max>0){const top=students.filter(s=>s.p===max).map(s=>s.n).join(' و ');L.innerHTML='👑 المتصدر: '+top;L.classList.add('show')}else L.classList.remove('show')}
+function stuModal(){const m=$('#mStu');$('#stuText').value=students.map(s=>s.n).join('\n');m.classList.add('show')}
+function stuSave(){let v=$('#stuText').value.trim();let names=v.split(/[\n،,]+/).map(x=>x.trim()).filter(Boolean);if(names.length===1&&/^\d+$/.test(names[0])){const n=Math.min(40,+names[0]);names=Array.from({length:n},(_,i)=>'طالب '+(i+1))}
+ const old=Object.fromEntries(students.map(s=>[s.n,s.p]));students=names.map(n=>({n,p:old[n]||0}));saveStu();$('#mStu').classList.remove('show')}
+function stuReset(){students.forEach(s=>s.p=0);saveStu()}
+
+/* ---------- timer ---------- */
+let tInt=null,tLeft=0;
+function timerStart(sec){clearInterval(tInt);tLeft=sec;const box=$('#timer');box.classList.add('show');box.classList.remove('warn');const draw=()=>{const m=Math.floor(tLeft/60),s=tLeft%60;$('#tv').textContent=`${m}:${String(s).padStart(2,'0')}`};draw();
+ tInt=setInterval(()=>{tLeft--;if(tLeft<=5&&tLeft>0){box.classList.add('warn');SFX.tick()}if(tLeft<=0){clearInterval(tInt);$('#tv').textContent='⏰';SFX.win();box.classList.remove('warn');return}draw()},1000)}
+function timerMenu(){const box=$('#timer');if(box.classList.contains('show')&&tInt){clearInterval(tInt);tInt=null;box.classList.remove('show');return}box.classList.add('show');$('#tv').textContent='⏱'}
+
+/* ---------- slide machinery ---------- */
+let slides=[],cur=0;
+let S=null; // current slide api
+function api(el,idx){const a={el,idx,isDone:false,steps:[],stepI:0,timers:[],
+ done(){if(a.isDone)return;a.isDone=true;$('#next').classList.add('pulse');const h=$('#hint');h.textContent=idx===slides.length-1?'خلصنا 🌟':'المس الشاشة أو «التالي» للي بعدها ←';h.classList.add('show')},
+ sfx:n=>SFX[n]&&SFX[n](),confetti,img:n=>'img/'+n+'.webp',
+ badge(i){const b=$$('.badge')[i];if(b&&!b.classList.contains('got')){b.classList.add('got');SFX.star();store.set('badges',$$('.badge').map(x=>x.classList.contains('got')))}},
+ later(fn,ms){const t=setTimeout(fn,ms);a.timers.push(t);return t},
+ setSteps(arr){a.steps=arr;a.stepI=0},
+ step(){if(a.stepI<a.steps.length){SFX.tap();a.steps[a.stepI++]();if(a.stepI>=a.steps.length&&!a.noAutoDone)a.done();return true}return false},
+ students:()=>students,timer:timerStart};return a}
+function h(html){const t=document.createElement('template');t.innerHTML=html.trim();return t.content.firstElementChild}
+function go(i,silent){if(i<0||i>=slides.length)return;if(S){S.timers.forEach(clearTimeout);S.cleanup&&S.cleanup()}cur=i;store.set('cur',cur);
+ const sd=slides[i],wrap=$('#stage');wrap.innerHTML='';
+ const el=h(`<section class="slide enter"><div class="head"><span class="phase" style="--phase:${(CFG.phases[sd.ph]||{}).c||'var(--brand)'}">${(CFG.phases[sd.ph]||{}).i||''} ${(CFG.phases[sd.ph]||{}).n||sd.ph||''}</span><h2>${sd.t}</h2></div><div class="body"></div></section>`);
+ if(sd.noHead)el.querySelector('.head').remove();
+ wrap.appendChild(el);$('#next').classList.remove('pulse');$('#hint').classList.remove('show');
+ S=api(el,i);try{sd.build(el.querySelector('.body'),S)}catch(e){console.error(e)}
+ if(sd.auto!==false&&!S.steps.length&&!S.waiting)S.done();
+ if(!silent)SFX.page();
+ $('#cnt').textContent=`📑 ${i+1} / ${slides.length}`;$('#prev').disabled=i===0;
+ $('#next').innerHTML=i===slides.length-1?'↺ من الأول':'التالي ←';
+ $$('.tick').forEach((t,k)=>{t.className='tick'+(k<i?' done':'')+(k===i?' cur':'')});
+ if(CFG.onGo)CFG.onGo(i,S);
+ [120,700,1300,2400].forEach(ms=>S.timers.push(setTimeout(()=>{if(ms===1300)el.classList.remove('enter');repaint()},ms)))}
+function next(){if(cur===slides.length-1){go(0);return}go(cur+1)}
+function prev(){go(cur-1)}
+
+/* stage tap = step / next */
+function stageTap(e){if(e.target.closest('button,input,textarea,.chipx,.opt,.flip,a,[data-tap],.bin,.noTap'))return;if(!S)return;if(S.step())return;if(S.isDone)next()}
+
+/* ---------- build chrome ---------- */
+function chrome(){
+ muted=store.get('mute',false);students=store.get('students',[]);slides=CFG.slides;cur=store.get('cur',0);if(cur>=slides.length)cur=0;
+ app.insertAdjacentHTML('beforeend',`
+ <div id="bgfx"></div>
+ <header class="topbar">
+  <div class="logo"><span class="mark">رفاق</span><div><div class="t1">${CFG.title}</div><div class="t2">${CFG.sub}</div></div></div>
+  <div class="badges">${CFG.badges.map(b=>`<span class="badge" title="${b[1]}">${b[0]}</span>`).join('')}</div>
+  <span class="sp"></span>
+  <span class="leader" id="leader"></span>
+  <button class="tb" id="bStu" title="الطلاب (اختياري)">👥 الطلاب</button>
+  <button class="tb" id="bTimer" title="مؤقت">⏱</button>
+  <button class="tb" id="bNote" title="للمعلم">💡 للمعلم</button>
+  <button class="tb" id="bReset" title="إعادة الصفحة">↻</button>
+  <button class="tb" id="bMute" title="الصوت">${muted?'🔇':'🔊'}</button>
+ </header>
+ <div class="stagewrap" id="stageWrap"><div id="stage"></div></div>
+ <div class="hint" id="hint"></div>
+ <footer class="bottom">
+  <div class="students"><span class="lbl">النقاط:</span><div id="stuList" style="display:flex;gap:10px;overflow:hidden"></div></div>
+  <div class="navrow">
+   <button class="navbtn" id="prev">→ السابق</button>
+   <div class="ticks" id="ticks">${slides.map((s,i)=>`<button class="tick" data-i="${i}" title="${i+1}. ${s.t.replace(/<[^>]+>/g,'')}"></button>`).join('')}</div>
+   <button class="counter" id="cnt"></button>
+   <button class="navbtn next" id="next">التالي ←</button>
+  </div>
+ </footer>
+ <div class="timerbox" id="timer"><span class="tv" id="tv">⏱</span>${[30,60,120,180].map(s=>`<button data-s="${s}">${s<60?s+'ث':s/60+'د'}</button>`).join('')}<button data-x="1">✕</button></div>
+ <div class="modal" id="mStu"><div class="panel"><h3>👥 الطلاب (اختياري)</h3><p>اكتب اسم كل طالب في سطر… أو اكتب العدد بس (مثلًا 8) وهتتعمل أرقام لوحدها.</p><textarea class="big" id="stuText" placeholder="عمر&#10;مريم&#10;يوسف"></textarea><div class="row"><button class="btn" id="stuOk">حفظ</button><button class="btn ghost" id="stuZero">تصفير النقاط</button><button class="btn ghost" id="stuClose">إغلاق</button></div></div></div>
+ <div class="modal" id="mIdx"><div class="panel"><h3>📑 فهرس الشرايح</h3><div class="idx" id="idxList"></div></div></div>
+ <div class="modal" id="mNote"><div class="panel"><h3>💡 للمعلم</h3><dl class="tnote" id="noteBody"></dl><div class="row"><button class="btn ghost" id="noteClose">إغلاق</button></div></div></div>`);
+ $('#prev').onclick=prev;$('#next').onclick=next;
+ $('#ticks').onclick=e=>{const t=e.target.closest('.tick');if(t)go(+t.dataset.i)};
+ $('#cnt').onclick=()=>{$('#idxList').innerHTML=slides.map((s,i)=>`<button data-i="${i}" class="${i===cur?'cur':''}"><span>${i+1}</span>${s.t.replace(/<[^>]+>/g,'')}</button>`).join('');$('#mIdx').classList.add('show')};
+ $('#idxList').onclick=e=>{const b=e.target.closest('button');if(b){$('#mIdx').classList.remove('show');go(+b.dataset.i)}};
+ $('#bStu').onclick=stuModal;$('#stuOk').onclick=stuSave;$('#stuClose').onclick=()=>$('#mStu').classList.remove('show');$('#stuZero').onclick=()=>{stuReset();$('#mStu').classList.remove('show')};
+ $('#bTimer').onclick=timerMenu;$('#timer').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){clearInterval(tInt);tInt=null;$('#timer').classList.remove('show');return}timerStart(+b.dataset.s)};
+ $('#bNote').onclick=()=>{const n=slides[cur].note||{};$('#noteBody').innerHTML=[['🎯 الهدف',n.goal],['🧠 الاستراتيجية وطريقة التفكير',n.strat],['🎮 التلعيب',n.game],['❓ اسأل الطلاب',n.ask],['✅ الإجابة المتوقعة',n.exp],['📚 ملاحظة علمية',n.sci],['⏱ الوقت',n.time]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('');$('#mNote').classList.add('show')};
+ $('#noteClose').onclick=()=>$('#mNote').classList.remove('show');
+ $$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+ $('#bReset').onclick=()=>go(cur,true);
+ $('#bMute').onclick=()=>{muted=!muted;store.set('mute',muted);$('#bMute').textContent=muted?'🔇':'🔊'};
+ $('#stageWrap').addEventListener('click',stageTap);
+ addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if($$('.modal.show').length){if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('show'));return}
+  if(e.key==='ArrowLeft'||e.key==='PageDown'){e.preventDefault();if(!(S&&S.step()))next()}else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);else if(e.key===' '){e.preventDefault();if(S&&!S.step()&&S.isDone)next()}});
+ const bs=store.get('badges',[]);$$('.badge').forEach((b,i)=>{if(bs[i])b.classList.add('got')});
+ if(CFG.bg)CFG.bg($('#bgfx'));
+ renderStu();go(cur,true)}
+
+/* ---------- helpers exposed for slide code ---------- */
+window.R={h,$,$$,SFX,confetti,store,shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ resetBadges(){$$('.badge').forEach(b=>b.classList.remove('got'));store.set('badges',[])},go,next,
+ /* pointer drag: makes .chipx inside root draggable to [data-drop] zones. onDrop(chip,zone)->bool(accepted). Tap-select fallback. */
+ drag(root,onDrop){let sel=null;const zones=()=>$$('[data-drop]',root);
+  root.addEventListener('pointerdown',e=>{const c=e.target.closest('.chipx');if(!c||c.dataset.locked)return;e.preventDefault();const scale=app.getBoundingClientRect().width/1920;const r=c.getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;let moved=false;const ghost=c;const start={x:e.clientX,y:e.clientY};
+   const mv=ev=>{const dx=(ev.clientX-start.x)/scale,dy=(ev.clientY-start.y)/scale;if(!moved&&Math.hypot(dx,dy)<8)return;if(!moved){moved=true;ghost.classList.add('dragging');ghost.style.position='relative';ghost.style.zIndex=90}ghost.style.transform=`translate(${dx}px,${dy}px) scale(1.06) rotate(-2deg)`;zones().forEach(z=>{const zr=z.getBoundingClientRect();z.classList.toggle('over',ev.clientX>zr.left&&ev.clientX<zr.right&&ev.clientY>zr.top&&ev.clientY<zr.bottom)})};
+   const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);ghost.classList.remove('dragging');ghost.style.transform='';ghost.style.zIndex='';const z=zones().find(z=>z.classList.contains('over'));zones().forEach(z=>z.classList.remove('over'));
+    if(!moved){ // tap select
+     if(sel===c){c.classList.remove('sel');sel=null}else{sel&&sel.classList.remove('sel');sel=c;c.classList.add('sel');SFX.tap()}return}
+    if(z)onDrop(c,z)};
+   addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+  root.addEventListener('click',e=>{const z=e.target.closest('[data-drop]');if(z&&sel&&!e.target.closest('.chipx')){const c=sel;sel.classList.remove('sel');sel=null;onDrop(c,z)}})},
+ /* choice list: opts [{t,ic,ok,why,img}], returns el. cb(opt,i) */
+ choices(opts,cb,opt={}){const box=h('<div class="opts"></div>');let locked=false;opts.forEach((o,i)=>{const b=h(`<button class="opt"><span class="ic">${o.ic||'•'}</span><span>${o.t}</span></button>`);b.onclick=()=>{if(locked&&!opt.multi)return;if(o.ok===false){b.classList.add('no');SFX.no()}else{b.classList.add('ok');SFX.ok();if(!opt.multi){locked=true;$$('.opt',box).forEach(x=>x!==b&&x.classList.add('dim'))}}cb&&cb(o,i,b)};box.appendChild(b)});return box},
+ ayah(text,num,keys){/* text words; keys = {word:meaning} highlight */const ws=text.split(' ');return `<div class="ayah">${ws.map(w=>{const k=keys&&Object.keys(keys).find(k=>w.includes(k));return `<span class="w${k?' key':''}"${k?` data-k="${k}"`:''}>${w}</span>`}).join(' ')} <span class="w num">﴿${num}﴾</span></div>`},
+ revealAyah(root,stepMs=140){const ws=$$('.ayah .w',root);ws.forEach((w,i)=>setTimeout(()=>{w.classList.add('in');if(i%3===0)SFX.tap()},i*stepMs));return ws.length*stepMs}
+};
+document.addEventListener('DOMContentLoaded',chrome);
+})();
+</script><script>/* ===== Slide component kit ===== */
+(function(){
+const {h,$,$$,SFX,confetti,shuffle}=window.R;
+const esc=s=>String(s);
+const K={};
+const img=n=>`img/${n}.webp`;
+K.img=img;
+
+/* ---------- Cover ---------- */
+K.cover=o=>(b,S)=>{b.innerHTML=`<div class="cover">
+ <div class="cv-art"><div class="aperture"><img src="${img(o.img)}" alt=""></div>${o.art||''}</div>
+ <div class="cv-txt"><div class="pill">${o.kicker}</div><h1>${o.title}</h1><p>${o.sub}</p>
+ <div class="cv-ayat">${o.ayat}</div>
+ <div class="row"><button class="btn big" data-go>يلا نبدأ ←</button><button class="btn ghost" data-stu>👥 الطلاب (اختياري)</button></div></div></div>`;
+ $('[data-go]',b).onclick=()=>{SFX.ok();R.next()};$('[data-stu]',b).onclick=()=>$('#bStu').click();};
+
+/* ---------- Ayah reveal with predict + key words ---------- */
+K.ayah=o=>(b,S)=>{S.noAutoDone=true;
+ const pred=o.predict?`<div class="pred card"><div class="pq">🔮 ${o.predict.q}</div><div class="pchips">${o.predict.opts.map(x=>`<button class="pchip">${x}</button>`).join('')}</div></div>`:'';
+ b.innerHTML=`<div class="ay-wrap">${pred}<div class="ayahbox${o.predict?' hidden':''}">${R.ayah(o.text,o.num,o.keys)}<div class="ref">﴿سورة الفرقان: ${o.num}﴾</div></div><div class="kmean"></div><div class="tapme small-hint">${o.predict?'اختاروا توقّعكم… وبعدين المس الشاشة':'المس الشاشة عشان الآية تظهر'}</div></div>`;
+ $$('.pchip',b).forEach(c=>c.onclick=()=>{c.classList.toggle('on');SFX.tap()});
+ const box=$('.ayahbox',b),km=$('.kmean',b);
+ $$('.w.key',b).forEach(w=>w.onclick=e=>{e.stopPropagation();$$('.w.key',b).forEach(x=>x.classList.remove('lit'));w.classList.add('lit');km.innerHTML=`<b>${w.dataset.k}</b> = ${o.keys[w.dataset.k]}`;km.classList.add('show');SFX.flip()});
+ const steps=[];
+ if(o.predict)steps.push(()=>{$('.pred',b).classList.add('gone');box.classList.remove('hidden')});
+ steps.push(()=>{$('.small-hint',b).remove();const t=R.revealAyah(b,o.ms||170);S.later(()=>{$$('.w.key',b).forEach(w=>w.classList.add('lit'));S.later(()=>$$('.w.key',b).forEach(w=>w.classList.remove('lit')),900);if(o.keys)km.innerHTML='👆 المسوا الكلمات الملوّنة عشان تعرفوا معناها';km.classList.add('show');S.done()},t+200)});
+ S.setSteps(steps);};
+
+/* ---------- Focus lens: blurred words come into focus ---------- */
+K.lens=o=>(b,S)=>{S.waiting=true;let n=0;
+ b.innerHTML=`<div class="lens-grid" style="--n:${o.words.length}">${o.words.map((w,i)=>`<button class="lens" data-i="${i}"><div class="lw">${w.w}</div><div class="lm">${w.m}</div><div class="lx">${w.x||''}</div><span class="ring"></span></button>`).join('')}</div><div class="lens-foot">${o.foot||'👁 المس كل كلمة عشان العدسة توضّحها'}</div>`;
+ $$('.lens',b).forEach(l=>l.onclick=()=>{if(l.classList.contains('on'))return;l.classList.add('on');SFX.flip();if(++n===o.words.length){SFX.ok();if(o.badge!=null)S.badge(o.badge);S.done()}});};
+
+/* ---------- Flip cards ---------- */
+K.flips=o=>(b,S)=>{S.waiting=true;let n=0;
+ b.innerHTML=`${o.intro?`<div class="lead-txt center-t">${o.intro}</div>`:''}<div class="flips" style="--c:${o.cols||o.cards.length}">${o.cards.map(c=>`<div class="flip"><div class="in"><div class="f"><div class="fi">${c.ic||''}</div><div class="ft">${c.f}</div></div><div class="b">${c.b}</div></div></div>`).join('')}</div>`;
+ $$('.flip',b).forEach(f=>f.onclick=()=>{const was=f.classList.contains('seen');f.classList.toggle('on');SFX.flip();if(!was){f.classList.add('seen');if(++n===o.cards.length){S.done();if(o.badge!=null)S.badge(o.badge)}}});};
+
+/* ---------- Sort into bins ---------- */
+K.sort=o=>(b,S)=>{S.waiting=true;const items=shuffle(o.items);let left=items.length;
+ b.innerHTML=`<div class="sort"><div class="pool chipz">${items.map((it,i)=>`<div class="chipx" data-i="${o.items.indexOf(it)}">${it.t}</div>`).join('')}</div>
+ <div class="bins" style="--b:${o.bins.length}">${o.bins.map(x=>`<div class="bin" data-drop="${x.id}" style="--bc:${x.c||'var(--brand)'}"><h4>${x.ic} ${x.t}</h4><div class="got"></div></div>`).join('')}</div><div class="why" id="sw"></div></div>`;
+ const why=$('#sw',b);
+ R.drag(b,(c,z)=>{const it=o.items[+c.dataset.i];if(it.bin===z.dataset.drop){c.dataset.locked=1;c.classList.remove('sel');$('.got',z).appendChild(c);c.classList.add('placed');SFX.ok();why.className='why show good';why.innerHTML='✅ '+(it.why||'صح');if(--left===0){confetti(60);if(o.badge!=null)S.badge(o.badge);S.done()}}else{SFX.no();c.classList.add('shake');setTimeout(()=>c.classList.remove('shake'),500);why.className='why show bad';why.innerHTML='🤔 '+(it.hint||'فكّر تاني… اقرا الجملة كويس')}});};
+
+/* ---------- Scenario with photo + choices (+ role switch) ---------- */
+K.scenario=o=>(b,S)=>{S.waiting=true;
+ b.innerHTML=`<div class="scen"><div class="sc-photo photo"><img src="${img(o.img)}" alt="">${o.opts.filter(x=>x.img).map(x=>`<img class="swap" data-r="${x.img}" src="${img(x.img)}" alt="">`).join('')}<div class="cap">${o.cap||''}</div>${o.meter?`<div class="meter"><span>${o.meter}</span><i style="--v:50%"></i></div>`:''}</div>
+ <div class="sc-side"><div class="say story">${o.story}</div><div class="sc-q">${o.q}</div><div class="sc-opts"></div><div class="why"></div>${o.flip?`<button class="btn ghost flipbtn">🔄 ${o.flip.btn}</button><div class="say other hidden">${o.flip.t}</div>`:''}</div></div>`;
+ const why=$('.why',b);let solved=false;
+ const ch=R.choices(o.opts.map(x=>({t:x.t,ic:x.ic,ok:x.ok})),(x,i)=>{const op=o.opts[i];$$('.swap',b).forEach(s=>s.classList.toggle('on',s.dataset.r===op.img));if(o.meter)$('.meter i',b).style.setProperty('--v',(op.ok?92:12)+'%');why.className='why show '+(op.ok?'good':'bad');why.innerHTML=(op.ok?'🌟 ':'💭 ')+op.why;if(op.ok&&!solved){solved=true;if(o.badge!=null)S.badge(o.badge);S.done()}},{multi:true});
+ $('.sc-opts',b).appendChild(ch);
+ if(o.flip)$('.flipbtn',b).onclick=()=>{$('.other',b).classList.toggle('hidden');SFX.flip()};};
+
+/* ---------- True / false cards one by one ---------- */
+K.tf=o=>(b,S)=>{S.waiting=true;let i=0,score=0;
+ b.innerHTML=`<div class="tf"><div class="tf-count"></div><div class="tf-card card"><div class="tf-t"></div></div><div class="tf-btns"><button class="tfb yes">✔ ${o.yes||'صح'}</button><button class="tfb no">✘ ${o.no||'غلط'}</button></div><div class="why"></div><button class="btn tf-next hidden">اللي بعده ←</button></div>`;
+ const card=$('.tf-card',b),why=$('.why',b),nx=$('.tf-next',b);
+ const show=()=>{const it=o.items[i];$('.tf-count',b).innerHTML=o.items.map((_,k)=>`<i class="${k<i?'d':''}${k===i?' c':''}"></i>`).join('');$('.tf-t',b).innerHTML=it.t;card.className='tf-card card in';why.className='why';nx.classList.add('hidden');$$('.tfb',b).forEach(x=>x.disabled=false)};
+ const ans=v=>{const it=o.items[i];$$('.tfb',b).forEach(x=>x.disabled=true);const ok=v===it.ok;card.classList.add(ok?'good':'bad');ok?SFX.ok():SFX.no();why.className='why show '+(ok?'good':'bad');why.innerHTML=(it.ok?'✔ صح: ':'✘ غلط: ')+it.why;if(i<o.items.length-1)nx.classList.remove('hidden');else{S.done();if(o.badge!=null)S.badge(o.badge)}};
+ $('.yes',b).onclick=()=>ans(true);$('.no',b).onclick=()=>ans(false);nx.onclick=()=>{i++;SFX.page();show()};show();};
+
+/* ---------- Match (tap left then right) with drawn lines ---------- */
+K.match=o=>(b,S)=>{S.waiting=true;const R2=shuffle(o.pairs.map((p,i)=>({t:p.r,i})));let sel=null,n=0;
+ b.innerHTML=`<div class="match"><div class="mcol L">${o.pairs.map((p,i)=>`<button class="mi" data-i="${i}">${p.l}</button>`).join('')}</div><svg class="mlines"></svg><div class="mcol R">${R2.map(p=>`<button class="mi" data-i="${p.i}">${p.t}</button>`).join('')}</div></div><div class="why"></div>`;
+ const svg=$('.mlines',b),why=$('.why',b);
+ const line=(a,c,cls)=>{const sb=svg.getBoundingClientRect(),s=sb.width/svg.clientWidth||1,ra=a.getBoundingClientRect(),rc=c.getBoundingClientRect();const x1=(ra.left-sb.left)/s,y1=(ra.top+ra.height/2-sb.top)/s,x2=(rc.right-sb.left)/s,y2=(rc.top+rc.height/2-sb.top)/s;svg.insertAdjacentHTML('beforeend',`<path class="${cls}" d="M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}"/>`)};
+ $$('.L .mi',b).forEach(x=>x.onclick=()=>{if(x.classList.contains('ok'))return;$$('.L .mi',b).forEach(y=>y.classList.remove('sel'));x.classList.add('sel');sel=x;SFX.tap()});
+ $$('.R .mi',b).forEach(x=>x.onclick=()=>{if(!sel||x.classList.contains('ok'))return;if(sel.dataset.i===x.dataset.i){sel.classList.add('ok');x.classList.add('ok');sel.classList.remove('sel');line(x,sel,'ok');SFX.ok();why.className='why show good';why.innerHTML='✅ '+(o.pairs[+x.dataset.i].why||'صح');sel=null;if(++n===o.pairs.length){confetti(50);if(o.badge!=null)S.badge(o.badge);S.done()}}else{x.classList.add('shake');SFX.no();setTimeout(()=>x.classList.remove('shake'),500)}});};
+
+/* ---------- Order (tap in sequence) ---------- */
+K.order=o=>(b,S)=>{S.waiting=true;let k=0;const items=shuffle(o.items.map((t,i)=>({t,i})));
+ const nI=o.items.length,oc=nI>6?2:1,orr=Math.ceil(nI/oc);b.innerHTML=`<div class="order"><div class="oslots" style="--oc:${oc};--or:${orr};--oh:${nI>6?'56px':'62px'}">${o.items.map((_,i)=>`<div class="oslot"><span>${i+1}</span><div></div></div>`).join('')}</div><div class="opool">${items.map(x=>`<button class="ochip" data-i="${x.i}">${x.t}</button>`).join('')}</div></div><div class="why"></div>`;
+ const why=$('.why',b);
+ $$('.ochip',b).forEach(c=>c.onclick=()=>{if(+c.dataset.i===k){$$('.oslot',b)[k].classList.add('f');$$('.oslot div',b)[k].innerHTML=c.innerHTML;c.classList.add('used');SFX.ok();k++;if(k===o.items.length){why.className='why show good';why.innerHTML='🎉 '+(o.done||'رتبتوها صح!');confetti(60);if(o.badge!=null)S.badge(o.badge);S.done()}}else{c.classList.add('shake');SFX.no();setTimeout(()=>c.classList.remove('shake'),500);why.className='why show bad';why.innerHTML='🤔 '+(o.hint||'مش دي اللي بعدها… افتكروا الترتيب')}});};
+
+/* ---------- Poll with hand counts ---------- */
+K.poll=o=>(b,S)=>{S.waiting=true;const v=o.opts.map(()=>0);
+ b.innerHTML=`<div class="poll"><div class="lead-txt center-t">${o.q}</div><div class="pbars">${o.opts.map((x,i)=>`<button class="pbar" data-i="${i}"><span class="pl">${x}</span><i></i><b>0</b></button>`).join('')}</div><div class="pfoot">✋ كل ضغطة = صوت طالب (المعلم بيعدّ الإيدين) <button class="btn" data-rev>${o.btn||'نشوف الحقيقة 👀'}</button></div><div class="why"></div></div>`;
+ const draw=()=>{const m=Math.max(1,...v);$$('.pbar',b).forEach((x,i)=>{$('i',x).style.width=(v[i]/m*100)+'%';$('b',x).textContent=v[i]})};
+ $$('.pbar',b).forEach(x=>x.onclick=()=>{v[+x.dataset.i]++;SFX.tap();draw()});
+ $('[data-rev]',b).onclick=()=>{const w=$('.why',b);w.className='why show good';w.innerHTML=o.reveal;if(o.ans!=null)$$('.pbar',b)[o.ans].classList.add('ans');SFX.ok();S.done()};};
+
+/* ---------- Think - pair - share with bubbles ---------- */
+K.tps=o=>(b,S)=>{S.waiting=true;
+ b.innerHTML=`<div class="tps"><div class="tps-q card">${o.q}</div><div class="tps-ph">${['🤔 فكّر لوحدك','👥 ناقش زميلك','📣 شارك'].map((x,i)=>`<button class="ph" data-s="${[30,60,0][i]}">${x}${i<2?` <small>${[30,60][i]} ث</small>`:''}</button>`).join('')}</div>
+ <div class="bubbles"></div><form class="tps-in"><input placeholder="${o.ph||'اكتب إجابة طالب واضغط Enter'}"><button class="btn">➕</button></form></div>`;
+ $$('.ph',b).forEach(p=>p.onclick=()=>{$$('.ph',b).forEach(x=>x.classList.remove('on'));p.classList.add('on');SFX.tap();if(+p.dataset.s)S.timer(+p.dataset.s)});
+ const bb=$('.bubbles',b);(o.seed||[]).forEach(t=>add(t));
+ function add(t){const e=h(`<button class="bub">${t}</button>`);e.style.setProperty('--r',(Math.random()*6-3)+'deg');bb.appendChild(e);SFX.send();e.onclick=()=>{if(o.pop){e.classList.add('pop');SFX.ok();setTimeout(()=>{e.innerHTML=o.pop;e.classList.remove('pop');e.classList.add('popped')},350)}else{e.classList.toggle('star');SFX.star()}};S.done()}
+ $('form',b).onsubmit=e=>{e.preventDefault();const i=$('input',b);if(i.value.trim()){add(i.value.trim());i.value=''}};
+ if(o.allowSkip!==false)S.later(()=>S.done(),100);};
+
+/* ---------- Quiz with teams and timer bar ---------- */
+K.quiz=o=>(b,S)=>{S.waiting=true;let qi=0;const sc=[0,0];
+ b.innerHTML=`<div class="quiz"><div class="qtop"><div class="qn"></div><div class="qtime"><i></i></div><div class="teams"><div class="team t1">${o.t1||'🟦 فريق الكرام'}<span class="sc">0</span><button data-t="0">+</button></div><div class="team t2">${o.t2||'🟧 فريق الصابرين'}<span class="sc">0</span><button data-t="1">+</button></div></div></div><div class="qq card"></div><div class="qopts"></div><div class="why"></div><div class="row center-r"><button class="btn hidden qnext">السؤال اللي بعده ←</button></div></div>`;
+ const why=$('.why',b),nx=$('.qnext',b),bar=$('.qtime i',b);
+ $$('.team button',b).forEach(x=>x.onclick=()=>{sc[+x.dataset.t]++;$$('.team .sc',b)[+x.dataset.t].textContent=sc[+x.dataset.t];SFX.star()});
+ function show(){const q=o.qs[qi];$('.qn',b).innerHTML=`سؤال ${qi+1} من ${o.qs.length}`;$('.qq',b).innerHTML=q.q;why.className='why';nx.classList.add('hidden');const box=$('.qopts',b);box.innerHTML='';delete box.dataset.done;
+  bar.style.transition='none';bar.style.width='100%';requestAnimationFrame(()=>{bar.style.transition=`width ${o.secs||20}s linear`;bar.style.width='0%'});
+  q.o.forEach((t,i)=>{const e=h(`<button class="qo"><span>${'أبجد'[i]}</span>${t}</button>`);e.onclick=()=>{if(box.dataset.done)return;if(i===q.a){box.dataset.done=1;e.classList.add('ok');SFX.ok();bar.style.transition='none';why.className='why show good';why.innerHTML='✅ '+q.why;if(qi<o.qs.length-1)nx.classList.remove('hidden');else{confetti(80);S.done();if(o.badge!=null)S.badge(o.badge)}}else{e.classList.add('no');SFX.no()}};box.appendChild(e)})}
+ nx.onclick=()=>{qi++;SFX.page();show()};show();};
+
+/* ---------- Memory pairs ---------- */
+K.memory=o=>(b,S)=>{S.waiting=true;const cards=shuffle(o.pairs.flatMap((p,i)=>[{t:p[0],i},{t:p[1],i}]));let open=[],found=0,lock=false;
+ b.innerHTML=`<div class="mem" style="--c:${Math.ceil(cards.length/2)}">${cards.map((c,k)=>`<button class="mc" data-i="${c.i}"><div class="in"><div class="f">${o.back||'؟'}</div><div class="b">${c.t}</div></div></button>`).join('')}</div><div class="why"></div>`;
+ $$('.mc',b).forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('on'))return;c.classList.add('on');SFX.flip();open.push(c);if(open.length===2){lock=true;const[a,d]=open;if(a.dataset.i===d.dataset.i){setTimeout(()=>{a.classList.add('ok');d.classList.add('ok');SFX.ok();const w=$('.why',b);w.className='why show good';w.innerHTML='✅ '+(o.pairs[+a.dataset.i][2]||'');open=[];lock=false;if(++found===o.pairs.length){confetti(70);if(o.badge!=null)S.badge(o.badge);S.done()}},450)}else setTimeout(()=>{a.classList.remove('on');d.classList.remove('on');open=[];lock=false},1100)}});};
+
+/* ---------- Spin wheel ---------- */
+K.wheel=o=>(b,S)=>{S.waiting=true;const n=o.items.length,cols=['#22ACC4','#F37045','#8BC7D7','#FBC2A7','#2f9e6e','#f2b134','#7d6ce0','#e46b9a'];let rot=0,spun=0;
+ const seg=360/n;const paths=o.items.map((t,i)=>{const a1=(i*seg-90)*Math.PI/180,a2=((i+1)*seg-90)*Math.PI/180;const x1=250+240*Math.cos(a1),y1=250+240*Math.sin(a1),x2=250+240*Math.cos(a2),y2=250+240*Math.sin(a2);const am=((i+.5)*seg-90)*Math.PI/180;return `<path d="M250,250 L${x1},${y1} A240,240 0 0,1 ${x2},${y2} Z" fill="${cols[i%cols.length]}"/><text x="${250+150*Math.cos(am)}" y="${250+150*Math.sin(am)}" font-size="40" text-anchor="middle" dominant-baseline="middle">${o.items[i].ic}</text>`}).join('');
+ b.innerHTML=`<div class="wheelw"><div class="wheel-box"><div class="pin">▼</div><svg viewBox="0 0 500 500" class="wsvg"><g class="wg">${paths}</g><circle cx="250" cy="250" r="46" fill="#fff"/></svg><button class="btn big spin">🎡 لفّ العجلة</button></div><div class="wres card"><div class="wt">${o.intro||'لفّ العجلة وشوف الموقف…'}</div><div class="wq"></div><div class="wa hidden"></div><button class="btn ghost hidden wshow">👀 الرد الكريم</button></div></div>`;
+ const g=$('.wg',b);g.style.transformOrigin='250px 250px';
+ $('.spin',b).onclick=()=>{const k=Math.floor(Math.random()*n);rot+=1440+(360-(k+.5)*seg)-(rot%360);g.style.transition='transform 4s cubic-bezier(.15,.8,.2,1)';g.style.transform=`rotate(${rot}deg)`;let t=0;const tk=setInterval(()=>{SFX.tick();if(++t>18)clearInterval(tk)},200);
+  setTimeout(()=>{const it=o.items[k];$('.wt',b).innerHTML=it.ic+' '+it.t;$('.wq',b).innerHTML=it.q||'';$('.wa',b).innerHTML=it.a;$('.wa',b).classList.add('hidden');$('.wshow',b).classList.remove('hidden');SFX.star();if(++spun>=1)S.done()},4100)};
+ $('.wshow',b).onclick=()=>{$('.wa',b).classList.remove('hidden');SFX.ok()};};
+
+/* ---------- Challenge card builder ---------- */
+K.challenge=o=>(b,S)=>{S.waiting=true;const pick={};
+ b.innerHTML=`<div class="chal"><div class="ch-pick">${o.groups.map((g,gi)=>`<div class="chg"><h4>${g.t}</h4><div class="chz">${g.opts.map(x=>`<button class="cho" data-g="${gi}">${x}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="ch-card"><div class="chc"><div class="chl"><span class="mark">رفاق</span> ${o.title}</div><div class="chn"><input placeholder="اسم البطل/البطلة" class="chname"></div>${o.groups.map((g,gi)=>`<div class="chr"><b>${g.k}</b><span data-v="${gi}">…</span></div>`).join('')}<div class="chs">${o.sign||''}</div></div><button class="btn copy">📋 انسخ نص التحدي</button><div class="cpok"></div></div></div>`;
+ $$('.cho',b).forEach(c=>c.onclick=()=>{const gi=c.dataset.g;$$(`.cho[data-g="${gi}"]`,b).forEach(x=>x.classList.remove('on'));c.classList.add('on');pick[gi]=c.textContent;$(`[data-v="${gi}"]`,b).textContent=c.textContent;$(`[data-v="${gi}"]`,b).classList.add('pop');SFX.tap();if(Object.keys(pick).length===o.groups.length){SFX.star();S.done()}});
+ $('.copy',b).onclick=async()=>{const txt=`${o.title}\n${$('.chname',b).value?('البطل: '+$('.chname',b).value+'\n'):''}${o.groups.map((g,gi)=>g.k+' '+(pick[gi]||'…')).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('.cpok',b).textContent='✅ اتنسخ… ابعتوه في جروب الأهالي'}catch(e){$('.cpok',b).textContent='النسخ مش متاح هنا… صوّر الكارت 📸'}};};
+
+/* ---------- Podium ---------- */
+K.podium=o=>(b,S)=>{const st=S.students().slice().sort((a,c)=>c.p-a.p);
+ if(!st.length||st[0].p===0){b.innerHTML=`<div class="center"><div class="trophy">🏆</div><div class="lead-txt">${o.none||'كلكم أبطال النهارده! 👏 كل واحد خد خطوة في طريق عباد الرحمن'}</div><button class="btn big cel">🎉 احتفال</button></div>`;$('.cel',b).onclick=()=>{confetti(140);SFX.win()};return}
+ const top=st.slice(0,3);const order=[1,0,2].filter(i=>top[i]);
+ b.innerHTML=`<div class="podium">${order.map(i=>`<div class="pod p${i+1}"><div class="pn">${top[i].n}</div><div class="pp">${top[i].p} ⭐</div><div class="blk">${['🥇','🥈','🥉'][i]}</div></div>`).join('')}</div><div class="row center-r"><button class="btn big cel">🎉 احتفال</button></div>`;
+ S.later(()=>{confetti(160);SFX.win()},600);$('.cel',b).onclick=()=>{confetti(140);SFX.win()};};
+
+/* ---------- Dua (last) ---------- */
+K.dua=o=>(b,S)=>{b.innerHTML=`<div class="dua"><div class="dua-art">🤲</div><div class="dua-t">${o.t}</div><div class="dua-k">${o.k||''}</div><button class="btn big again">↺ نبدأ من الأول</button></div>`;$('.again',b).onclick=()=>R.go(0);};
+
+/* ---------- Balance scale ---------- */
+K.balance=o=>(b,S)=>{S.waiting=true;let w=0;const used=new Set();
+ b.innerHTML=`<div class="bal"><div class="scale"><div class="beam"><div class="pan L"><div class="pl">${o.left}</div><div class="stack"></div></div><div class="pan R"><div class="pl">${o.right}</div></div></div><div class="post"></div></div><div class="bal-side"><div class="lead-txt">${o.q}</div><div class="bal-items">${o.items.map((x,i)=>`<button class="bi" data-i="${i}">${x.ic} ${x.t}</button>`).join('')}</div><div class="why"></div></div></div>`;
+ const beam=$('.beam',b);const set=()=>beam.style.setProperty('--a',Math.max(-14,14-w*7)+'deg');set();
+ $$('.bi',b).forEach(x=>x.onclick=()=>{const i=+x.dataset.i,it=o.items[i];if(used.has(i))return;used.add(i);x.classList.add(it.ok?'ok':'no');if(it.ok){w++;$('.stack',b).insertAdjacentHTML('beforeend',`<span>${it.ic}</span>`);SFX.drop();set()}else SFX.no();const y=$('.why',b);y.className='why show '+(it.ok?'good':'bad');y.innerHTML=it.why;if(w>=o.need){SFX.ok();if(o.badge!=null)S.badge(o.badge);S.done()}});};
+
+/* ---------- Press & hold (patience) ---------- */
+K.hold=o=>(b,S)=>{S.waiting=true;let t=null,p=0,done=false;
+ b.innerHTML=`<div class="hold"><div class="say">${o.story}</div><button class="holdb noTap"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="trk"/><circle cx="100" cy="100" r="88" class="prg"/></svg><span class="hl">${o.btn||'اضغط واستنى'}</span></button><div class="hmsg">${o.hint||'اضغط مطوّلًا… من غير ما تسيب'}</div></div>`;
+ const btn=$('.holdb',b),prg=$('.prg',b),L=2*Math.PI*88;prg.style.strokeDasharray=L;prg.style.strokeDashoffset=L;
+ const tick=()=>{p=Math.min(1,p+.012);prg.style.strokeDashoffset=L*(1-p);if(Math.random()<.15)SFX.tick();const m=o.msgs||[];const k=Math.floor(p*m.length);if(m[k])$('.hmsg',b).textContent=m[k];if(p>=1&&!done){done=true;clearInterval(t);btn.classList.add('full');$('.hmsg',b).innerHTML=o.win;SFX.win();confetti(80);if(o.badge!=null)S.badge(o.badge);S.done()}};
+ btn.onpointerdown=e=>{e.preventDefault();if(done)return;clearInterval(t);t=setInterval(tick,40);btn.classList.add('press')};
+ const stop=()=>{clearInterval(t);btn.classList.remove('press');if(!done&&p>0){$('.hmsg',b).textContent=o.lost||'سبت بدري… الصبر محتاج نَفَس طويل، جرّب تاني 💪';p=Math.max(0,p-.25);prg.style.strokeDashoffset=L*(1-p)}};
+ btn.onpointerup=stop;btn.onpointerleave=stop;};
+
+/* ---------- Letter lock ---------- */
+K.lock=o=>(b,S)=>{S.waiting=true;let k=0;const letters=shuffle(o.word.split('').concat(o.extra||[]).map((c,i)=>({c,i})));
+ b.innerHTML=`<div class="lock"><div class="lk-door"><div class="lk-ic">🔒</div><div class="lk-slots">${o.word.split('').map(()=>`<span></span>`).join('')}</div><div class="lk-clue">${o.clue}</div></div><div class="lk-keys">${letters.map(x=>`<button class="lk" data-c="${x.c}">${x.c}</button>`).join('')}</div><div class="lk-open hidden">${o.open}</div></div>`;
+ $$('.lk',b).forEach(x=>x.onclick=()=>{if(x.dataset.c===o.word[k]){$$('.lk-slots span',b)[k].textContent=x.dataset.c;$$('.lk-slots span',b)[k].classList.add('f');x.classList.add('used');SFX.ok();k++;if(k===o.word.length){$('.lk-ic',b).textContent='🔓';$('.lock',b).classList.add('opened');$('.lk-open',b).classList.remove('hidden');SFX.win();confetti(90);if(o.badge!=null)S.badge(o.badge);S.done()}}else{x.classList.add('shake');SFX.no();setTimeout(()=>x.classList.remove('shake'),500)}});};
+
+/* ---------- Meter story: sequence of choices moves a face meter ---------- */
+K.meter=o=>(b,S)=>{S.waiting=true;let i=0,v=50;
+ b.innerHTML=`<div class="mtr"><div class="mtr-face"><div class="face">😐</div><div class="mbar"><i></i></div><div class="mlbl">${o.label}</div></div><div class="mtr-main"><div class="mtime pill"></div><div class="say mstory"></div><div class="mopts"></div><div class="why"></div><button class="btn hidden mnext">الموقف اللي بعده ←</button></div></div>`;
+ const face=$('.face',b),bar=$('.mbar i',b),why=$('.why',b),nx=$('.mnext',b);
+ const draw=()=>{bar.style.width=v+'%';face.textContent=v>80?'😍':v>62?'😊':v>40?'😐':'😟'};draw();
+ function show(){const st=o.steps[i];$('.mtime',b).textContent=st.time;$('.mstory',b).innerHTML=st.t;why.className='why';nx.classList.add('hidden');const box=$('.mopts',b);box.innerHTML='';delete box.dataset.d;
+  st.o.forEach((x,k)=>{const e=h(`<button class="opt"><span class="ic">${x.ic}</span><span>${x.t}</span></button>`);e.onclick=()=>{if(box.dataset.d)return;box.dataset.d=1;e.classList.add(x.d>0?'ok':'no');v=Math.max(5,Math.min(100,v+x.d));draw();face.classList.add('bump');setTimeout(()=>face.classList.remove('bump'),500);x.d>0?SFX.ok():SFX.no();why.className='why show '+(x.d>0?'good':'bad');why.innerHTML=x.why;if(x.d<=0){setTimeout(()=>{box.dataset.d='';e.classList.add('dim')},900)}else if(i<o.steps.length-1)nx.classList.remove('hidden');else{S.done();if(o.badge!=null)S.badge(o.badge)}};box.appendChild(e)})}
+ nx.onclick=()=>{i++;SFX.page();show()};show();};
+
+/* ---------- Mirror: choose action, little one copies ---------- */
+K.mirror=o=>(b,S)=>{S.waiting=true;let n=0;
+ b.innerHTML=`<div class="mir"><div class="mir-ph"><div class="photo still"><img src="${img(o.img)}" alt=""><img class="swap" src="${img(o.imgBad)}" alt=""></div></div><div class="mir-side"><div class="lead-txt">${o.q}</div><div class="mir-acts">${o.acts.map((a,i)=>`<button class="ma" data-i="${i}"><span>${a.ic}</span>${a.t}</button>`).join('')}</div><div class="mir-copy say"><b>${o.little}:</b> <span>…</span></div></div></div>`;
+ $$('.ma',b).forEach(x=>x.onclick=()=>{const a=o.acts[+x.dataset.i];$$('.ma',b).forEach(y=>y.classList.remove('on'));x.classList.add('on');$('.swap',b).classList.toggle('on',!a.ok);const c=$('.mir-copy span',b);c.innerHTML=a.copy;$('.mir-copy',b).className='mir-copy say '+(a.ok?'good':'bad');a.ok?SFX.ok():SFX.no();if(!x.dataset.seen){x.dataset.seen=1;if(++n>=Math.min(3,o.acts.length)){S.done();if(o.badge!=null)S.badge(o.badge)}}});};
+
+/* ---------- Jar: tap chips (and type) to fill a jar ---------- */
+K.jar=o=>(b,S)=>{S.waiting=true;let n=0;
+ b.innerHTML=`<div class="jarw"><div class="jar"><div class="jlid"></div><div class="jbody"><div class="jfill"></div><div class="jitems"></div></div><div class="jlbl">${o.label}</div></div><div class="jside"><div class="lead-txt">${o.q}</div><div class="jchips">${o.chips.map(c=>`<button class="jc">${c}</button>`).join('')}</div><form class="tps-in"><input placeholder="${o.ph||'دعوة من عندكم…'}"><button class="btn">➕</button></form><div class="why"></div></div></div>`;
+ const add=t=>{const e=h(`<span class="jit">${t}</span>`);e.style.setProperty('--x',(Math.random()*70+5)+'%');$('.jitems',b).appendChild(e);n++;$('.jfill',b).style.height=Math.min(100,n*14)+'%';SFX.drop();if(n===(o.need||3)){SFX.star();const w=$('.why',b);w.className='why show good';w.innerHTML=o.win;if(o.badge!=null)S.badge(o.badge);S.done()}};
+ $$('.jc',b).forEach(c=>c.onclick=()=>{if(c.classList.contains('used'))return;c.classList.add('used');add(c.textContent)});
+ $('form',b).onsubmit=e=>{e.preventDefault();const i=$('input',b);if(i.value.trim()){add(i.value.trim());i.value=''}};};
+
+/* ---------- Tug of war (two teams answer) ---------- */
+K.tug=o=>(b,S)=>{S.waiting=true;let pos=0,qi=0;
+ b.innerHTML=`<div class="tug"><div class="tug-field"><div class="tug-t L">${o.t1||'🟦 فريق 1'}</div><div class="rope"><div class="knot">🎀</div></div><div class="tug-t R">${o.t2||'🟧 فريق 2'}</div><div class="mid"></div></div><div class="tq card"></div><div class="tug-ctrl"><button class="btn tl">🟦 الفريق الأزرق جاوب صح</button><button class="btn ghost tshow">👀 الإجابة</button><button class="btn tr">🟧 الفريق البرتقالي جاوب صح</button></div><div class="why"></div></div>`;
+ const knot=$('.knot',b),why=$('.why',b);
+ const show=()=>{$('.tq',b).innerHTML=`<small>${qi+1}/${o.qs.length}</small> ${o.qs[qi].q}`;why.className='why'};show();
+ const move=d=>{pos=Math.max(-3,Math.min(3,pos+d));knot.style.transform=`translateX(${pos*110}px)`;SFX.star();if(qi<o.qs.length-1){qi++;setTimeout(show,700)}else{S.done();confetti(60);why.className='why show good';why.innerHTML=pos===0?'تعادل! الكل كسبان 🤝':(pos>0?'🟦 الفريق الأزرق كسب الشدّة!':'🟧 الفريق البرتقالي كسب الشدّة!')}};
+ $('.tl',b).onclick=()=>move(1);$('.tr',b).onclick=()=>move(-1);$('.tshow',b).onclick=()=>{why.className='why show good';why.innerHTML='✅ '+o.qs[qi].a;SFX.flip()};};
+
+/* ---------- Generic HTML slide ---------- */
+K.html=(html,fn)=>(b,S)=>{b.innerHTML=html;fn&&fn(b,S)};
+
+window.K=K;
+})();
+</script><script>/* ===== Kit v2: hands-on simulations + reworked components (Dec 15) ===== */
+(function(){
+const {h,$,$$,SFX,confetti,shuffle}=window.R;
+const img=n=>/\./.test(n)?`img/${n}`:`img/${n}.webp`;
+const cut=n=>`img/${n}.png`;
+K.cut=cut;
+/* stage-space pointer position inside an element */
+const pt=(e,el)=>{const r=el.getBoundingClientRect(),s=r.width/el.offsetWidth||1;return{x:(e.clientX-r.left)/s,y:(e.clientY-r.top)/s}};
+const noMenu=el=>{el.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('selectstart',e=>e.preventDefault());el.addEventListener('dragstart',e=>e.preventDefault())};
+const cutImg=(n,cls,fb)=>`<img class="${cls}" src="${cut(n)}" alt="" draggable="false" onerror="this.outerHTML='<span class=&quot;${cls} fb&quot;>${fb||'🧑'}</span>'">`;
+const loop=(S,fn)=>{let id,on=true;const f=t=>{if(!on)return;fn(t);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);const prev=S.cleanup;S.cleanup=()=>{on=false;cancelAnimationFrame(id);prev&&prev()};return()=>{on=false;cancelAnimationFrame(id)}};
+
+/* ---------- Press & hold (touch-safe: no context menu / callout / selection) ---------- */
+K.hold=o=>(b,S)=>{S.waiting=true;let t=null,p=0,done=false,down=false;
+ b.innerHTML=`<div class="hold noTap">${o.me?`<div class="hold-me">${cutImg(o.me,'hm-img',o.meFb)}<div class="hm-say">${o.meSay||'…'}</div></div>`:''}<div class="hold-c"><div class="say">${o.story}</div><button class="holdb noTap" aria-label="${o.btn||'اضغط واستنى'}"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" class="trk"/><circle cx="100" cy="100" r="88" class="prg"/></svg><span class="hl">${o.btn||'اضغط واستنى'}</span><span class="hpct">0٪</span></button><div class="hmsg">${o.hint||'اضغط مطوّلًا… من غير ما تسيب'}</div></div></div>`;
+ const root=$('.hold',b),btn=$('.holdb',b),prg=$('.prg',b),L=2*Math.PI*88;prg.style.strokeDasharray=L;prg.style.strokeDashoffset=L;noMenu(root);
+ const ar='٠١٢٣٤٥٦٧٨٩',num=n=>String(n).replace(/\d/g,d=>ar[d]);
+ const say=$('.hm-say',b);
+ const draw=()=>{prg.style.strokeDashoffset=L*(1-p);$('.hpct',b).textContent=num(Math.round(p*100))+'٪';root.style.setProperty('--p',p)};
+ const tick=()=>{p=Math.min(1,p+(o.speed||.011));draw();if(Math.random()<.15)SFX.tick();const m=o.msgs||[];const k=Math.min(m.length-1,Math.floor(p*m.length));if(m[k]){$('.hmsg',b).textContent=m[k];if(say)say.textContent=m[k]}
+  if(p>=1&&!done){done=true;clearInterval(t);btn.classList.add('full');root.classList.add('won');$('.hmsg',b).innerHTML=o.win;if(say)say.textContent=o.meWin||'الحمد لله 🤍';SFX.win();confetti(80);if(o.badge!=null)S.badge(o.badge);S.done()}};
+ const start=e=>{e.preventDefault();if(done)return;down=true;try{btn.setPointerCapture(e.pointerId)}catch(_){}clearInterval(t);t=setInterval(tick,40);btn.classList.add('press')};
+ const stop=e=>{if(!down)return;down=false;clearInterval(t);btn.classList.remove('press');if(!done&&p>0){$('.hmsg',b).textContent=o.lost||'سبت بدري… الصبر محتاج نَفَس طويل، جرّب تاني 💪';p=Math.max(0,p-.25);draw()}};
+ btn.addEventListener('pointerdown',start);btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop);
+ btn.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});btn.addEventListener('touchend',e=>e.preventDefault(),{passive:false});
+ btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!down&&!e.repeat)start(e)});btn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop(e)});
+ const prev=S.cleanup;S.cleanup=()=>{clearInterval(t);prev&&prev()};};
+
+/* ---------- Memory: picture + word on every card, few cards, a peek first ---------- */
+K.memory=o=>(b,S)=>{S.waiting=true;const cols=['#22acc4','#f37045','#2f9e6e','#7d6ce0','#e0a100','#e46b9a'];
+ const cards=shuffle(o.pairs.flatMap((p,i)=>[{c:p[0],i},{c:p[1],i}]));let open=[],found=0,lock=true;
+ const face=c=>`${c.img?`<div class="mpic" style="background-image:url('${img(c.img)}')"></div>`:`<div class="mic">${c.ic||''}</div>`}<div class="mtx">${c.ic&&c.img?c.ic+' ':''}${c.t}</div>`;
+ b.innerHTML=`<div class="mem2-top"><div class="lead-txt">${o.q||'افتكروا مكان كل صورة… ولاقوا الكارتين اللي شبه بعض 👀'}</div><div class="mpeek">👀 ذاكروا الكروت… <b>5</b></div></div><div class="mem2" style="--c:${Math.min(4,cards.length/2)}">${cards.map((c,k)=>`<button class="mc2 on" data-i="${c.i}" style="--pc:${cols[c.i%cols.length]}"><div class="in"><div class="f"><span class="mn">${k+1}</span><span class="mq">${o.back||'⭐'}</span></div><div class="b">${face(c.c)}</div></div></button>`).join('')}</div><div class="why"></div>`;
+ let s=o.peek||5;const pk=$('.mpeek b',b);const iv=setInterval(()=>{s--;if(pk)pk.textContent=s;if(s<=0){clearInterval(iv);$$('.mc2',b).forEach(c=>c.classList.remove('on'));$('.mpeek',b).innerHTML='يلا! كل طالب يختار رقمين 🎯';lock=false;SFX.flip()}},1000);
+ const prev=S.cleanup;S.cleanup=()=>{clearInterval(iv);prev&&prev()};
+ $$('.mc2',b).forEach(c=>c.onclick=()=>{if(lock||c.classList.contains('on'))return;c.classList.add('on');SFX.flip();open.push(c);if(open.length===2){lock=true;const[a,d]=open;if(a.dataset.i===d.dataset.i){setTimeout(()=>{a.classList.add('ok');d.classList.add('ok');SFX.ok();const w=$('.why',b);w.className='why show good';w.innerHTML='✅ '+(o.pairs[+a.dataset.i][2]||'');open=[];lock=false;if(++found===o.pairs.length){confetti(70);if(o.badge!=null)S.badge(o.badge);S.done()}},450)}else setTimeout(()=>{a.classList.remove('on');d.classList.remove('on');open=[];lock=false},1300)}});};
+
+/* ---------- Order: items may carry a picture ---------- */
+K.order=o=>(b,S)=>{S.waiting=true;let k=0;const items=shuffle(o.items.map((t,i)=>({it:typeof t==='string'?{t}:t,i})));
+ const nI=o.items.length,pics=o.items.some(x=>x.img),oc=pics?1:(nI>6?2:1),orr=Math.ceil(nI/oc);
+ const lab=x=>`${x.img?`<span class="opic" style="background-image:url('${img(x.img)}')"></span>`:''}<span class="otx">${x.t}</span>`;
+ b.innerHTML=`<div class="order ${pics?'pics':''} ${o.quran?'quran':''}" style="--n:${nI}">${o.q?`<div class="lead-txt">${o.q}</div>`:''}<div class="oslots" style="--oc:${oc};--or:${orr};--n:${nI};--oh:${nI>6?'56px':'62px'}">${o.items.map((_,i)=>`<div class="oslot"><span>${o.nums?o.nums[i]:i+1}</span><div></div></div>`).join('')}</div><div class="opool">${items.map(x=>`<button class="ochip" data-i="${x.i}">${lab(x.it)}</button>`).join('')}</div></div><div class="why"></div>`;
+ const why=$('.why',b);
+ $$('.ochip',b).forEach(c=>c.onclick=()=>{if(+c.dataset.i===k){$$('.oslot',b)[k].classList.add('f');$$('.oslot div',b)[k].innerHTML=c.innerHTML;c.classList.add('used');SFX.ok();k++;if(o.after&&o.after[k-1]){why.className='why show good';why.innerHTML='✅ '+o.after[k-1]}if(k===o.items.length){why.className='why show good';why.innerHTML='🎉 '+(o.done||'رتبتوها صح!');confetti(60);if(o.badge!=null)S.badge(o.badge);S.done()}}else{c.classList.add('shake');SFX.no();setTimeout(()=>c.classList.remove('shake'),500);why.className='why show bad';why.innerHTML='🤔 '+(o.hint||'مش دي اللي بعدها… افتكروا الترتيب')}});};
+
+/* ---------- Final dua with a real picture ---------- */
+K.dua=o=>(b,S)=>{b.innerHTML=`<div class="dua2">${o.img?`<div class="d2-pic"><img src="${img(o.img)}" alt=""><div class="d2-glow"></div>${Array.from({length:14},(_,i)=>`<i style="--x:${(i*61)%100}%;--d:${4+(i%5)}s;--dl:${(i*0.37)%4}s"></i>`).join('')}</div>`:'<div class="dua-art">🤲</div>'}<div class="d2-txt"><div class="d2-k1">${o.lead||'نختم مجلسنا بدعاء كفّارة المجلس'}</div><div class="dua-t">${o.t}</div><div class="dua-k">${o.k||''}</div><button class="btn big again">↺ نبدأ من الأول</button></div></div>`;$('.again',b).onclick=()=>R.go(0);};
+
+/* ---------- Challenge card in Rafaq identity, with a 7-day tracker ---------- */
+K.challenge=o=>(b,S)=>{S.waiting=true;const pick={};const days=o.days||['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'];const gc=['#22acc4','#f37045','#2f9e6e'];
+ b.innerHTML=`<div class="chal2"><div class="ch-pick">${o.groups.map((g,gi)=>`<div class="chg" style="--gc:${gc[gi%3]}"><h4><i>${gi+1}</i>${g.t}</h4><div class="chz">${g.opts.map(x=>`<button class="cho" data-g="${gi}">${x}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="ch-card"><div class="cert"><div class="cert-band"><span class="cmark">رفاق</span><span class="cser">آية… وماذا بعد؟ • الحلقة 21</span><span class="cseal">⭐<b>تحدّي<br>الأسبوع</b></span></div><div class="cert-body"><div class="ctitle">${o.title}</div><input placeholder="${o.namePh||'اكتب اسم البطل هنا ✍'}" class="chname"><div class="crows">${o.groups.map((g,gi)=>`<div class="chr" style="--gc:${gc[gi%3]}"><b>${g.k}</b><span data-v="${gi}">…</span></div>`).join('')}</div><div class="cdays">${days.map((d,i)=>`<button class="cday" data-d="${i}"><i>☆</i><span>${d}</span></button>`).join('')}</div><div class="csign"><div><span></span>${o.sign1||'توقيعي'}</div><div><span></span>${o.sign2||'توقيع ولي الأمر'}</div></div></div><div class="cdots">${Array.from({length:18},(_,i)=>`<i style="--x:${(i*53)%100}%;--y:${(i*29)%100}%;--c:${['#22acc4','#f37045','#fbc2a7','#8bc7d7','#f2b134'][i%5]}"></i>`).join('')}</div></div>
+ <div class="ch-act"><button class="btn copy">📋 انسخ نص التحدي</button><span class="cpok">📸 أو صوّروا الكارت وابعتوه لجروب الأهالي</span></div></div></div>`;
+ $$('.cho',b).forEach(c=>c.onclick=()=>{const gi=c.dataset.g;$$(`.cho[data-g="${gi}"]`,b).forEach(x=>x.classList.remove('on'));c.classList.add('on');pick[gi]=c.textContent;const v=$(`[data-v="${gi}"]`,b);v.textContent=c.textContent;v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop');SFX.tap();if(Object.keys(pick).length===o.groups.length){SFX.star();$('.cert',b).classList.add('ready');S.done()}});
+ $$('.cday',b).forEach(d=>d.onclick=()=>{d.classList.toggle('on');$('i',d).textContent=d.classList.contains('on')?'⭐':'☆';SFX.star();if($$('.cday.on',b).length===days.length)confetti(90)});
+ $('.copy',b).onclick=async()=>{const txt=`${o.title}\n${$('.chname',b).value?('البطل: '+$('.chname',b).value+'\n'):''}${o.groups.map((g,gi)=>g.k+' '+(pick[gi]||'…')).join('\n')}`;try{await navigator.clipboard.writeText(txt);$('.cpok',b).textContent='✅ اتنسخ… ابعتوه في جروب الأهالي'}catch(e){$('.cpok',b).textContent='النسخ مش متاح هنا… صوّروا الكارت 📸'}};};
+
+/* ---------- Practical application: record a video / audio / photo mission ---------- */
+K.record=o=>(b,S)=>{S.waiting=true;let sel=-1,run=null;
+ b.innerHTML=`<div class="rec noTap"><div class="rec-m">${o.missions.map((m,i)=>`<button class="rmc" data-i="${i}" style="--mc:${m.c||'#22acc4'}"><span class="rmi">${m.ic}</span><span class="rmt">${m.t}</span><span class="rmd">${m.d}</span></button>`).join('')}</div>
+ <div class="rec-s"><div class="phone"><div class="ph-top"><span class="rdot"></span><span class="rtime">٠٠:${o.secs||30}</span></div><div class="ph-scr"><div class="ph-hint">👈 اختاروا مهمة… وشوفوا السكريبت هنا</div><div class="ph-lines"></div></div><div class="ph-bot"><button class="rbtn">⏺</button></div></div>
+ <div class="rec-steps">${(o.steps||['اختار المهمة','جرّبها هنا مع الفصل','صوّرها في البيت','ابعتها للمعلم/جروب الحلقة']).map((s,i)=>`<div class="rst2"><i>${i+1}</i>${s}</div>`).join('')}</div></div></div><div class="why"></div>`;
+ const ar='٠١٢٣٤٥٦٧٨٩',num=n=>String(n).padStart(2,'0').replace(/\d/g,d=>ar[d]);
+ const show=i=>{sel=i;$$('.rmc',b).forEach((c,k)=>c.classList.toggle('on',k===i));const m=o.missions[i];$('.ph-hint',b).innerHTML=`<b>${m.ic} ${m.t}</b>`;$('.ph-lines',b).innerHTML=m.script.map((l,k)=>`<p data-k="${k}">${l}</p>`).join('');$('.phone',b).style.setProperty('--mc',m.c||'#22acc4');SFX.tap();$$('.rst2',b)[0].classList.add('ok')};
+ $$('.rmc',b).forEach(c=>c.onclick=()=>show(+c.dataset.i));
+ const stop=()=>{clearInterval(run);run=null;$('.phone',b).classList.remove('live');$('.rbtn',b).textContent='⏺'};
+ $('.rbtn',b).onclick=()=>{if(sel<0){show(0)}if(run){stop();return}const m=o.missions[sel],T=m.secs||o.secs||30;let t=T;const ls=$$('.ph-lines p',b);$('.phone',b).classList.add('live');$('.rbtn',b).textContent='⏹';SFX.tap();
+  run=setInterval(()=>{t--;$('.rtime',b).textContent='٠٠:'+num(t);const k=Math.min(ls.length-1,Math.floor((T-t)/(T/ls.length)));ls.forEach((p,j)=>p.classList.toggle('cur',j===k));if(t<=0){stop();$('.rtime',b).textContent='٠٠:'+num(T);$$('.rst2',b)[1].classList.add('ok');SFX.win();confetti(60);const w=$('.why',b);w.className='why show good';w.innerHTML='🎬 '+(o.win||'برافو! كده جرّبتوها… دلوقتي سجّلوها في البيت وابعتوها.');S.done()}},1000)};
+ const prev=S.cleanup;S.cleanup=()=>{clearInterval(run);prev&&prev()};};
+
+/* ---------- CATCH: move yourself to let the truth in and keep the falsehood out ---------- */
+K.catch=o=>(b,S)=>{S.waiting=true;let good=0,bad=0,items=[],mx=920,tx=920,last=0,spawnT=0,running=false,stopL=null;
+ b.innerHTML=`<div class="catch noTap"><div class="ct-top"><div class="lead-txt">${o.q}</div><div class="ct-score"><span class="g">${o.goodL||'✅ دخل قلبي'} <b>0</b>/${o.need}</span><span class="x">${o.badL||'🚫 زور لمسني'} <b>0</b></span></div></div>
+ <div class="ct-arena"><div class="ct-sky"></div><div class="ct-me">${o.me?cutImg(o.me,'ct-img',o.meFb):`<span class="ct-img fb">${o.meFb||'🧑'}</span>`}<div class="ct-heart">${o.heart||'💗'}</div></div><div class="ct-start"><button class="btn big ct-go">▶ ${o.go||'ابدأ'}</button><div class="ct-how">${o.how||'حرّكوا الشخصية يمين وشمال (بالسحب أو بالأسهم): خدوا الكلام الحق 🟢… وابعدوا عن الزور 🔴'}</div></div><div class="ct-msg"></div></div></div>`;
+ const ar=$('.ct-arena',b),me=$('.ct-me',b),W=1840;noMenu(ar);
+ const set=v=>{tx=Math.max(110,Math.min(W-110,v))};
+ ar.addEventListener('pointerdown',e=>{if(e.target.closest('.ct-go'))return;try{ar.setPointerCapture(e.pointerId)}catch(_){}set(pt(e,ar).x)});
+ ar.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse')set(pt(e,ar).x);else if(running)set(pt(e,ar).x)});
+ const key=e=>{if(!running)return;if(e.key==='ArrowLeft'){set(tx-120);e.preventDefault()}if(e.key==='ArrowRight'){set(tx+120);e.preventDefault()}};addEventListener('keydown',key,true);
+ const msg=(t,c)=>{const m=$('.ct-msg',b);m.className='ct-msg show '+c;m.innerHTML=t;clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('show'),2200)};
+ const pool=o.items;let bag=[];
+ const spawn=()=>{if(!bag.length)bag=shuffle(pool.slice());const it=bag.pop();const el=h(`<div class="ct-it ${it.ok?'ok':'no'}">${it.ic||''} ${it.t}</div>`);ar.appendChild(el);items.push({el,it,x:140+Math.random()*(W-280),y:-60,v:(o.speed||150)+Math.random()*70})};
+ const prev=S.cleanup;S.cleanup=()=>{removeEventListener('keydown',key,true);prev&&prev()};
+ $('.ct-go',b).onclick=e=>{e.stopPropagation();$('.ct-start',b).remove();running=true;SFX.tap();last=0;
+  stopL=loop(S,t=>{if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;mx+=(tx-mx)*Math.min(1,dt*9);me.style.transform=`translateX(${mx-110}px)`;
+   spawnT-=dt;if(spawnT<=0){spawn();spawnT=o.every||1.05}
+   const H=ar.offsetHeight,catchY=H-250;
+   items=items.filter(o2=>{o2.y+=o2.v*dt;o2.el.style.transform=`translate(${o2.x}px,${o2.y}px) translateX(-50%)`;
+    if(o2.y>catchY&&o2.y<catchY+90&&Math.abs(o2.x-mx)<130){o2.el.classList.add(o2.it.ok?'got':'hit');setTimeout(()=>o2.el.remove(),500);
+     if(o2.it.ok){good++;SFX.ok();me.classList.remove('hurt');me.classList.add('glow');setTimeout(()=>me.classList.remove('glow'),500);$('.ct-score .g b',b).textContent=good;msg('✅ '+(o2.it.why||o2.it.t),'good')}
+     else{bad++;SFX.no();me.classList.add('hurt');setTimeout(()=>me.classList.remove('hurt'),700);$('.ct-score .x b',b).textContent=bad;msg('🚫 '+(o2.it.why||'ده زور… ابعد عنه'),'bad')}
+     if(good>=o.need){running=false;stopL&&stopL();items.forEach(q=>q.el.remove());items=[];me.classList.add('win');SFX.win();confetti(90);msg('🎉 '+o.win,'good win');if(o.badge!=null)S.badge(o.badge);S.done()}
+     return false}
+    if(o2.y>H+40){o2.el.remove();return false}return true})})};};
+
+/* ---------- WALK: pass by idle talk with dignity (مرّوا كرامًا) ---------- */
+K.walk=o=>(b,S)=>{S.waiting=true;let x=1690,tx=1690,drag=false,lastX=x,stuck=[],spawnT=0,last=0,advised=false,finished=false,shown=false;
+ const Z=900,R0=300;
+ b.innerHTML=`<div class="walk noTap"><div class="wk-top"><div class="lead-txt">${o.q}</div><div class="wk-meter"><span>${o.meterL||'اللغو اللي لزق فيك'}</span><b>0</b></div></div>
+ <div class="wk-arena"><div class="wk-street"></div><div class="wk-end">🏁 ${o.endL||'الفصل'}</div><div class="wk-zone"><div class="wk-ring"></div>${o.group?cutImg(o.group,'wk-group',o.groupFb||'🧍🧍🧍'):`<span class="wk-group fb">${o.groupFb||'🧍🧍🧍'}</span>`}<div class="wk-gl">${o.groupL||'قعدة لغو'}</div></div><div class="wk-me">${o.me?cutImg(o.me,'wk-img',o.meFb):`<span class="wk-img fb">${o.meFb||'🧑'}</span>`}<div class="wk-stuck"></div><div class="wk-hand">👆 اسحبني</div></div><div class="wk-acts"><button class="btn ghost wk-adv">💬 ${o.adviceBtn||'أنصح بكلمة لطيفة'}</button></div><div class="wk-msg"></div></div></div><div class="why"></div>`;
+ const ar=$('.wk-arena',b),me=$('.wk-me',b),st=$('.wk-stuck',b);noMenu(ar);
+ const msg=(t,c)=>{const m=$('.wk-msg',b);m.className='wk-msg show '+c;m.innerHTML=t;clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove('show'),2600)};
+ const upd=()=>{$('.wk-meter b',b).textContent=stuck.length;$('.wk-meter',b).classList.toggle('bad',stuck.length>0)};
+ me.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;try{me.setPointerCapture(e.pointerId)}catch(_){}$('.wk-hand',b).style.display='none';SFX.tap()});
+ me.addEventListener('pointermove',e=>{if(drag)tx=Math.max(120,Math.min(1720,pt(e,ar).x))});
+ const up=()=>{drag=false};me.addEventListener('pointerup',up);me.addEventListener('pointercancel',up);
+ const key=e=>{if(e.key==='ArrowLeft'){tx=Math.max(120,tx-90);e.preventDefault()}if(e.key==='ArrowRight'){tx=Math.min(1720,tx+90);e.preventDefault()}};addEventListener('keydown',key,true);
+ const prev=S.cleanup;S.cleanup=()=>{removeEventListener('keydown',key,true);prev&&prev()};
+ $('.wk-adv',b).onclick=e=>{e.stopPropagation();if(Math.abs(x-Z)>R0+60){msg('قرّب من القعدة الأول… النصيحة بتتقال وإنت معدّي 🙂','bad');return}advised=true;$('.wk-zone',b).classList.add('calm');$$('.wk-fly',b).forEach(f=>f.remove());msg('💬 '+(o.adviceOk||'قلت «بلاش كده يا جماعة» بهدوء… والقعدة سكتت 👏'),'good');SFX.ok()};
+ st.addEventListener('pointerdown',e=>{const c=e.target.closest('.wk-chip');if(!c)return;e.stopPropagation();e.preventDefault();c.classList.add('fly');stuck=stuck.filter(s=>s!==c);setTimeout(()=>c.remove(),600);SFX.tap();upd()});
+ const noise=o.noise;let ni=0;
+ loop(S,t=>{if(finished)return;if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;x+=(tx-x)*Math.min(1,dt*10);const sp=Math.abs(x-lastX)/Math.max(dt,.001);lastX=x;me.style.transform=`translateX(${x-110}px)`;me.classList.toggle('moving',sp>40);
+  const inZ=Math.abs(x-Z)<R0;$('.wk-zone',b).classList.toggle('near',inZ);
+  if(inZ&&!advised){spawnT-=dt;if(spawnT<=0){spawnT=.75;const w=noise[ni++%noise.length];const f=h(`<div class="wk-fly">${w}</div>`);ar.appendChild(f);const fx=Z+(Math.random()*160-80),fy=200;f.style.transform=`translate(${fx}px,${fy}px)`;
+    const tgt=x;requestAnimationFrame(()=>{f.style.transition='transform .7s ease-in, opacity .7s';f.style.transform=`translate(${tgt}px,${ar.offsetHeight-300}px)`});
+    setTimeout(()=>{const dist=Math.abs(x-tgt);const moving=me.classList.contains('moving');if(dist<120&&(!moving||Math.random()<.25)){f.remove();if(stuck.length<8){const c=h(`<span class="wk-chip">${w}</span>`);st.appendChild(c);stuck.push(c);SFX.no();upd();if(!shown){shown=true;msg(o.stuckMsg||'وقفت تسمع… فاللغو لزق فيك! المسه عشان تنفضه، أو كمّل ماشي 🚶','bad')}}}else{f.style.opacity=0;setTimeout(()=>f.remove(),600)}},720)}}
+  if(x<190){if(stuck.length){if(!me._warn){me._warn=1;msg(o.endStuck||'وصلت… بس شايل لغو معاك! المس الكلام اللي لازق فيك وانفضه 👋','bad')}}else{finished=true;me.classList.add('win');SFX.win();confetti(90);const y=$('.why',b);y.className='why show good';y.innerHTML='🕊 '+(advised?(o.winAdvice||o.win):o.win);if(o.badge!=null)S.badge(o.badge);S.done()}}else me._warn=0});};
+
+/* ---------- CUPS: turn the ear / eye / heart upright, then let the reminder rain in ---------- */
+K.cups=o=>(b,S)=>{S.waiting=true;const n=o.cups.length;const rot=o.cups.map(()=>180),fill=o.cups.map(()=>0);let raining=false;
+ b.innerHTML=`<div class="cups noTap"><div class="cu-top"><div class="lead-txt">${o.q}</div><button class="btn big cu-rain">${o.rainBtn||'📖 ذكّرهم بالآية'}</button></div><div class="cu-cloud">☁️<span>${o.cloud||'﴿إِذَا ذُكِّرُوا بِآيَاتِ رَبِّهِمْ﴾'}</span></div><div class="cu-row">${o.cups.map((c,i)=>`<div class="cu" data-i="${i}"><div class="cu-plant">🌱</div><div class="cu-v" style="--r:180deg"><svg viewBox="0 0 220 200"><defs><clipPath id="cuc${i}"><path d="M20 10 L200 10 L172 190 L48 190 Z"/></clipPath></defs><g clip-path="url(#cuc${i})"><rect class="cu-w" x="0" y="200" width="220" height="200"/></g><path d="M20 10 L200 10 L172 190 L48 190 Z" class="cu-g"/><text x="110" y="120" text-anchor="middle" font-size="64">${c.ic}</text></svg></div><div class="cu-l">${c.t}</div><div class="cu-s">${o.closed||'مقلوب… أصمّ وأعمى 🙈'}</div><div class="cu-h">👆 اسحب لفوق</div></div>`).join('')}</div><div class="why"></div></div>`;
+ const root=$('.cups',b);noMenu(root);
+ $$('.cu',b).forEach(cu=>{const i=+cu.dataset.i,v=$('.cu-v',cu);let sy=0,sr=180,dn=false;
+  const setR=r=>{rot[i]=Math.max(0,Math.min(180,r));v.style.setProperty('--r',rot[i]+'deg')};
+  cu.addEventListener('pointerdown',e=>{e.preventDefault();dn=true;sy=pt(e,root).y;sr=rot[i];try{cu.setPointerCapture(e.pointerId)}catch(_){}$('.cu-h',cu).style.opacity=0});
+  cu.addEventListener('pointermove',e=>{if(!dn)return;setR(sr+(pt(e,root).y-sy)*1.1)});
+  const up=()=>{if(!dn)return;dn=false;if(rot[i]<70){setR(0);if(!cu.classList.contains('open')){cu.classList.add('open');$('.cu-s',cu).textContent=o.open||'مفتوح… جاهز يسمع ✅';SFX.ok()}}else if(rot[i]<180&&sr===180&&Math.abs(rot[i]-sr)<6){setR(0);cu.classList.add('open');$('.cu-s',cu).textContent=o.open||'مفتوح… جاهز يسمع ✅';SFX.ok()}else{setR(180);cu.classList.remove('open');$('.cu-s',cu).textContent=o.closed||'مقلوب… أصمّ وأعمى 🙈'}};
+  cu.addEventListener('pointerup',up);cu.addEventListener('pointercancel',up)});
+ $('.cu-rain',b).onclick=e=>{e.stopPropagation();if(raining)return;raining=true;SFX.drop();const row=$('.cu-row',b);
+  $$('.cu',b).forEach(cu=>{const i=+cu.dataset.i;for(let k=0;k<9;k++){const d=h(`<i class="cu-drop">💧</i>`);cu.appendChild(d);d.style.left=(30+Math.random()*40)+'%';d.style.animationDelay=(k*.22)+'s';d.classList.add(rot[i]===0?'in':'off');setTimeout(()=>d.remove(),2600)}});
+  setTimeout(()=>{raining=false;let all=true;$$('.cu',b).forEach(cu=>{const i=+cu.dataset.i;if(rot[i]===0){fill[i]=1;cu.classList.add('full');$('.cu-w',cu).setAttribute('y','40');$('.cu-plant',cu).textContent='🌳';$('.cu-s',cu).textContent=o.cups[i].full}else all=false});
+   const y=$('.why',b);if(all){y.className='why show good';y.innerHTML='🌳 '+o.win;SFX.win();confetti(80);if(o.badge!=null)S.badge(o.badge);S.done()}else{y.className='why show bad';y.innerHTML='💧 '+(o.miss||'الآية نزلت… بس اللي مقلوب ماخدش حاجة! اقلبوه وجرّبوا تاني');SFX.no()}},2300)};};
+
+/* ---------- FOLLOW: the little one walks in your footsteps (إمامًا) ---------- */
+K.follow=o=>(b,S)=>{S.waiting=true;let L={x:300,y:430},F={x:180,y:470},tgt={...L},drag=false,trail=[],stepAcc=0,last=0,cur=null,goodN=0,done=false;const seen=new Set();
+ b.innerHTML=`<div class="follow noTap"><div class="fo-top"><div class="lead-txt">${o.q}</div><div class="fo-count">${o.countL||'خطوات خير قلّدها'}: <b>0</b>/${o.need}</div></div><div class="fo-arena"><div class="fo-prints"></div>${o.stations.map((s,i)=>`<div class="fo-st" data-i="${i}" style="left:${s.x}%;top:${s.y}%"><span class="fo-ic">${s.ic}</span><span class="fo-t">${s.t}</span></div>`).join('')}
+ <div class="fo-f">${cutImg(o.little,'fo-img',o.littleFb||'🧒')}<div class="fo-say"></div></div><div class="fo-l">${cutImg(o.leader,'fo-img',o.leaderFb||'🧑')}<div class="fo-hand">👆 اسحبني</div></div><div class="fo-pic"><img alt=""><div class="fo-cap"></div></div></div></div>`;
+ const ar=$('.fo-arena',b),le=$('.fo-l',b),fe=$('.fo-f',b),pr=$('.fo-prints',b);noMenu(ar);
+ le.addEventListener('pointerdown',e=>{e.preventDefault();drag=true;try{le.setPointerCapture(e.pointerId)}catch(_){}$('.fo-hand',b).style.display='none'});
+ le.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e,ar);tgt={x:Math.max(70,Math.min(ar.offsetWidth-70,p.x)),y:Math.max(120,Math.min(ar.offsetHeight-20,p.y))}});
+ const up=()=>{drag=false};le.addEventListener('pointerup',up);le.addEventListener('pointercancel',up);
+ const sts=$$('.fo-st',b);
+ const pop=(s,i)=>{const st=sts[i];st.classList.add(s.ok?'good':'bad');const say=$('.fo-say',b);say.innerHTML=s.copy;say.className='fo-say show '+(s.ok?'good':'bad');SFX[s.ok?'ok':'no']();
+  const pic=$('.fo-pic',b);if(s.img||o[s.ok?'imgGood':'imgBad']){$('img',pic).src=img(s.img||o[s.ok?'imgGood':'imgBad']);$('.fo-cap',pic).innerHTML=s.copy;pic.className='fo-pic show '+(s.ok?'good':'bad')}
+  if(s.ok&&!seen.has(i)){seen.add(i);goodN++;$('.fo-count b',b).textContent=goodN;if(goodN>=o.need&&!done){done=true;setTimeout(()=>{SFX.win();confetti(90);if(o.badge!=null)S.badge(o.badge);S.done();say.innerHTML=o.win;},900)}}};
+ loop(S,t=>{if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;const ox=L.x,oy=L.y;L.x+=(tgt.x-L.x)*Math.min(1,dt*10);L.y+=(tgt.y-L.y)*Math.min(1,dt*10);
+  const mv=Math.hypot(L.x-ox,L.y-oy);if(mv>.3){trail.push({x:L.x,y:L.y});if(trail.length>400)trail.shift()}stepAcc+=mv;if(stepAcc>46){stepAcc=0;const p=h(`<i class="fo-pr">👣</i>`);p.style.left=L.x+'px';p.style.top=(L.y-14)+'px';pr.appendChild(p);setTimeout(()=>p.remove(),2600)}
+  const tg=trail.length>38?trail[trail.length-38]:F;F.x+=(tg.x-F.x)*Math.min(1,dt*4);F.y+=(tg.y-F.y)*Math.min(1,dt*4);
+  le.style.transform=`translate(${L.x-90}px,${L.y-300}px)`;fe.style.transform=`translate(${F.x-65}px,${F.y-210}px)`;fe.classList.toggle('flip',L.x<F.x);le.classList.toggle('flip',tgt.x<L.x-2);
+  let near=-1;sts.forEach((st,i)=>{const s=o.stations[i];const sx=s.x/100*ar.offsetWidth,sy=s.y/100*ar.offsetHeight+40;if(Math.hypot(F.x-sx,F.y-sy)<120)near=i});
+  if(near!==cur){cur=near;if(near>=0)pop(o.stations[near],near)}});};
+
+/* ---------- BALANCE (drag): real weight sinks, worldly things float away like feathers ---------- */
+K.balance=o=>(b,S)=>{S.waiting=true;let w=0;const used=new Set();
+ b.innerHTML=`<div class="bal noTap"><div class="scale"><div class="beam"><div class="pan L"><div class="pl">${o.left}</div><div class="stack"></div></div><div class="pan R"><div class="pl">${o.right||''}</div></div></div><div class="post"></div><div class="bal-drop">${o.dropL||'⬇ اسحبوا هنا'}</div></div><div class="bal-side"><div class="lead-txt">${o.q}</div><div class="bal-items">${o.items.map((x,i)=>`<button class="bi" data-i="${i}">${x.ic} ${x.t}</button>`).join('')}</div><div class="why"></div></div></div>`;
+ const root=$('.bal',b),beam=$('.beam',b),sc=$('.scale',b);noMenu(root);const set=()=>beam.style.setProperty('--a',Math.max(-14,14-w*9.5)+'deg');set();
+ const apply=(x,i)=>{const it=o.items[i];if(used.has(i))return;used.add(i);x.classList.add(it.ok?'ok':'no');const y=$('.why',b);
+  if(it.ok){w++;$('.stack',b).insertAdjacentHTML('beforeend',`<span>${it.ic}</span>`);SFX.drop();set()}
+  else{SFX.no();const f=h(`<div class="feather">🪶 ${it.t}</div>`);sc.appendChild(f);setTimeout(()=>f.remove(),2600)}
+  y.className='why show '+(it.ok?'good':'bad');y.innerHTML=it.why;if(w>=o.need&&!root.classList.contains('won')){root.classList.add('won');SFX.ok();confetti(60);if(o.badge!=null)S.badge(o.badge);S.done()}};
+ $$('.bi',b).forEach(x=>{let sx,sy,mv=false,dn=false;
+  x.addEventListener('pointerdown',e=>{if(x.classList.contains('ok')||x.classList.contains('no'))return;e.preventDefault();dn=true;mv=false;const p=pt(e,root);sx=p.x;sy=p.y;try{x.setPointerCapture(e.pointerId)}catch(_){}});
+  x.addEventListener('pointermove',e=>{if(!dn)return;const p=pt(e,root);const dx=p.x-sx,dy=p.y-sy;if(!mv&&Math.hypot(dx,dy)<8)return;mv=true;x.classList.add('dragging');x.style.transform=`translate(${dx}px,${dy}px) rotate(-3deg) scale(1.06)`;const r=sc.getBoundingClientRect();sc.classList.toggle('over',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)});
+  x.addEventListener('pointerup',e=>{if(!dn)return;dn=false;x.classList.remove('dragging');x.style.transform='';const r=sc.getBoundingClientRect();const over=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom;sc.classList.remove('over');if(!mv||over)apply(x,+x.dataset.i)});
+  x.addEventListener('pointercancel',()=>{dn=false;x.classList.remove('dragging');x.style.transform=''})});};
+})();
+</script><script>window.G='g'</script><script>/* ===== Episode 21 — Furqan 72–77 — ages 10–15 — «عيون عباد الرحمن» ===== */
+(function(){
+const A72='وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ وَإِذَا مَرُّوا بِاللَّغْوِ مَرُّوا كِرَامًا';
+const A73='وَالَّذِينَ إِذَا ذُكِّرُوا بِآيَاتِ رَبِّهِمْ لَمْ يَخِرُّوا عَلَيْهَا صُمًّا وَعُمْيَانًا';
+const A74='وَالَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا';
+const A75='أُولَٰئِكَ يُجْزَوْنَ الْغُرْفَةَ بِمَا صَبَرُوا وَيُلَقَّوْنَ فِيهَا تَحِيَّةً وَسَلَامًا';
+const A76='خَالِدِينَ فِيهَا ۚ حَسُنَتْ مُسْتَقَرًّا وَمُقَامًا';
+const A77='قُلْ مَا يَعْبَأُ بِكُمْ رَبِّي لَوْلَا دُعَاؤُكُمْ ۖ فَقَدْ كَذَّبْتُمْ فَسَوْفَ يَكُونُ لِزَامًا';
+const B={zur:0,kiram:1,ears:2,qurra:3,sabr:4,dua:5};
+const GI=window.G==='g';const g=(b,x)=>GI?x:b;
+const ME=g('آدم','هنا'),LIL=g('ياسين','مريم'),FR=g('كريم','ملك'),PAR=g('بابا','ماما');
+
+window.LESSON={key:g('rq_f72_tb_','rq_f72_tg_'),title:'آية… وماذا بعد؟',sub:'الحلقة 21 • الفرقان ٧٢–٧٧ • عيون عباد الرحمن • '+g('نسخة الأولاد','نسخة البنات'),
+badges:[['👁','شارة: لا أشهد الزور'],['🕊',g('شارة: أعدّي كريم','شارة: أعدّي كريمة')],['👂','شارة: أسمع الآية بقلبي'],['🌟','شارة: قرة عين وقدوة'],['⏳','شارة: الصبر'],['🤲','شارة: قيمتي في دعائي']],
+phases:{
+ aya:{n:'آية',i:'📖',c:'#1a95ab'},fahm:{n:'فهم',i:'🔍',c:'#2f9e6e'},fikr:{n:'تفكير',i:'💭',c:'#7d6ce0'},
+ mawqif:{n:'موقف',i:'🎬',c:'#f37045'},ikh:{n:'اختيار',i:'🔀',c:'#d9822b'},tatbiq:{n:'تطبيق',i:'✋',c:'#22acc4'},
+ game:{n:'تحدّي',i:'🏆',c:'#e0a100'},end:{n:'ختام',i:'🤍',c:'#1a95ab'}},
+bg(el){el.innerHTML=Array.from({length:14},(_,i)=>`<i style="--x:${(i*137)%100}%;--y:${(i*53)%100}%;--s:${60+(i*37)%160}px;--d:${12+(i%5)*4}s;--c:${['#22acc4','#f37045','#8bc7d7','#fbc2a7'][i%4]}"></i>`).join('')},
+slides:[
+
+/* 1 */{t:'الغلاف',ph:'aya',noHead:true,build:K.cover({img:'t_cover',kicker:'الحلقة 21 • آخر صفات عباد الرحمن',title:'عيون <em>عباد الرحمن</em>',sub:'إزاي عينك وودنك وقلبك يخلّوك من «عباد الرحمن»؟',ayat:'﴿وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ﴾ … ﴿قُرَّةَ أَعْيُنٍ﴾'}),
+ note:{goal:'افتتاح الحلقة وتجهيز الطلاب.',strat:'تشويق بالعنوان: «عيون» لأن الآيات فيها يشهدون، عُميان، قرة أعين.',game:'لو حابب ضيف أسماء الطلاب من «👥 الطلاب»؛ كل ضغطة على اسم = نقطة. فوق فيه 6 شارات هتتفتح مع الحلقة.',ask:'ليه تفتكروا اسم الحلقة «عيون عباد الرحمن»؟',exp:'أي تخمين مقبول… هنكتشف مع الآيات.',time:'1 د'}},
+
+/* 2 */{t:'عرفنا منهم 8 صفات… فاضل كام؟',ph:'fikr',build:K.flips({intro:'اقلبوا الكروت: كل كارت صفة من اللي اتعلمناها (الفرقان ٦٣–٧١)',cols:4,cards:[
+ {ic:'🚶',f:'يمشوا إزاي؟',b:'﴿يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا﴾ بهدوء وتواضع'},
+ {ic:'🗣',f:'لو حد غلط فيهم؟',b:'﴿قَالُوا سَلَامًا﴾ ردّ هادي من غير غلط'},
+ {ic:'🌙',f:'بالليل؟',b:'﴿يَبِيتُونَ لِرَبِّهِمْ سُجَّدًا وَقِيَامًا﴾'},
+ {ic:'🤲',f:'بيدعوا بإيه؟',b:'﴿رَبَّنَا اصْرِفْ عَنَّا عَذَابَ جَهَنَّمَ﴾'},
+ {ic:'💰',f:'فلوسهم؟',b:'﴿لَمْ يُسْرِفُوا وَلَمْ يَقْتُرُوا﴾ وسط'},
+ {ic:'☝',f:'عبادتهم لمين؟',b:'﴿لَا يَدْعُونَ مَعَ اللَّهِ إِلَٰهًا آخَرَ﴾'},
+ {ic:'🛡',f:'الكبائر؟',b:'لا يقتلون ولا يزنون: بيبعدوا عن الكبائر'},
+ {ic:'🔄',f:'لو غلطوا؟',b:'﴿إِلَّا مَن تَابَ﴾ بيتوبوا ويرجعوا'}]}),
+ note:{goal:'استرجاع الصفات السابقة وربطها بالحلقة الجديدة.',strat:'التذكّر النشط: الطالب يقول الصفة قبل ما يقلب الكارت.',game:'نقطة لكل طالب يقول الصفة صح قبل القلب.',ask:'مين فاكر الصفة قبل ما نقلب؟',exp:'الصفات الثمانية من ٦٣ إلى ٧١.',sci:'صفة «لا يقتلون ولا يزنون» اتلخصت هنا في «بيبعدوا عن الكبائر» مراعاة للسن.',time:'4 د'}},
+
+/* 3 */{t:g('إيه أصعب حاجة على شاب في سنّك؟','إيه أصعب حاجة على بنت في سنّك؟'),ph:'fikr',build:K.poll({q:'صوّتوا بإيديكم 🙋 والمعلم يعدّ:',opts:[g('🗣 إني أقول الحق حتى لو صحابي زعلوا','🗣 إني أقول الحق حتى لو صحباتي زعلوا'),'🙉 إني أسيب الكلام الفاضي والتريقة','👂 إني أسمع النصيحة من غير ما أتضايق','⏳ إني أصبر ومستعجلش'],btn:'نشوف السر 👀',reveal:'🔑 السر: الآيات اللي هنقراها النهارده بتتكلم عن <b>الأربعة دول بالظبط!</b> وآخرها بتقولك ليه ده كله يستاهل.'}),
+ note:{goal:'تشويق وربط الآيات بتحديات حقيقية.',strat:'تصويت + توقّع: الطالب يختار قبل ما يعرف.',game:'كل ضغطة = صوت. الطلاب يتوقعوا أكتر اختيار.',ask:'ليه اخترت ده أصعب؟',exp:'إجابات شخصية… اسمعها من غير تعليق.',time:'3 د'}},
+
+/* 4 */{t:'الآية ٧٢',ph:'aya',build:K.ayah({text:A72,num:'٧٢',predict:{q:'تفتكروا الآية هتقول إنهم بيعملوا إيه لما يشوفوا الغلط قدامهم؟',opts:['يدخلوا فيه','يتفرجوا عليه','يبعدوا عنه','ينصحوا']},keys:{'الزُّورَ':'الكذب والباطل وكل كلام أو فعل حرام','بِاللَّغْوِ':'الكلام الفاضي اللي مالوش فايدة','كِرَامًا':'معزّزين نفسهم، مش بيدخلوا فيه'}}),
+ note:{goal:'قراءة الآية ٧٢ وفهم كلماتها.',strat:'توقّع ثم اكتشف، ثم كشف الكلمات.',game:'نقطة للي يقرأ الآية صح بعد ظهورها.',ask:'يعني إيه «لا يشهدون»؟ هل هي الشهادة في المحكمة بس؟',exp:'لأ: مش بيشهدوا الزور = مش بيقولوه ولا بيحضروا مجالسه.',sci:'الميسر: لا يشهدون بالكذب ولا يحضرون مجالسه، وإذا مرّوا باللغو مرّوا معرضين منكرين له. السعدي: الزور كل قول وفعل محرم. ابن كثير: الأظهر عدم حضوره.',time:'4 د'}},
+
+/* 5 */{t:'عدسة الكلمات',ph:'fahm',build:K.lens({badge:B.zur,words:[
+ {w:'الزُّورَ',m:'الكذب والباطل',x:'شهادة كدب، أو قعدة غيبة ونميمة وتريقة'},
+ {w:'يَشْهَدُونَ',m:'يقولوه أو يحضروه',x:'مش بس شهادة في محكمة: كمان «مايقعدوش» في مكانه'},
+ {w:'اللَّغْوِ',m:'كلام مالوش فايدة',x:'لا دين ولا دنيا… هزار سخيف وجدال مالوش لازمة'},
+ {w:'كِرَامًا',m:'بكرامة وترفّع',x:'يعدّوا من غير ما يشاركوا… وأحيانًا بنصيحة لطيفة'}]}),
+ note:{goal:'تثبيت معاني الكلمات الأربع.',strat:'تعدد الوسائط: الكلمة مغبّشة وبتوضح زي عدسة الكاميرا.',game:'شارة 👁 «لا أشهد الزور» بتتفتح لما الكلمات الأربعة توضح.',ask:'هات مثال على «لغو» من يومك في المدرسة.',exp:'جدال على حاجة تافهة، هزار بيجرح، كلام كتير مالوش لازمة.',sci:'الطبري: المرور «كرامًا» يكون بحسب الحال: بالإعراض، أو بالصفح عن الأذى، أو بالإنكار والنصيحة.',time:'4 د'}},
+
+/* 6 */{t:'زور ولا مش زور؟',ph:'fahm',build:K.sort({badge:null,bins:[{id:'z',t:'زور: مش هشهده',ic:'🚫',c:'#d94f4f'},{id:'n',t:'مش زور: عادي',ic:'✅',c:'#2f9e6e'}],items:[
+ {t:g('أشهد إن صاحبي كان معايا وهو ماكانش','أشهد إن صاحبتي كانت معايا وهي ماكانتش'),bin:'z',why:'دي شهادة زور صريحة'},
+ {t:'أقعد في قعدة بيتريقوا على شكل واحد',bin:'z',why:'حضور مجلس باطل = من الزور'},
+ {t:g('أقول للمدرّس «الواجب ضاع» وأنا ماعملتوش','أقول للمدرّسة «الواجب ضاع» وأنا ماعملتوش'),bin:'z',why:'كدب… والزور أوله كلمة كدب'},
+ {t:g('أكمّل في قعدة نميمة على زميل','أكمّل في قعدة نميمة على زميلة'),bin:'z',why:'الغيبة والنميمة من مجالس الزور'},
+ {t:'أقول رأيي بصراحة وأدب',bin:'n',why:'الصدق بأدب ده عكس الزور'},
+ {t:'أهزر هزار لطيف مش بيجرح حد',bin:'n',why:'الهزار اللي من غير كدب ولا أذى مش زور'},
+ {t:g('أشهد بالحق حتى لو على صاحبي','أشهد بالحق حتى لو على صاحبتي'),bin:'n',why:'دي الشهادة الصح'}]}),
+ note:{goal:'التمييز بين الزور وغيره في مواقف حقيقية.',strat:'التصنيف: اسحب الجملة للمكان الصح (أو المسها ثم المس الصندوق).',game:'نقطة لكل طالب يحط جملة صح ويقول «ليه».',ask:'ليه الهزار اللطيف مش زور؟',exp:'لأنه مافيهوش كدب ولا أذى لحد.',time:'4 د'}},
+
+/* 6b */{t:'قلبك… يدخله إيه؟',ph:'tatbiq',build:K.catch({me:'c_me',meFb:g('🧑','🧕'),need:6,
+ q:g('الكلام بينزل من كل ناحية… حرّكوا آدم ياخد الحق بس، ويبعد عن الزور 🏃','الكلام بينزل من كل ناحية… حرّكوا هنا تاخد الحق بس، وتبعد عن الزور 🏃'),
+ go:'يلا نلعب',how:g('اسحبوا آدم يمين وشمال (أو الأسهم ⬅ ➡): يلقط الكلام الأخضر 🟢… ويبعد عن الأحمر 🔴','اسحبوا هنا يمين وشمال (أو الأسهم ⬅ ➡): تلقط الكلام الأخضر 🟢… وتبعد عن الأحمر 🔴'),
+ items:[{t:'كلمة حق',ok:true,ic:'✅',why:'الحق دخل قلبك'},{t:'نصيحة بلطف',ok:true,ic:'💬',why:'النصيحة خير'},{t:'كلمة طيبة',ok:true,ic:'🌷',why:'﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾'},{t:'ذكر ربنا',ok:true,ic:'📿',why:'أحلى كلام'},{t:'اعتذار صادق',ok:true,ic:'🤝',why:'الصدق حتى في الغلط'},
+ {t:'شهادة زور',ok:false,ic:'🚫',why:'ده الزور بعينه… ابعد عنه'},{t:'غيبة',ok:false,ic:'🗣',why:'الغيبة من مجالس الزور'},{t:'كدبة صغيرة',ok:false,ic:'🤥',why:'مفيش كدبة صغيرة… كلها زور'},{t:'تريقة',ok:false,ic:'😏',why:'التريقة لغو بيجرح'},{t:'إشاعة',ok:false,ic:'📢',why:'نقل الكلام من غير تأكد = زور'}],
+ win:g('قلب آدم اتملى بالحق… ده معنى ﴿لَا يَشْهَدُونَ الزُّورَ﴾','قلب هنا اتملى بالحق… ده معنى ﴿لَا يَشْهَدُونَ الزُّورَ﴾'),speed:150,every:1.1}),
+ note:{goal:'تمثيل «لا يشهدون الزور» حركيًا: أنا اللي بقرّر أقرّب من إيه وأبعد عن إيه.',strat:'محاكاة لعب: الطالب يتحكم في الشخصية بالسحب، الكلام الحق بيدخل والزور بيلوّن الشخصية رمادي.',game:'طالب واحد يلعب والفصل يوجّهه بصوته («يمين! شمال!»). الفوز بعد 6 كلمات حق.',ask:'في الحقيقة… إزاي «تبعد» عن الزور وهو حواليك؟',exp:'أمشي من القعدة، أغيّر الموضوع، ماأشاركش في الجروب.',time:'3 د'}},
+
+/* 7 */{t:'التوقيع',ph:'mawqif',build:K.scenario({img:'t_sign',cap:'الحصة الأخيرة… ورقة الامتحان لازم تتمضي من وليّ الأمر',story:g('كريم جاب درجة وحشة، وقال لآدم: <b>«امضيلي بدل بابا… خطّك شبهه، وإنت صاحبي!»</b>','ملك جابت درجة وحشة، وقالت لهنا: <b>«امضيلي بدل ماما… خطّك شبهها، وإنتي صاحبتي!»</b>'),q:g('لو إنت آدم… هتعمل إيه؟','لو إنتي هنا… هتعملي إيه؟'),badge:null,opts:[
+ {ic:'✍',t:g('أمضيله… ده صاحبي ومش عايز أكسفه','أمضيلها… دي صاحبتي ومش عايزة أكسفها'),ok:false,img:'t_sign_bad',why:g('المدرّس اكتشف التوقيع… وكريم اتعاقب مرتين: على الدرجة وعلى الكدب. والصاحب الحقيقي مايشارككش في الزور.','المدرّسة اكتشفت التوقيع… وملك اتعاقبت مرتين: على الدرجة وعلى الكدب. والصاحبة الحقيقية ماتشاركيش في الزور.')},
+ {ic:'🙅',t:g('أرفض بهدوء وأقوله: «هاجي معاك وإنت بتقول لباباك»','أرفض بهدوء وأقولها: «هاجي معاكي وإنتي بتقولي لمامتك»'),ok:true,img:'t_sign_no',why:g('ده المرور «كرامًا»: رفضت الزور ومن غير ما تجرحه، وعرضت تقف جنبه.','ده المرور «كرامًا»: رفضتي الزور ومن غير ما تجرحيها، وعرضتي تقفي جنبها.')},
+ {ic:'🤐',t:g('أقوله «لأ» وأمشي وأحكي للفصل كله','أقولها «لأ» وأمشي وأحكي للفصل كله'),ok:false,why:g('رفضت الزور صح، بس فضحته قدام الناس… الكرام بيستروا وينصحوا.','رفضتي الزور صح، بس فضحتيها قدام الناس… الكرام بيستروا وينصحوا.')}],
+ flip:{btn:g('بُص من عين كريم','بُصّي من عين ملك'),t:g('كريم كان خايف من رد فعل باباه. لو آدم قاله «أنا معاك لما تقول لباباك» كان هيحس إن له صاحب بجد… حتى لو زعل شوية في الأول.','ملك كانت خايفة من رد فعل مامتها. لو هنا قالتلها «أنا معاكي لما تقولي لمامتك» كانت هتحس إن ليها صاحبة بجد… حتى لو زعلت شوية في الأول.')}}),
+ note:{goal:'تطبيق «لا يشهدون الزور» على موقف صداقة حقيقي.',strat:g('موقف + اختيارات + نتيجة كل اختيار + تبديل الأدوار (بُص من عين كريم).','موقف + اختيارات + نتيجة كل اختيار + تبديل الأدوار (بُصّي من عين ملك).'),game:'كل اختيار بيغيّر الصورة. نقطة للي يشرح «ليه» الاختيار التاني هو الأحسن.',ask:'إيه الفرق بين الرفض الكريم والرفض اللي فيه فضيحة؟',exp:'الكريم بيرفض الغلط ويستر صاحبه ويساعده.',time:'5 د'}},
+
+/* 8 */{t:g('الولد الجديد','البنت الجديدة'),ph:'mawqif',build:K.scenario({img:'t_mock',meter:g('إحساس الولد الجديد','إحساس البنت الجديدة'),cap:g('الفسحة… شلّة بتتريق على ولد جديد','الفسحة… شلّة بتتريق على بنت جديدة'),story:g('الشلّة بتضحك على لبس الولد الجديد وطريقة كلامه، وواحد منهم شد آدم: <b>«تعالى اسمع ده!»</b>','الشلّة بتضحك على شنطة البنت الجديدة وطريقة كلامها، وواحدة منهم شدّت هنا: <b>«تعالي اسمعي دي!»</b>'),q:g('آدم يعمل إيه؟','هنا تعمل إيه؟'),badge:B.kiram,opts:[
+ {ic:'😂',t:g('أقف معاهم وأضحك… ما أنا مش أنا اللي بتريق','أقف معاهم وأضحك… ما أنا مش أنا اللي بتريق'),ok:false,why:g('الوقوف في قعدة التريقة = «شهادة» للزور. الولد الجديد شايفك واقف معاهم.','الوقوف في قعدة التريقة = «شهادة» للزور. البنت الجديدة شايفاكي واقفة معاهم.')},
+ {ic:'🚶',t:'أقولهم «مش لطيف كده» وأمشي بهدوء',ok:true,why:g('مرّيت كريم: ماشاركتش ونصحت بكلمة. ممتاز!','مرّيتي كريمة: ماشاركتيش ونصحتي بكلمة. ممتاز!')},
+ {ic:'🥪',t:g('أروح أقعد مع الولد الجديد وأعرّفه بنفسي','أروح أقعد مع البنت الجديدة وأعرّفها بنفسي'),ok:true,img:'t_mock_good',why:g('ده أعلى درجة: سبت اللغو وعملت بداله خير. الولد الجديد ممكن يفتكر اليوم ده طول عمره.','ده أعلى درجة: سبتي اللغو وعملتي بداله خير. البنت الجديدة ممكن تفتكر اليوم ده طول عمرها.')}]}),
+ note:{goal:'تطبيق «إذا مرّوا باللغو مرّوا كرامًا» على التنمر والتريقة.',strat:g('موقف بمقياس مشاعر: كل اختيار بيحرّك إحساس الولد الجديد.','موقف بمقياس مشاعر: كل اختيار بيحرّك إحساس البنت الجديدة.'),game:'شارة 🕊 «أعدّي كريم» بتتفتح بأول اختيار صح.',ask:g('مين فيكم كان جديد في مدرسة أو نادي؟ كان نفسك حد يعمل إيه؟','مين فيكم كانت جديدة في مدرسة أو نادي؟ كان نفسك حد يعمل إيه؟'),exp:'حد يسلّم ويقعد معاه.',time:'4 د'}},
+
+/* 9 */GI?{t:'قعدة البنات',ph:'mawqif',build:K.scenario({img:'t_group',cap:'وقت الفسحة… كلام عن زميلة مش موجودة',story:'البنات بيتكلموا عن زميلتهم سلمى: <b>«شفتوا عملت إيه؟ دي…»</b> وهنا التفتوا لهنا: «إنتي إيه رأيك؟»',q:'تقولي إيه هنا؟',badge:null,opts:[
+ {ic:'😬',t:'«آه فعلًا… وكمان سمعت إنها…»',ok:false,why:'زوّدتي الغيبة. ﴿وَلَا يَغْتَب بَّعْضُكُم بَعْضًا﴾'},
+ {ic:'🙂',t:'«سلمى طيبة… تعالوا نتكلم في حاجة تانية؟»',ok:true,why:'غيّرتي القعدة بلطف: مرّيتي كريمة ودافعتي عن الغايبة.'},
+ {ic:'💌',t:'«تعالوا نندّه سلمى تقعد معانا»',ok:true,img:'t_group_good',why:'حوّلتي الغيبة لصحبة! ده الكرم بعينه.'},
+ {ic:'😶',t:'أسكت وأكمّل قاعدة',ok:false,why:'السكوت والقعدة كمان «حضور» للزور. على الأقل غيّري الموضوع أو قومي.'}]}),
+ note:{goal:'الغيبة كواحدة من مجالس الزور، والتصرف الكريم فيها.',strat:'تقمّص أدوار: البنات يقولوا الرد بصوتهم.',game:'نقطة لأحسن جملة ذكية تغيّر الموضوع.',ask:'إيه جملة ممكن تقوليها تغيّر القعدة من غير ما تحرجي حد؟',exp:'«بلاش نتكلم عن حد مش موجود»، «تعالوا نفكر في الرحلة».',time:'4 د'}}:
+{t:'قعدة الشباب',ph:'mawqif',build:K.scenario({img:'t_group',cap:'وقت الفسحة… كلام عن زميل مش موجود',story:'الشباب بيتكلموا عن زميلهم عمر: <b>«شفتوا عمل إيه في الماتش؟ ده…»</b> والتفتوا لآدم: «إنت إيه رأيك؟»',q:'يقول إيه هنا؟',badge:null,opts:[
+ {ic:'😬',t:'«آه فعلًا… وكمان سمعت إنه…»',ok:false,why:'زوّدت الغيبة. ﴿وَلَا يَغْتَب بَّعْضُكُم بَعْضًا﴾'},
+ {ic:'🙂',t:'«عمر جدع… تعالوا نتكلم في حاجة تانية؟»',ok:true,why:'غيّرت القعدة بلطف: مرّيت كريم ودافعت عن الغايب.'},
+ {ic:'💌',t:'«تعالوا نندّه عمر يلعب معانا»',ok:true,img:'t_group_good',why:'حوّلت الغيبة لصحبة! ده الكرم بعينه.'},
+ {ic:'😶',t:'أسكت وأكمّل قاعد',ok:false,why:'السكوت والقعدة كمان «حضور» للزور. على الأقل غيّر الموضوع أو قوم.'}]}),
+ note:{goal:'الغيبة كواحدة من مجالس الزور، والتصرف الكريم فيها.',strat:'تقمّص أدوار: الطلاب يقولوا الرد بصوتهم.',game:'نقطة لأحسن جملة ذكية تغيّر الموضوع.',ask:'إيه جملة ممكن تقولها تغيّر القعدة من غير ما تحرج حد؟',exp:'«بلاش نتكلم عن حد مش موجود»، «تعالوا نفكر في الرحلة».',time:'4 د'}},
+
+/* 10 */GI?{t:'الحيطة… والشهادة بالحق',ph:'ikh',build:K.scenario({img:'t_wall',cap:'مريم (٦ سنين) رسمت على الحيطة… وماما داخلة',story:'ماما سألت: <b>«مين اللي رسم على الحيطة؟»</b> مريم بصّت لهنا بخوف وقالت: «قولي مش أنا!»',q:'الشهادة بالحق هنا شكلها إيه؟',opts:[
+ {ic:'🙊',t:'«مش عارفة يا ماما»',ok:false,why:'ده كدب صغير… بس «شهادة» غلط. ومريم هتتعلم إن الكدب بيحميها.'},
+ {ic:'👉',t:'«مريم يا ماما!» وأسيبها تتعاقب',ok:false,why:'قلتي الحق، بس من غير رحمة. الكرام بيقولوا الحق وهما جنب اللي غلط.'},
+ {ic:'🤝',t:'أمسك إيدها: «تعالي نقول لماما سوا… وأنا هساعدك نمسحها»',ok:true,why:'حق + رحمة. ماما هتفرح بصدقكم أكتر ما تزعل من الحيطة.'}],
+ flip:{btn:'بُص من عين ماما',t:'ماما مش زعلانة من الحيطة قد ما هي عايزة تعرف إن ولادها بيقولوا الحق. لما شافت هنا ماسكة إيد مريم… عينها فرحت.'}}),
+ note:{goal:'الشهادة بالحق حتى على أقرب الناس، بس بأسلوب رحيم.',strat:'المقارنة بين 3 مستويات: كدب / حق بقسوة / حق برحمة.',game:'نقطة للي يقترح جملة تقولها لمريم تطمّنها.',ask:'ليه الاختيار التاني مش كفاية مع إنه صادق؟',exp:'لأن الصدق محتاج رحمة وأسلوب.',time:'4 د'}}:{t:'الحيطة… والشهادة بالحق',ph:'ikh',build:K.scenario({img:'t_wall',cap:'ياسين (٦ سنين) رسم على الحيطة… وبابا داخل',story:'بابا سأل: <b>«مين اللي رسم على الحيطة؟»</b> ياسين بص لآدم بخوف وقال: «قول مش أنا!»',q:'الشهادة بالحق هنا شكلها إيه؟',opts:[
+ {ic:'🙊',t:'«مش عارف يا بابا»',ok:false,why:'ده كدب صغير… بس «شهادة» غلط. وياسين هيتعلم إن الكدب بيحميه.'},
+ {ic:'👉',t:'«ياسين يا بابا!» وأسيبه يتعاقب',ok:false,why:'قلت الحق، بس من غير رحمة. الكرام بيقولوا الحق وهما جنب اللي غلط.'},
+ {ic:'🤝',t:'أمسك إيده: «تعالى نقول لبابا سوا… وأنا هساعدك تمسحها»',ok:true,img:'t_wall_truth',why:'حق + رحمة. بابا هيفرح بصدقكم أكتر ما يزعل من الحيطة.'}],
+ flip:{btn:'بُص من عين بابا',t:'بابا مش زعلان من الحيطة قد ما هو عايز يعرف إن ولاده بيقولوا الحق. لما شاف آدم ماسك إيد ياسين… عينه فرحت.'}}),
+ note:{goal:'الشهادة بالحق حتى على أقرب الناس، بس بأسلوب رحيم.',strat:'المقارنة بين 3 مستويات: كدب / حق بقسوة / حق برحمة.',game:'نقطة للي يقترح جملة يقولها لياسين تطمّنه.',ask:'ليه الاختيار التاني مش كفاية مع إنه صادق؟',exp:'لأن الصدق محتاج رحمة وأسلوب.',time:'4 د'}},
+
+/* 11 */GI?{t:'٣ طرق تعدّي بيها كريمة',ph:'fahm',build:K.match({pairs:[
+ {l:'صحباتي بيتخانقوا على مين أحسن وبيعلّوا أصواتهم',r:'🚶 أعدّي بهدوء ومادخلش',why:'الإعراض: مش كل جدال لازم تدخل فيه'},
+ {l:'واحدة قالتلي كلمة سخيفة وهي بتهزر',r:'🕊 أسامح وأبتسم',why:'الصفح: الكريم مش بيقف على كل كلمة'},
+ {l:'صاحبتي بتقول كلمة وحشة قدام الصغيرين',r:'💬 أنصحها بلطف لوحدنا',why:'النصيحة: لما يكون الغلط واضح والنصيحة هتنفع'},
+ {l:'قعدة بيتكلموا فيها على حد غايب',r:'🔄 أغيّر الموضوع أو أقوم',why:'ماحضرش مجلس الزور'}]}),
+ note:{goal:'معرفة إن «مرّوا كرامًا» ليها أكتر من شكل حسب الموقف.',strat:'التوصيل: المس الموقف ثم الرد المناسب، وخط بيترسم بينهم.',game:'نقطة لكل توصيلة صح.',ask:'إمتى الأحسن أسكت وأعدّي، وإمتى أنصح؟',exp:'لو النصيحة هتنفع والغلط واضح: انصح بلطف. لو جدال فارغ: عدّي.',sci:'مأخوذ من قول الطبري: المرور كرامًا بالإعراض أو الصفح أو الإنكار بحسب الحال.',time:'4 د'}}:{t:'٣ طرق تعدّي بيها كريم',ph:'fahm',build:K.match({pairs:[
+ {l:'شلّة بتتخانق على ماتش وبيعلّوا أصواتهم',r:'🚶 أعدّي بهدوء ومادخلش',why:'الإعراض: مش كل جدال لازم تدخل فيه'},
+ {l:'واحد قالّي كلمة سخيفة وهو بيهزر',r:'🕊 أسامح وأبتسم',why:'الصفح: الكريم مش بيقف على كل كلمة'},
+ {l:'صاحبي بيقول كلمة وحشة قدام الصغيرين',r:'💬 أنصحه بلطف لوحدنا',why:'النصيحة: لما يكون الغلط واضح والنصيحة هتنفع'},
+ {l:'قعدة بيتكلموا فيها على حد غايب',r:'🔄 أغيّر الموضوع أو أقوم',why:'ماحضرش مجلس الزور'}]}),
+ note:{goal:'معرفة إن «مرّوا كرامًا» ليها أكتر من شكل حسب الموقف.',strat:'التوصيل: المس الموقف ثم الرد المناسب، وخط بيترسم بينهم.',game:'نقطة لكل توصيلة صح.',ask:'إمتى الأحسن أسكت وأعدّي، وإمتى أنصح؟',exp:'لو النصيحة هتنفع والغلط واضح: انصح بلطف. لو جدال فارغ: عدّي.',sci:'مأخوذ من قول الطبري: المرور كرامًا بالإعراض أو الصفح أو الإنكار بحسب الحال.',time:'4 د'}},
+
+/* 11b */{t:'﴿مَرُّوا كِرَامًا﴾… جرّبها بإيدك',ph:'tatbiq',build:K.walk({me:'c_me',meFb:g('🧑','🧕'),group:'c_group',groupFb:g('🧍‍♂️🧍‍♂️🧍‍♂️','🧕🧕🧕'),badge:null,
+ q:g('آدم رايح الفصل وفي طريقه قعدة لغو… اسحبوه يعدّي من غير ما يقف (لو وقف الكلام هيلزق فيه!)','هنا رايحة الفصل وفي طريقها قعدة لغو… اسحبوها تعدّي من غير ما تقف (لو وقفت الكلام هيلزق فيها!)'),
+ groupL:'قعدة لغو',endL:'الفصل',adviceBtn:'أنصح بكلمة لطيفة',
+ noise:g(['شفت عمل إيه؟ 😂','تعالى نتريق عليه','ده أوحش لاعب!','بص على لبسه','سمعت الإشاعة؟','هههه شكله يضحك'],['شفتي لبسها؟ 😂','تعالي نتريق عليها','سمعتي الإشاعة؟','دي فاكرة نفسها مين؟','بصّي على شنطتها','هههه شكلها يضحك']),
+ adviceOk:g('قلت «بلاش كده يا جماعة» بهدوء… والقعدة سكتت 👏','قلتي «بلاش كده يا بنات» بهدوء… والقعدة سكتت 👏'),
+ win:g('عدّى كريم 🕊 ماوقفش ولا شارك… ده معنى ﴿مَرُّوا كِرَامًا﴾','عدّت كريمة 🕊 ماوقفتش ولا شاركت… ده معنى ﴿مَرُّوا كِرَامًا﴾'),winAdvice:g('عدّى كريم 🕊 ونصح بكلمة لطيفة كمان… ده أعلى درجة!','عدّت كريمة 🕊 ونصحت بكلمة لطيفة كمان… ده أعلى درجة!')}),
+ note:{goal:'تمثيل «إذا مرّوا باللغو مرّوا كرامًا» حركيًا.',strat:'محاكاة: لو الشخصية وقفت جنب القعدة، كلام اللغو بيلزق فيها (عدّاد فوق). لازم «تنفضه» بلمسة قبل ما توصل. وفيه زرار «أنصح بكلمة لطيفة» لما تقرّب.',game:'جرّبوا مرة تقفوا عند القعدة… وشوفوا العدّاد. وبعدين عدّوا بسرعة أو بنصيحة.',ask:'إيه الفرق بين إنك «تعدّي» وإنك «تقف تتفرج»؟',exp:'الوقوف بيخلّي الكلام يدخلك حتى لو مشاركتش.',sci:'الطبري: المرور كرامًا يكون بالإعراض أو بالإنكار والنصيحة بحسب الحال.',time:'3 د'}},
+
+/* 12 */GI?{t:'صح ولا غلط؟',ph:'fikr',build:K.tf({items:[
+ {t:'«مرّوا كرامًا» يعني أعمل نفسي مش شايف أي غلط',ok:false,why:'أحيانًا الكرم يكون بنصيحة لطيفة، مش تجاهل دايمًا.'},
+ {t:'الزور مش بس شهادة في المحكمة',ok:true,why:'الزور كل كدب وباطل، وحضور مجالسه كمان.'},
+ {t:'لو كدبت عشان أحمي صاحبتي يبقى ده وفاء',ok:false,why:'الوفاء الحقيقي إنك تساعديها تصلّح غلطها، مش تكدبي معاها.'},
+ {t:'الكريم ممكن يمشي من قعدة من غير ما يحرج حد',ok:true,why:'ده بالظبط معنى «مرّوا كرامًا».'},
+ {t:'الهزار كله لغو وحرام',ok:false,why:'الهزار اللطيف اللي مافيهوش كدب ولا أذى مش لغو مذموم.'}]}),
+ note:{goal:'تصحيح مفاهيم غلط شائعة.',strat:'صح/غلط مع «ليه» بعد كل إجابة.',game:'الطلاب يصوّتوا بإيديهم (👍/👎) قبل ما المعلم يضغط.',ask:'مين غيّر رأيه بعد ما عرف «ليه»؟',exp:'—',time:'3 د'}}:{t:'صح ولا غلط؟',ph:'fikr',build:K.tf({items:[
+ {t:'«مرّوا كرامًا» يعني أعمل نفسي مش شايف أي غلط',ok:false,why:'أحيانًا الكرم يكون بنصيحة لطيفة، مش تجاهل دايمًا.'},
+ {t:'الزور مش بس شهادة في المحكمة',ok:true,why:'الزور كل كدب وباطل، وحضور مجالسه كمان.'},
+ {t:'لو كدبت عشان أحمي صاحبي يبقى ده وفاء',ok:false,why:'الوفاء الحقيقي إنك تساعده يصلّح غلطه، مش تكدب معاه.'},
+ {t:'الكريم ممكن يمشي من قعدة من غير ما يحرج حد',ok:true,why:'ده بالظبط معنى «مرّوا كرامًا».'},
+ {t:'الهزار كله لغو وحرام',ok:false,why:'الهزار اللطيف اللي مافيهوش كدب ولا أذى مش لغو مذموم.'}]}),
+ note:{goal:'تصحيح مفاهيم غلط شائعة.',strat:'صح/غلط مع «ليه» بعد كل إجابة.',game:'الطلاب يصوّتوا بإيديهم (👍/👎) قبل ما المعلم يضغط.',ask:'مين غيّر رأيه بعد ما عرف «ليه»؟',exp:'—',time:'3 د'}},
+
+/* 13 */GI?{t:'فرقع اللغو 💥',ph:'tatbiq',build:K.tps({q:'إيه «اللغو» اللي بنقع فيه في يومنا؟ اكتبوه… وبعدين نفرقعه ونحوّله لحاجة مفيدة',seed:['جدال على حاجة تافهة في جروب الفصل','تريقة على شكل حد','كلام كتير عن مسلسل'],pop:'✨ كلمة مفيدة بدالها',ph:'المعلم يكتب «لغو» قاله طالب…'}),
+ note:{goal:'استخراج أمثلة اللغو من حياة الطلاب وتحويلها.',strat:'فكّر – ناقش زميلك – شارك. المؤقت بيشتغل مع كل مرحلة.',game:'كل فقاعة تتفرقع = الطالب يقول البديل المفيد ويكسب نقطة.',ask:'لما بنفرقع «جدال في جروب الفصل» نحطّ مكانه إيه؟',exp:'نعمل حاجة حلوة سوا، نتكلم عن حاجة مفيدة، نسكت.',time:'5 د'}}:{t:'فرقع اللغو 💥',ph:'tatbiq',build:K.tps({q:'إيه «اللغو» اللي بنقع فيه في يومنا؟ اكتبوه… وبعدين نفرقعه ونحوّله لحاجة مفيدة',seed:['جدال على مين أحسن لاعب','تريقة على شكل حد','كلام كتير عن مسلسل'],pop:'✨ كلمة مفيدة بدالها',ph:'المعلم يكتب «لغو» قاله طالب…'}),
+ note:{goal:'استخراج أمثلة اللغو من حياة الطلاب وتحويلها.',strat:'فكّر – ناقش زميلك – شارك. المؤقت بيشتغل مع كل مرحلة.',game:'كل فقاعة تتفرقع = الطالب يقول البديل المفيد ويكسب نقطة.',ask:'لما بنفرقع «جدال على مين أحسن لاعب» نحطّ مكانه إيه؟',exp:'نلعب ماتش سوا، نتكلم عن حاجة مفيدة، نسكت.',time:'5 د'}},
+
+/* 14 */GI?{t:'محطة ١: اختبار سريع',ph:'game',build:K.quiz({secs:20,qs:[
+ {q:'﴿لَا يَشْهَدُونَ الزُّورَ﴾ معناها:',o:['مش بيروحوا المحكمة','مش بيقولوا الكدب ولا بيحضروا مجالسه','مش بيتكلموا خالص','مش بيصاحبوا حد'],a:1,why:'لا يشهدونه: لا يقولونه ولا يحضرونه.'},
+ {q:'«اللغو» هو:',o:['الكلام اللي مالوش فايدة','الكلام بالإنجليزي','الهمس','القرآن'],a:0,why:'اللغو: كلام لا فايدة منه في دين ولا دنيا.'},
+ {q:'هنا لقت شلّة بتتريق على حد. «تمرّ كريمة» يعني:',o:['تضحك معاهم','تصوّرهم','ماتشاركش وممكن تنصح بلطف','تتخانق معاهم'],a:2,why:'الكرم = ترفّع عن الغلط بأدب.'},
+ {q:'أحسن شهادة بالحق على أختي الصغيرة:',o:['أسكت','أفضحها','أقول الحق وأنا واقفة جنبها','أكدب عشانها'],a:2,why:'حق + رحمة.'}]}),
+ note:{goal:'مراجعة الآية ٧٢.',strat:'التذكّر النشط بمسابقة فرق ومؤقت.',game:'الفصل نصّين: «فريق الكرام» و«فريق الصابرين». المعلم يدّي + للفريق اللي جاوب الأول.',time:'4 د'}}:{t:'محطة ١: اختبار سريع',ph:'game',build:K.quiz({secs:20,qs:[
+ {q:'﴿لَا يَشْهَدُونَ الزُّورَ﴾ معناها:',o:['مش بيروحوا المحكمة','مش بيقولوا الكدب ولا بيحضروا مجالسه','مش بيتكلموا خالص','مش بيصاحبوا حد'],a:1,why:'لا يشهدونه: لا يقولونه ولا يحضرونه.'},
+ {q:'«اللغو» هو:',o:['الكلام اللي مالوش فايدة','الكلام بالإنجليزي','الهمس','القرآن'],a:0,why:'اللغو: كلام لا فايدة منه في دين ولا دنيا.'},
+ {q:'آدم لقى شلّة بتتريق على حد. «يمرّ كريم» يعني:',o:['يضحك معاهم','يصوّرهم','مايشاركش وممكن ينصح بلطف','يتخانق معاهم'],a:2,why:'الكرم = ترفّع عن الغلط بأدب.'},
+ {q:'أحسن شهادة بالحق على أخويا الصغير:',o:['أسكت','أفضحه','أقول الحق وأنا واقف جنبه','أكدب عشانه'],a:2,why:'حق + رحمة.'}]}),
+ note:{goal:'مراجعة الآية ٧٢.',strat:'التذكّر النشط بمسابقة فرق ومؤقت.',game:'الفصل نصّين: «فريق الكرام» و«فريق الصابرين». المعلم يدّي + للفريق اللي جاوب الأول.',time:'4 د'}},
+
+/* 15 */{t:'الآية ٧٣',ph:'aya',build:K.ayah({text:A73,num:'٧٣',predict:{q:'لما حد يفكّرك بآية… في ناس بتسمع بودنها بس، وناس بتسمع بـ…؟',opts:['عينها','قلبها','موبايلها','إيدها']},keys:{'ذُكِّرُوا':'حد فكّرهم ونصحهم','يَخِرُّوا':'يقعوا ويقبلوا عليها','صُمًّا':'زي اللي مابيسمعش','وَعُمْيَانًا':'زي اللي مابيشوفش'}}),
+ note:{goal:'قراءة الآية ٧٣ وفهم كلماتها.',strat:'توقّع ثم اكتشف.',ask:'يعني إيه حد يسمع الآية وهو «أصمّ»؟',exp:'يسمعها بودنه بس من غير ما يفهمها أو يعمل بيها.',sci:'الميسر: لم يتغافلوا عنها كأنهم صمّ لم يسمعوها وعمي لم يبصروها. ابن كثير عن الحسن: «كم من رجل يقرؤها ويخرّ عليها أصمّ أعمى». السعدي: يقابلونها بالقبول والافتقار إليها والانقياد.',time:'3 د'}},
+
+/* 16 */{t:'اقلب الكوباية… واسمع بقلبك',ph:'fahm',build:K.cups({badge:B.ears,q:'الآية بتنزل زي المطر… بس اللي مقلوب ماياخدش حاجة! اسحبوا كل كوباية لفوق عشان تتعدل، وبعدين ذكّروهم بالآية 👇',cups:[
+ {ic:'👂',t:'الودن',full:'سمعت الآية كويس… من غير ما أكمل كلام أو ألعب 👂'},
+ {ic:'👁',t:'العين',full:'شافت الآية في حياتي: «الكلام ده عليّا أنا» 👁'},
+ {ic:'❤',t:'القلب',full:'اتأثر وقال «حاضر»… وبدأ يعمل ❤'}],
+ closed:'مقلوب… أصمّ وأعمى 🙈',open:'اتعدل… جاهز يسمع ✅',win:'التلاتة اتملوا! ده اللي بيعمله عباد الرحمن: ﴿لَمْ يَخِرُّوا عَلَيْهَا صُمًّا وَعُمْيَانًا﴾… سمعوا بالودن والعين والقلب.',miss:'الآية نزلت… بس الكوباية المقلوبة ماخدتش ولا نقطة! زي اللي بيسمع الآية «أصمّ وأعمى». اقلبوها وجرّبوا تاني.'}),
+ note:{goal:'تحويل «لم يخرّوا عليها صمًّا وعميانًا» لصورة محسوسة.',strat:'محاكاة: الكوباية المقلوبة = قلب مقفول. الطالب يعدلها بإيده، والآية «تمطر» تملا اللي مفتوح بس.',game:'جرّبوا مرة والكوبايات مقلوبة عشان يشوفوا النقط بتقع برّه، وبعدين يعدلوها. شارة 👂.',ask:'إيه اللي بيقلب «كوباية» القلب ساعات؟',exp:'الزعل، العِند، الموبايل، إن الواحد يحس إنه بيتلام.',sci:'تقسيم الودن والعين والقلب إسقاط تربوي لمعنى الآية، مش لفظ التفسير.',time:'3 د'}},
+
+/* 17 */GI?{t:'ماما بتفكّر',ph:'mawqif',build:K.scenario({img:g('t_remind','t_wall'),cap:'هنا ومريم في الصالة… وماما بتكلّمهم',story:'ماما قالت بهدوء: <b>«يا هنا… فاكرة ﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾؟ تيتة لوحدها النهارده، كلّميها».</b>',q:'هنا تستقبل الآية إزاي؟',opts:[
+ {ic:'🙄',t:'«حاضر حاضر…» وتكمّل تلوين وتنسى',ok:false,why:'سمعتها «صمّاء»: الودن سمعت والقلب ماتحركش.'},
+ {ic:'😤',t:'«ليه كل حاجة آية؟ أنا عارف!»',ok:false,why:'اتضايقت من التذكرة… وعباد الرحمن بيفرحوا بالتذكرة.'},
+ {ic:'📞',t:'«حاضر يا ماما» وتقوم تكلّم تيتة فورًا',ok:true,why:'سمعت بودنها وعينها وقلبها… وعملت. دي من عباد الرحمن.'}]}),
+ note:{goal:'تطبيق الآية ٧٣ على تذكرة الأهل.',strat:'موقف + 3 ردود فعل + نقاش.',game:'نقطة للي يقول «إمتى حد فكّرك وإنت سمعت كأنك أصمّ».',ask:'ليه أحيانًا بنتضايق لما حد يفكّرنا؟',exp:'عشان بنحس إنه بيلومنا… بس هو بيحبنا.',time:'4 د'}}:{t:'بابا بيفكّر',ph:'mawqif',build:K.scenario({img:g('t_remind','t_wall'),cap:'آدم وياسين بيبنوا لعبة… وبابا عند الباب',story:'بابا قال بهدوء: <b>«يا آدم… فاكر ﴿وَبِالْوَالِدَيْنِ إِحْسَانًا﴾؟ تيتة لوحدها النهارده، كلّمها».</b>',q:'آدم يستقبل الآية إزاي؟',opts:[
+ {ic:'🙄',t:'«حاضر حاضر…» ويكمّل لعب وينسى',ok:false,why:'سمعها «أصمّ»: الودن سمعت والقلب ماتحركش.'},
+ {ic:'😤',t:'«ليه كل حاجة آية؟ أنا عارف!»',ok:false,why:'اتضايق من التذكرة… وعباد الرحمن بيفرحوا بالتذكرة.'},
+ {ic:'📞',t:'«حاضر يا بابا» ويقوم يكلّم تيتة فورًا',ok:true,why:'سمع بودنه وعينه وقلبه… وعمل. ده عبد الرحمن.'}]}),
+ note:{goal:'تطبيق الآية ٧٣ على تذكرة الأهل.',strat:'موقف + 3 ردود فعل + نقاش.',game:'نقطة للي يقول «إمتى حد فكّرك وإنت سمعت كأنك أصمّ».',ask:'ليه أحيانًا بنتضايق لما حد يفكّرنا؟',exp:'عشان بنحس إنه بيلومنا… بس هو بيحبنا.',time:'4 د'}},
+
+/* 18 */GI?{t:'وصّل الآية بالموقف',ph:'tatbiq',build:K.match({pairs:[
+ {l:'﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾',r:'صاحبي غلط في الكلام… أرد بكلمة حلوة',why:'الكلمة الحسنة مع كل الناس'},
+ {l:'﴿وَلَا تَجَسَّسُوا﴾',r:'لقيت كراسة أختي مفتوحة… ماقراش فيها',why:'ماندورش ورا أسرار الناس'},
+ {l:'﴿فَلَا تَقُل لَّهُمَا أُفٍّ﴾',r:'ماما طلبت حاجة وأنا تعبانة… مااتأففش',why:'ولا حتى «أُف» للوالدين'},
+ {l:'﴿وَالْكَاظِمِينَ الْغَيْظَ﴾',r:'حد زقّني في الطابور… أمسك أعصابي',why:'كظم الغيظ من صفات المتقين'}]}),
+ note:{goal:'التدريب على «ودن وعين وقلب» مع آيات تانية.',strat:'التوصيل: الآية ↔ الموقف.',game:'نقطة لكل توصيلة.',ask:'أنهي آية فيهم محتاجها أكتر الأسبوع ده؟',exp:'شخصي.',time:'3 د'}}:{t:'وصّل الآية بالموقف',ph:'tatbiq',build:K.match({pairs:[
+ {l:'﴿وَقُولُوا لِلنَّاسِ حُسْنًا﴾',r:'صاحبي غلط في الكلام… أرد بكلمة حلوة',why:'الكلمة الحسنة مع كل الناس'},
+ {l:'﴿وَلَا تَجَسَّسُوا﴾',r:'لقيت كراسة أخويا مفتوحة… ماقراش فيها',why:'ماندورش ورا أسرار الناس'},
+ {l:'﴿فَلَا تَقُل لَّهُمَا أُفٍّ﴾',r:'ماما طلبت حاجة وأنا تعبان… مااتأففش',why:'ولا حتى «أُف» للوالدين'},
+ {l:'﴿وَالْكَاظِمِينَ الْغَيْظَ﴾',r:'حد خبطني في الماتش… أمسك أعصابي',why:'كظم الغيظ من صفات المتقين'}]}),
+ note:{goal:'التدريب على «ودن وعين وقلب» مع آيات تانية.',strat:'التوصيل: الآية ↔ الموقف.',game:'نقطة لكل توصيلة.',ask:'أنهي آية فيهم محتاجها أكتر الأسبوع ده؟',exp:'شخصي.',time:'3 د'}},
+
+/* 19 */{t:'الآية ٧٤',ph:'aya',build:K.ayah({text:A74,num:'٧٤',predict:{q:'عباد الرحمن بيدعوا لعيلتهم بإيه؟ خمّنوا',opts:['فلوس كتير','شهرة','يكونوا فرحة لعينهم','يسافروا']},keys:{'قُرَّةَ':'فرحة وراحة','أَعْيُنٍ':'العيون','إِمَامًا':'قدوة في الخير'}}),
+ note:{goal:'قراءة الآية ٧٤.',strat:'توقّع ثم اكتشف.',ask:'مين بيقول الدعاء ده؟ الأب والأم؟ وإنت كمان؟',exp:'الأب والأم بيدعوا لولادهم… وكل واحد فينا يقدر يدعيه لعيلته ولنفسه في المستقبل.',sci:'الميسر: ما تقرّ به أعيننا وتأنس به نفوسنا، واجعلنا قدوة يُقتدى بنا في الخير. السعدي: لا تقرّ أعينهم حتى يروهم مطيعين لربهم عالمين عاملين.',time:'3 د'}},
+
+/* 20 */GI?{t:'إيه اللي بيفرّح عين بابا وماما؟',ph:'fikr',build:K.poll({q:'تفتكر إيه أكتر حاجة بتفرّح عين أبوك وأمك فيك؟ صوّتوا:',opts:['📚 درجاتي العالية','🎮 إني بكسب في الألعاب','🤲 إني بطيع ربنا وأخلاقي حلوة','👕 إني شكلي حلو'],ans:2,btn:'نشوف قال المفسرين إيه 👀',reveal:'قال الشيخ السعدي: <b>«لا تقرّ أعينهم حتى يروهم مطيعين لربهم عالمين عاملين»</b>… الدرجات حلوة، بس أحلى فرحة: بنت طايعة وأخلاقها حلوة.'}),
+ note:{goal:'معنى «قرة أعين» بعيون الأهل.',strat:'تصويت ثم كشف كلام المفسر.',game:'الطالب اللي يجيب مثال حقيقي يكسب نقطة.',ask:'إمتى شفت فرحة في عين ماما أو بابا بسببك؟',exp:'شخصي.',time:'3 د'}}:{t:'إيه اللي بيفرّح عين بابا وماما؟',ph:'fikr',build:K.poll({q:'تفتكر إيه أكتر حاجة بتفرّح عين أبوك وأمك فيك؟ صوّتوا:',opts:['📚 درجاتي العالية','🎮 إني بكسب في الألعاب','🤲 إني بطيع ربنا وأخلاقي حلوة','👕 إني شكلي حلو'],ans:2,btn:'نشوف قال المفسرين إيه 👀',reveal:'قال الشيخ السعدي: <b>«لا تقرّ أعينهم حتى يروهم مطيعين لربهم عالمين عاملين»</b>… الدرجات حلوة، بس أحلى فرحة: ابن طايع وأخلاقه حلوة.'}),
+ note:{goal:'معنى «قرة أعين» بعيون الأهل.',strat:'تصويت ثم كشف كلام المفسر.',game:'الطالب اللي يجيب مثال حقيقي يكسب نقطة.',ask:'إمتى شفت فرحة في عين ماما أو بابا بسببك؟',exp:'شخصي.',time:'3 د'}},
+
+/* 21 */GI?{t:'يوم في حياة هنا… وعين ماما',ph:'tatbiq',build:K.meter({label:'فرحة عين ماما',badge:B.qurra,steps:[
+ {time:'🌅 ٧ الصبح',t:'ماما بتصحّي هنا للمدرسة للمرة التالتة…',o:[{ic:'😴',t:'«خمس دقايق كمان!» وتغطّي وشها',d:-15,why:'عين ماما تعبت… جرّب تاني'},{ic:'☀',t:'تقوم وتقول «صباح الخير يا ماما»',d:+15,why:'بداية تفرّح العين!'}]},
+ {time:'🍽 ٣ العصر',t:'ماما شايلة أكياس الخضار التقيلة',o:[{ic:'🛋',t:'تكمّل قعدتها وتقول «حطيهم هنا»',d:-15,why:'ماما شافت إنه شايفاها ومش بتساعد…'},{ic:'💪',t:'تجري تشيلهم عنها',d:+20,why:'قرة عين بجد!'}]},
+ {time:'📘 ٧ بالليل',t:'مريم مش فاهمة الواجب وبتعيط',o:[{ic:'😒',t:'«إنتي غبية؟ دي سهلة!»',d:-20,why:'جرحت أختها… وماما زعلت'},{ic:'🤗',t:'تقعد جنبها وتشرحلها بهدوء',d:+20,why:'الأخت الكبيرة القدوة… عين ماما بتلمع'}]},
+ {time:'🌙 قبل النوم',t:'ماما وبابا بيصلّوا العشا',o:[{ic:'📺',t:'تقول «هصلّي بعدين»',d:-10,why:'فاتتها فرحة كبيرة'},{ic:'🕌',t:'تقف جنبهم وتصلّي معاهم',d:+20,why:'«واجعلنا للمتقين إمامًا»… ابتدت تبقى قدوة'}]}]}),
+ note:{goal:'تحويل «قرة أعين» لتصرفات يومية.',strat:'خط زمني لليوم: كل اختيار بيحرّك مؤشر الفرحة ووش ماما.',game:'شارة 🌟 «قرة عين وقدوة». الطلاب يتوقعوا الوش قبل الضغط.',ask:'إيه حاجة واحدة صغيرة النهارده ممكن تفرّح بيها عين ماما؟',exp:'أساعد، أبتسم، أصلّي في وقتها، أذاكر من غير زن.',time:'5 د'}}:{t:'يوم في حياة آدم… وعين ماما',ph:'tatbiq',build:K.meter({label:'فرحة عين ماما',badge:B.qurra,steps:[
+ {time:'🌅 ٧ الصبح',t:'ماما بتصحّي آدم للمدرسة للمرة التالتة…',o:[{ic:'😴',t:'«خمس دقايق كمان!» ويغطّي وشه',d:-15,why:'عين ماما تعبت… جرّب تاني'},{ic:'☀',t:'يقوم ويقول «صباح الخير يا ماما»',d:+15,why:'بداية تفرّح العين!'}]},
+ {time:'🍽 ٣ العصر',t:'ماما شايلة أكياس الخضار التقيلة',o:[{ic:'🛋',t:'يكمّل قعدته ويقول «حطيهم هنا»',d:-15,why:'ماما شافت إنه شايفها ومش بيساعد…'},{ic:'💪',t:'يجري يشيلهم عنها',d:+20,why:'قرة عين بجد!'}]},
+ {time:'📘 ٧ بالليل',t:'ياسين مش فاهم الواجب وبيعيط',o:[{ic:'😒',t:'«إنت غبي؟ دي سهلة!»',d:-20,why:'جرح أخوه… وماما زعلت'},{ic:'🤗',t:'يقعد جنبه ويشرحله بهدوء',d:+20,why:'الأخ الكبير القدوة… عين ماما بتلمع'}]},
+ {time:'🌙 قبل النوم',t:'ماما وبابا بيصلّوا العشا',o:[{ic:'📺',t:'يقول «هصلّي بعدين»',d:-10,why:'فاتته فرحة كبيرة'},{ic:'🕌',t:'يقف جنبهم ويصلّي معاهم',d:+20,why:'«واجعلنا للمتقين إمامًا»… ابتدا يبقى قدوة'}]}]}),
+ note:{goal:'تحويل «قرة أعين» لتصرفات يومية.',strat:'خط زمني لليوم: كل اختيار بيحرّك مؤشر الفرحة ووش ماما.',game:'شارة 🌟 «قرة عين وقدوة». الطلاب يتوقعوا الوش قبل الضغط.',ask:'إيه حاجة واحدة صغيرة النهارده ممكن تفرّح بيها عين ماما؟',exp:'أساعد، أبتسم، أصلّي في وقتها، أذاكر من غير زن.',time:'5 د'}},
+
+/* 22 */{t:g('امشي… وياسين ماشي وراك','امشي… ومريم ماشية وراكي'),ph:'ikh',build:K.follow({leader:g('c_me','c_me'),little:'c_lil',leaderFb:g('🧑','🧕'),littleFb:g('👦','👧'),imgGood:g('t_mirror_good','t_dua'),imgBad:g('t_mirror_bad',''),need:3,
+ q:g('ياسين بيمشي ورا آدم في كل حاجة 👣 اسحبوا آدم لأماكن مختلفة… وشوفوا ياسين هيقلّد إيه:','مريم بتمشي ورا هنا في كل حاجة 👣 اسحبوا هنا لأماكن مختلفة… وشوفوا مريم هتقلّد إيه:'),countL:'خطوات خير اتقلّدت',
+ win:'🌟 ﴿وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا﴾',
+ stations:[
+ {ic:'🕌',t:'أصلّي في وقتها',ok:true,x:22,y:6,copy:g('فرش السجادة الصغيرة وصلّى جنبك 🥰','فرشت السجادة الصغيرة وصلّت جنبك 🥰')},
+ {ic:'😠',t:'أزعّق لما أتضايق',ok:false,x:50,y:6,copy:g('بقى يزعّق في أصحابه 😟','بقت تزعّق في صحباتها 😟')},
+ {ic:'📖',t:'أقرأ وردي',ok:true,x:78,y:6,copy:g('مسك المصحف وقعد «يقرأ» زيك 📖','مسكت المصحف وقعدت «تقرأ» زيك 📖')},
+ {ic:'🎒',t:'أرمي الشنطة',ok:false,x:36,y:52,copy:g('رمى شنطته هو كمان 😬','رمت شنطتها هي كمان 😬')},
+ {ic:'🙏',t:'«شكرًا يا ماما»',ok:true,x:64,y:52,copy:g('بقى بيقول «شكرًا يا ماما» بعد كل أكلة 💛','بقت تقول «شكرًا يا ماما» بعد كل أكلة 💛')},
+ {ic:'📱',t:'موبايل لنص الليل',ok:false,x:90,y:52,copy:g('بقى عايز موبايل وسهر 😕','بقت عايزة موبايل وسهر 😕')}]}),
+ note:{goal:'معنى «واجعلنا للمتقين إمامًا»: إنت قدوة لحد أصغر منك سواء قصدت أو لأ.',strat:'محاكاة القدوة: الطالب يحرّك الأخ الكبير، والصغير بيمشي على نفس الأثر ويقلّد اللي يلاقيه.',game:'طالب ييجي يسحب، والفصل يتوقع الصغير هيعمل إيه قبل ما يوصل. الفوز بعد 3 خطوات خير.',ask:'مين بيقلّدك من غير ما تاخد بالك؟',exp:'أخ أو أخت أو ابن عم أو زميل أصغر.',sci:'تطبيق «إمامًا» على الأخ الكبير إسقاط تربوي؛ والآية دعاء أن يكونوا قدوة في الخير.',time:'4 د'}},
+
+/* 23 */{t:'برطمان الدعاء',ph:'tatbiq',build:K.jar({label:'دعائي لعيلتي',q:'اختاروا أو اكتبوا دعوات لعيلتكم… ونملا البرطمان:',need:4,chips:['ربنا يخلّيلي بابا وماما','يا رب اجعلني قرة عين لأهلي','يا رب اجعلني قدوة لإخواتي','يا رب اهدِ أخويا وأختي','يا رب بارك في بيتنا'],win:'🤲 ده بالظبط اللي عباد الرحمن بيعملوه: ﴿رَبَّنَا هَبْ لَنَا…﴾ ادعوها النهارده في سجودكم.'}),
+ note:{goal:'تحويل الآية لدعاء شخصي.',strat:'التأمل الشخصي + الإبداع: الطالب يكتب دعوته.',game:'كل دعوة = نقطة للطالب اللي قالها.',ask:'إيه دعوة نفسك تدعيها لحد في بيتك؟',exp:'شخصي.',time:'3 د'}},
+
+/* 24 */{t:'شدّ الحبل',ph:'game',build:K.tug({t1:'🟦 فريق الكرام',t2:'🟧 فريق الصابرين',qs:[
+ {q:'يعني إيه «قُرَّةَ أَعْيُنٍ»؟',a:'فرحة وراحة للعين: ولاد وأزواج طايعين لربنا.'},
+ {q:'كمّل: ﴿لَمْ يَخِرُّوا عَلَيْهَا…﴾',a:'﴿صُمًّا وَعُمْيَانًا﴾'},
+ {q:g('اذكر طريقتين «تعدّي بيهم كريم»','اذكري طريقتين «تعدّي بيهم كريمة»'),a:'الإعراض بهدوء، الصفح، النصيحة بلطف، تغيير الموضوع.'},
+ {q:'﴿وَاجْعَلْنَا لِلْمُتَّقِينَ…﴾؟',a:'﴿إِمَامًا﴾ = قدوة في الخير'},
+ {q:'هات مثال لـ «لغو» وبديله المفيد',a:'أي مثال صحيح.'}]}),
+ note:{goal:'مراجعة الآيات ٧٢–٧٤.',strat:'مسابقة فرق: سؤال شفهي والفريق اللي يجاوب صح يشدّ الحبل ناحيته.',game:'المعلم يضغط على زر الفريق اللي جاوب صح.',time:'4 د'}},
+
+/* 25 */{t:'الآيات ٧٥–٧٦: الجائزة',ph:'aya',build:(b,S)=>{K.ayah({text:A75,num:'٧٥',keys:{'الْغُرْفَةَ':'المنازل العالية في الجنة','صَبَرُوا':'صبرهم على الطاعة وعن المعصية','تَحِيَّةً':'تحية وترحيب'}})(b,S);const box=R.$('.ayahbox',b);box.insertAdjacentHTML('beforeend',`<div style="height:8px"></div>${R.ayah(A76,'٧٦',{'مُسْتَقَرًّا':'مكان الاستقرار','وَمُقَامًا':'مكان الإقامة'})}`);
+ b.insertAdjacentHTML('beforeend','<div class="glow"></div>')},
+ note:{goal:'معرفة جزاء عباد الرحمن.',strat:'كشف الآية كلمة كلمة مع ضوء هادي (من غير رسم للجنة).',ask:'الجائزة دي جت بسبب إيه؟ دوّروا على الكلمة.',exp:'﴿بِمَا صَبَرُوا﴾',sci:'الغرفة: المنازل العالية في الجنة. لم نرسم الجنة التزامًا بقواعد المسار.',time:'3 د'}},
+
+/* 26 */{t:'افتح القفل',ph:'fahm',build:K.lock({word:'صبر',extra:['ر','س','ح'],clue:'الكلمة اللي بسببها خدوا الجايزة… رتّبوا حروفها',badge:B.sabr,open:'﴿بِمَا صَبَرُوا﴾… كل الصفات اللي فاتت محتاجة صبر: الصبر عشان ماتشهدش الزور، وعشان تسيب اللغو، وعشان تسمع النصيحة، وعشان تبقى قدوة.'}),
+ note:{goal:'ربط كل الصفات بالصبر.',strat:'لغز حروف + كشف.',game:'شارة ⏳ «الصبر». نقطة للي يقول ترتيب الحروف الأول.',ask:'أنهي صفة فيهم محتاجة صبر أكتر عندك؟',exp:'شخصي.',time:'2 د'}},
+
+/* 27 */{t:'تحدّي الصبر',ph:'tatbiq',build:K.hold({me:'c_me',meFb:g('🧑','🧕'),meSay:g('أنا هصبر…','أنا هصبر…'),meWin:'الحمد لله… الصبر نفع 🤍',
+ story:g('آدم بيذاكر لياسين، وهو زهق ورمى القلم وقال: «مش فاهم ومش هفهم!» <b>آدم محتاج صبر…</b> اضغطوا مطوّلًا على الدايرة من غير ما تسيبوا:','هنا بتذاكر لمريم، وهي زهقت ورمت القلم وقالت: «مش فاهمة ومش هفهم!» <b>هنا محتاجة صبر…</b> اضغطوا مطوّلًا على الدايرة من غير ما تسيبوا:'),
+ btn:g('اصبر يا آدم','اصبري يا هنا'),msgs:g(['ياخد نفس…','يبتسم…','يشرح بطريقة تانية…','يرسمله المسألة بالألوان…','ياسين ابتدا يفهم!'],['تاخد نفس…','تبتسم…','تشرح بطريقة تانية…','ترسملها المسألة بالألوان…','مريم ابتدت تفهم!']),
+ win:g('🎉 ياسين حلّ المسألة لوحده وقال «أنا شاطر!»… الصبر وصل.','🎉 مريم حلّت المسألة لوحدها وقالت «أنا شاطرة!»… الصبر وصل.')}),
+ note:{goal:'الإحساس بمعنى الصبر جسديًا.',strat:'تفاعل جسدي: الضغط المستمر = الصبر. لو سبت بدري بيرجع شوية. (على الموبايل الضغط المطوّل بقى شغال من غير قايمة كروم.)',game:'طالب يجي يجرّب (أو المعلم)، والفصل يعدّ معاه.',ask:'إمتى صبرت على حاجة وطلعت حلوة في الآخر؟',exp:'شخصي.',time:'2 د'}},
+
+/* 28 */{t:'كل صفة ليها صبرها',ph:'fikr',build:K.memory({back:'⏳',peek:5,q:'كل صفة ليها صورة… والصبر بتاعها نفس الصورة. افتكروا الأماكن ولاقوا الأزواج 👀',pairs:[
+ [{img:'t_sign_no',ic:'🚫',t:'لا أشهد الزور'},{img:'t_sign_no',ic:'⏳',t:g('أصبر على زعل صاحبي لما أرفض','أصبر على زعل صاحبتي لما أرفض')},'رفض الكدب محتاج شجاعة وصبر'],
+ [{img:'t_mock_good',ic:'🕊',t:g('أعدّي على اللغو كريم','أعدّي على اللغو كريمة')},{img:'t_mock_good',ic:'⏳',t:'أصبر وما أردّش على التريقة'},'مش كل كلمة تستاهل رد'],
+ [{img:g('t_remind','t_wall'),ic:'👂',t:'أسمع النصيحة بقلبي'},{img:g('t_remind','t_wall'),ic:'⏳',t:'أصبر على النصيحة حتى لو تقيلة'},'النصيحة دوا… طعمه مُرّ أحيانًا'],
+ [{img:g('t_mirror_good','t_dua'),ic:'🌟',t:'أكون قدوة'},{img:g('t_mirror_good','t_dua'),ic:'⏳',t:'أصبر على تكرار الشرح'},'القدوة مش بتزهق']]}),
+ note:{goal:'ربط كل صفة بنوع الصبر اللي محتاجاه.',strat:'لعبة ذاكرة بالصور: كل صفة وصبرها ليهم نفس الصورة ونفس اللون، والكروت بتفضل مفتوحة 5 ثواني في الأول عشان الطلاب يذاكروها.',game:'الطلاب بالدور يقولوا رقمين. نقطة لكل زوج.',time:'4 د'}},
+
+/* 29 */{t:'الآية ٧٧: قيمتك فين؟',ph:'aya',build:K.ayah({text:A77,num:'٧٧',keys:{'يَعْبَأُ':'يبالي ويهتم','دُعَاؤُكُمْ':'عبادتكم ودعاؤكم لربنا','لِزَامًا':'جزاء لازم لا يفارقهم'}}),
+ note:{goal:'معنى الآية الأخيرة: قيمة الإنسان عند ربنا بعبادته ودعائه.',strat:'كشف تدريجي + سؤال مفتوح.',ask:'ربنا محتاج عبادتنا؟',exp:'لأ… إحنا اللي محتاجينها. وهي اللي بتخلّي لينا قيمة عند ربنا.',sci:'الميسر: قل لا يبالي ولا يكترث بكم ربي لولا دعاؤكم وعبادتكم إياه. ابن كثير عن ابن عباس: «لولا إيمانكم». و«فقد كذّبتم فسوف يكون لزامًا» خطاب للكفار المكذّبين. ⚠ محتاج مراجعة متخصص لصياغة الشرح للطلاب.',time:'3 د'}},
+
+/* 30 */{t:'الميزان',ph:'fahm',build:K.balance({badge:B.dua,need:3,left:'🤲 وزني عند ربنا',right:'',dropL:'⬇ اسحبوا للكفة',q:'إيه اللي بيخلّي ليك وزن وقيمة عند ربنا؟ اسحبوا الحاجة للكفة (أو المسوها)… وشوفوا تتقّل ولا تطير؟',items:[
+ {ic:'🤲',t:'دعائي وعبادتي',ok:true,why:'﴿لَوْلَا دُعَاؤُكُمْ﴾ ده اللي بيدّي الإنسان قيمة.'},
+ {ic:g('👟','👜'),t:g('ماركة الكوتشي','ماركة الشنطة'),ok:false,why:'طارت زي الريشة 🪶 ربنا مابيبصّش للشكل والماركات.'},
+ {ic:'💛',t:'أخلاقي ومعاملتي',ok:true,why:'الأخلاق من العبادة… وأثقل حاجة في الميزان.'},
+ {ic:'👥',t:g('عدد صحابي','عدد صحباتي'),ok:false,why:'طارت 🪶 الكترة مش مقياس.'},
+ {ic:'📖',t:'صلاتي وقرآني',ok:true,why:'دي العبادة اللي ربنا بيحبها.'},
+ {ic:'❤️',t:'عدد اللايكات',ok:false,why:'طارت 🪶 اللايكات مالهاش وزن عند ربنا.'},
+ {ic:'🏆',t:'إني دايمًا الأول',ok:false,why:'طارت 🪶 النجاح حلو بس مش هو مقياس قيمتك عند ربنا.'}]}),
+ note:{goal:'تثبيت معنى الآية ٧٧ بصريًا.',strat:'ميزان حقيقي: الحاجة اللي ليها وزن بتنزل الكفة، واللي مالهاش وزن بتطير زي الريشة.',game:'شارة 🤲 «قيمتي في دعائي». طالب يسحب والفصل يتوقع: هتتقّل ولا هتطير؟',ask:'إزاي الإحساس ده يغيّر طريقة بصّتك لنفسك لما حد يتريق عليك؟',exp:'قيمتي مش في رأي الناس… قيمتي عند ربنا.',time:'3 د'}},
+
+/* 31 */GI?{t:'عجلة المواقف',ph:'game',build:K.wheel({intro:'لفّوا العجلة… وكل مرة طالب يقول الرد الكريم',items:[
+ {ic:'🗣',t:'صاحبتك طلبت منك تقولي للمدرّسة إنها كانت عيّانة وهي ماكانتش',q:'تعملي إيه؟',a:'أرفض بلطف وأقترح عليها تقول الحقيقة.'},
+ {ic:'⚽',t:'خناقة في جروب الفصل وكل واحدة بتكتب بعصبية',q:'تعملي إيه؟',a:'أهدّي الدنيا أو أعدّي… مش مستاهلة، وأخرج من النقاش.'},
+ {ic:'📢',t:'واحدة بتحكي نكتة فيها تريقة على شكل زميلة',q:'تعملي إيه؟',a:'ماضحكش، وأغيّر الموضوع أو أقول «بلاش».'},
+ {ic:'👵',t:'تيتة بتفكّرك تصلّي وإنتي بتلعبي',q:'تردّي إزاي؟',a:'«حاضر يا تيتة» وأقوم فعلًا.'},
+ {ic:'🧒',t:'أختك الصغيرة بتقلّد كلمة وحشة سمعتها',q:'تعملي إيه؟',a:'أشرحلها بهدوء وأكون قدوة في كلامي.'},
+ {ic:'😤',t:'زميلتك قالتلك كلمة سخيفة',q:'تردّي إزاي؟',a:'أعدّي كريمة: أبتسم أو أسامح.'}]}),
+ note:{goal:'تطبيق سريع لكل الصفات.',strat:'عجلة عشوائية + رد شفهي.',game:'كل لفّة طالب مختلف يجاوب قبل ما المعلم يكشف.',time:'4 د'}}:{t:'عجلة المواقف',ph:'game',build:K.wheel({intro:'لفّوا العجلة… وكل مرة طالب يقول الرد الكريم',items:[
+ {ic:'🗣',t:'صاحبك طلب منك تقول للمدرّس إنه كان عيّان وهو ماكانش',q:'تعمل إيه؟',a:'أرفض بلطف وأقترح عليه يقول الحقيقة.'},
+ {ic:'⚽',t:'خناقة على «فاول» في الماتش وكل واحد بيزعّق',q:'تعمل إيه؟',a:'أهدّي الدنيا أو أعدّي… مش مستاهلة.'},
+ {ic:'📢',t:'حد بيحكي نكتة فيها تريقة على شكل زميل',q:'تعمل إيه؟',a:'ماضحكش، وأغيّر الموضوع أو أقول «بلاش».'},
+ {ic:'👵',t:'تيتة بتفكّرك تصلّي وإنت بتلعب',q:'ترد إزاي؟',a:'«حاضر يا تيتة» وأقوم فعلًا.'},
+ {ic:'🧒',t:'أخوك الصغير بيقلّد كلمة وحشة سمعها',q:'تعمل إيه؟',a:'أشرحله بهدوء وأكون قدوة في كلامي.'},
+ {ic:'😤',t:'زميلك قالّك كلمة سخيفة',q:'ترد إزاي؟',a:'أعدّي كريم: أبتسم أو أسامح.'}]}),
+ note:{goal:'تطبيق سريع لكل الصفات.',strat:'عجلة عشوائية + رد شفهي.',game:'كل لفّة طالب مختلف يجاوب قبل ما المعلم يكشف.',time:'4 د'}},
+
+/* 32 */{t:'سؤال الوحش 👹: رتّبوا الآيات',ph:'game',build:K.order({quran:true,nums:['٧٢','٧٣','٧٤','٧٥','٧٦','٧٧'],q:'رتّبوا آيات الحلقة زي ما هي في السورة… المسوا الآية اللي عليها الدور:',items:['﴿وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ…﴾','﴿وَالَّذِينَ إِذَا ذُكِّرُوا بِآيَاتِ رَبِّهِمْ…﴾','﴿وَالَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا…﴾','﴿أُولَٰئِكَ يُجْزَوْنَ الْغُرْفَةَ…﴾','﴿خَالِدِينَ فِيهَا…﴾','﴿قُلْ مَا يَعْبَأُ بِكُمْ رَبِّي…﴾'],after:[g('لا أشهد الزور… وأعدّي على اللغو كريم','لا أشهد الزور… وأعدّي على اللغو كريمة'),'أسمع الآية بودني وعيني وقلبي','أكون قرة عين وقدوة','الجايزة: الغرفة… بما صبروا','خلود في أحسن مكان','قيمتي عند ربنا بدعائي وعبادتي'],done:'رتبتوا آيات الحلقة كلها! من ﴿لَا يَشْهَدُونَ الزُّورَ﴾ لحد ﴿لَوْلَا دُعَاؤُكُمْ﴾ 🌟',hint:'مش دي… افتكروا: الزور، التذكرة، الدعاء للعيلة، الجايزة…'}),
+ note:{goal:'مراجعة آيات الحلقة بالترتيب.',strat:'ترتيب الآيات نفسها: الطالب يلمس الآية اللي عليها الدور، ومع كل آية تظهر الصفة اللي فيها.',game:'نقطة مضاعفة ⭐⭐ للي يرتّب أكتر عدد من غير غلط.',time:'4 د'}},
+
+/* 33 */{t:'كارت التحدي',ph:'tatbiq',build:K.challenge({title:'تحدّي عيون عباد الرحمن',namePh:g('اكتب اسم البطل هنا ✍','اكتبي اسم البطلة هنا ✍'),groups:[
+ {t:'هعمل إيه؟',k:'🎯 هعمل:',opts:['أرفض أي كدبة حتى لو صغيرة','أسيب قعدة الغيبة أو أغيّر الموضوع','أقول «حاضر» للنصيحة من أول مرة','أعمل حاجة تفرّح عين ماما',g('أكون قدوة لأخويا الصغير','أكون قدوة لأختي الصغيرة')]},
+ {t:'مع مين؟',k:'👥 مع:',opts:[g('صحابي','صحباتي'),g('إخواتي','إخواتي'),'ماما وبابا',g('زمايلي في الفصل','زميلاتي في الفصل'),'تيتة وجدو']},
+ {t:'إمتى؟',k:'⏰ إمتى:',opts:['كل يوم الأسبوع ده','بعد المدرسة','في الفسحة','قبل النوم','يوم الجمعة']}]}),
+ note:{goal:'التزام شخصي قابل للقياس.',strat:'ابني التزامك: هعمل إيه + مع مين + إمتى، وكارت بهوية رفاق فيه 7 نجوم للأسبوع.',game:'كل طالب يختار بصوته، والمعلم يملأ الكارت. النجوم بتتلوّن يوم بيوم في الحلقة الجاية. صوّروا الكارت أو انسخوه لجروب الأهالي.',time:'3 د'}},
+
+/* 34 */{t:'مهمة البيت 🏠',ph:'tatbiq',build:K.html(`<div class="home"><div class="hm-card card"><div class="hm-ic">💬</div><h3>${g('اسأل','اسألي')} بابا وماما سؤال واحد:</h3><div class="hm-q">«إيه أكتر حاجة بعملها بتفرّح عينكم بيّا؟»</div><p>${g('اكتب','اكتبي')} إجابتهم… و${g('ادعيلهم','ادعيلهم')} بدعاء الآية ﴿رَبَّنَا هَبْ لَنَا…﴾ في سجودك.</p></div><div class="hm-steps">${[g('🗒 اكتب إجابتهم في ورقة','🗒 اكتبي إجابتهم في ورقة'),g('🤲 ادعيها في السجود','🤲 ادعيها في السجود'),g('📣 احكيها لنا الحلقة الجاية','📣 احكيها لنا الحلقة الجاية')].map((x,i)=>`<div class="hs" style="animation-delay:${.3+i*.25}s">${x}</div>`).join('')}</div></div>`),
+ note:{goal:'إشراك الأسرة.',strat:'مهمة بيتية بسؤال واحد.',ask:'مين متوقع إجابة أهله هتكون إيه؟',exp:'—',time:'1 د'}},
+
+/* 34b */{t:'استوديو عباد الرحمن 🎬',ph:'tatbiq',build:K.record({secs:30,missions:[
+ {ic:'🎥',c:'#f37045',t:g('فيديو دقيقة','فيديو دقيقة (من غير وشك)'),d:g('اشرح ﴿مَرُّوا كِرَامًا﴾ بموقف حصل معاك','اشرحي ﴿مَرُّوا كِرَامًا﴾ بموقف… صوّري إيدك وإنتي بتكتبي أو بترسمي'),script:[g('السلام عليكم، أنا …','السلام عليكم، أنا …'),'النهارده اتعلمت ﴿وَإِذَا مَرُّوا بِاللَّغْوِ مَرُّوا كِرَامًا﴾','يعني لما ألاقي كلام فاضي أو تريقة… أعدّي بكرامة','مرة حصل معايا: …','وأنا قررت: …']},
+ {ic:'🎙',c:'#22acc4',t:'تسجيل صوتي',d:g('اقرأ الآيات ٧٢–٧٧ بصوتك… وقول جملة تحدّيك','اقرئي الآيات ٧٢–٧٧ بصوتك… وقولي جملة تحدّيكي'),script:['﴿وَالَّذِينَ لَا يَشْهَدُونَ الزُّورَ…﴾','﴿وَالَّذِينَ إِذَا ذُكِّرُوا بِآيَاتِ رَبِّهِمْ…﴾','﴿وَالَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا…﴾','… لحد ﴿لَوْلَا دُعَاؤُكُمْ﴾','وتحدّيّ الأسبوع ده: …']},
+ {ic:'📸',c:'#2f9e6e',t:'صورة + تعليق',d:g('صوّر حاجة عملتها تفرّح عين أهلك واكتب تحتها الآية','صوّري حاجة عملتيها تفرّح عين أهلك واكتبي تحتها الآية'),script:['📷 الصورة: (مثلًا) سفرة رتبتها، أوضة نضّفتها، ورقة ذاكرت فيها لأخويا/أختي','✍ التعليق: «﴿قُرَّةَ أَعْيُنٍ﴾… النهارده عملت …»','🤲 وادعي لأهلك في سجودك']}],
+ steps:['اختاروا المهمة','جرّبوها هنا مع الفصل (٣٠ ثانية)',g('سجّلها في البيت بموافقة بابا أو ماما','سجّليها في البيت بموافقة بابا أو ماما'),'ابعتوها لجروب الحلقة قبل الحلقة الجاية'],win:g('برافو! كده جرّبتها… سجّلها في البيت وابعتها، وأحسن تسجيل هيتعرض الحلقة الجاية 🏆','برافو! كده جرّبتيها… سجّليها في البيت وابعتيها، وأحسن تسجيل هيتعرض الحلقة الجاية 🏆')}),
+ note:{goal:'تطبيق عملي إبداعي غير مهمة الأهل: الطالب يصنع محتوى عن الآية.',strat:'التعلّم بالإنتاج (الإبداع في بلوم): الطالب يختار فيديو أو صوت أو صورة، وعلى الشاشة سكريبت «تلبروبتر» بيمشي سطر سطر مع عدّاد ٣٠ ثانية للتجربة.',game:'طالب يجي يجرّب السكريبت قدام الفصل (التسجيل هنا تجربة بس، مفيش مايك بيسجّل). أحسن تسجيل في الجروب ياخد نجمة الحلقة الجاية.',ask:'مين هيختار الفيديو؟ ومين الصوت؟',exp:'—',sci:g('','نسخة البنات: الفيديو من غير ما يظهر الوش (إيدها وهي بتكتب أو بترسم) حفاظًا على الخصوصية.'),time:'3 د'}},
+
+/* 35 */{t:'الأبطال 🏆',ph:'end',build:K.podium({}),
+ note:{goal:'تكريم المشاركين.',strat:'احتفال.',game:'المنصة بتطلع من نقاط شريط الطلاب.',time:'1 د'}},
+
+/* 36 */{t:'دعاء ختم المجلس',ph:'end',build:K.dua({img:'t_dua',lead:'نختم مجلسنا بدعاء كفّارة المجلس 🤲',t:'سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ',k:'اللهم اجعلنا من عبادك عباد الرحمن، واجعلنا قرة عين لأهلنا 🤍'}),
+ note:{goal:'ختم المجلس.',time:'1 د'}}
+
+]};
+})();
+</script></body></html>
